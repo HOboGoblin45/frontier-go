@@ -1,19 +1,19 @@
 # Catalog rejection log
 
-Generated 2026-11-09T16:17:57.920Z by `npm run ingest`. Regenerated on every run;
+Generated 2026-11-16T15:45:52.517Z by `npm run ingest`. Regenerated on every run;
 do not hand-edit. Anything listed here is excluded from the production feed.
 
 ## Counts by stage
 
 | stage | count |
 | --- | --- |
-| fetched | 14876 |
-| normalized | 12047 |
+| fetched | 14883 |
+| normalized | 12053 |
 | rightsRejected | 2107 |
 | safetyRejected | 609 |
-| qualityRejected | 2030 |
+| qualityRejected | 2037 |
 | duplicatesCollapsed | 140 |
-| published | 7161 |
+| published | 7160 |
 
 ## Counts by reason
 
@@ -21,12 +21,12 @@ do not hand-edit. Anything listed here is excluded from the production feed.
 | --- | --- |
 | `rights:unknown` | 2107 |
 | `nps:third-party-credit` | 1976 |
-| `quality:too-long` | 908 |
+| `quality:too-long` | 913 |
 | `quality:no-artwork` | 566 |
 | `safety:identifiablePersons` | 559 |
-| `quality:no-duration` | 496 |
+| `quality:no-duration` | 497 |
 | `Copyright marker present in caption or credit; NOAA marks copyrighted items this way.` | 85 |
-| `health:unreachable` | 51 |
+| `health:unreachable` | 52 |
 | `safety:disturbingContent` | 45 |
 | `quality:resolution` | 29 |
 | `quality:too-short` | 26 |
@@ -443,4 +443,4 @@ do not hand-edit. Anything listed here is excluded from the production feed.
 | nps | Death Valley Explorer Episode 1 - Death Valley | rights:unknown; nps:third-party-credit |
 | nps | Building a Post-Slavery Community | rights:unknown; nps:third-party-credit |
 
-_4346 further rejections omitted._
+_4353 further rejections omitted._
