@@ -1,25 +1,25 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-16T15:45:52.517Z",
+  "generatedAt": "2026-11-23T18:07:15.282Z",
   "stats": {
-    "fetched": 14883,
-    "normalized": 12053,
-    "rightsRejected": 2107,
-    "safetyRejected": 609,
-    "qualityRejected": 2037,
+    "fetched": 14886,
+    "normalized": 12055,
+    "rightsRejected": 2108,
+    "safetyRejected": 604,
+    "qualityRejected": 2030,
     "duplicatesCollapsed": 140,
-    "published": 7160,
+    "published": 7173,
     "byProvider": {
       "noaa_ocean_exploration": 474,
-      "nasa": 2009,
-      "nps": 4677
+      "nasa": 2017,
+      "nps": 4682
     },
     "byChannel": {
       "deep_sea": 474,
       "space": 1484,
-      "archives": 2310,
-      "field_science": 311,
-      "wild_earth": 2581
+      "archives": 2314,
+      "field_science": 318,
+      "wild_earth": 2583
     }
   }
 }

@@ -1,35 +1,35 @@
 # Catalog rejection log
 
-Generated 2026-11-16T15:45:52.517Z by `npm run ingest`. Regenerated on every run;
+Generated 2026-11-23T18:07:15.282Z by `npm run ingest`. Regenerated on every run;
 do not hand-edit. Anything listed here is excluded from the production feed.
 
 ## Counts by stage
 
 | stage | count |
 | --- | --- |
-| fetched | 14883 |
-| normalized | 12053 |
-| rightsRejected | 2107 |
-| safetyRejected | 609 |
-| qualityRejected | 2037 |
+| fetched | 14886 |
+| normalized | 12055 |
+| rightsRejected | 2108 |
+| safetyRejected | 604 |
+| qualityRejected | 2030 |
 | duplicatesCollapsed | 140 |
-| published | 7160 |
+| published | 7173 |
 
 ## Counts by reason
 
 | reason | count |
 | --- | --- |
-| `rights:unknown` | 2107 |
-| `nps:third-party-credit` | 1976 |
-| `quality:too-long` | 913 |
+| `rights:unknown` | 2108 |
+| `nps:third-party-credit` | 1977 |
+| `quality:too-long` | 906 |
 | `quality:no-artwork` | 566 |
-| `safety:identifiablePersons` | 559 |
-| `quality:no-duration` | 497 |
+| `safety:identifiablePersons` | 554 |
+| `quality:no-duration` | 496 |
 | `Copyright marker present in caption or credit; NOAA marks copyrighted items this way.` | 85 |
 | `health:unreachable` | 52 |
 | `safety:disturbingContent` | 45 |
 | `quality:resolution` | 29 |
-| `quality:too-short` | 26 |
+| `quality:too-short` | 27 |
 | `nps:credit-cc-nd-or-nc` | 22 |
 | `Third-party credit, licence, music or branding marker present in the metadata or the asset filename; NASA marks non-public-domain material this way.` | 18 |
 | `safety:sensitiveMilitaryContent` | 9 |
@@ -443,4 +443,4 @@ do not hand-edit. Anything listed here is excluded from the production feed.
 | nps | Death Valley Explorer Episode 1 - Death Valley | rights:unknown; nps:third-party-credit |
 | nps | Building a Post-Slavery Community | rights:unknown; nps:third-party-credit |
 
-_4353 further rejections omitted._
+_4342 further rejections omitted._
