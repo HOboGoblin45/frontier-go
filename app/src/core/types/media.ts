@@ -43,6 +43,19 @@ export interface FrontierTemporal {
   publishedAt?: string;
 }
 
+/**
+ * Whether the source footage carries an audio stream of its own. Measured,
+ * never inferred: `tools/audio/probe.ts` runs ffprobe on the stream URL and
+ * writes the answer; the app adds no narration, music or sound of its own.
+ * Absent on items that have not been probed.
+ */
+export interface FrontierAudioPresence {
+  present: boolean;
+  /** ISO 8601 timestamp of the probe that produced this value. */
+  checkedAt: string;
+  method: 'ffprobe';
+}
+
 export interface FrontierSource {
   organization: string;
   assetUrl?: string;
@@ -122,6 +135,8 @@ export interface FrontierMediaItem {
   health?: FrontierHealthMetadata;
   /** Optional WebVTT captions, when the provider publishes them. */
   captionsUrl?: string;
+  /** Whether the footage carries an audio stream. Written by tools/audio/probe.ts. */
+  audio?: FrontierAudioPresence;
   /**
    * When this item first appeared in a published catalog. Absent for the
    * launch set, which has no meaningful "new"; stamped by the ingest for

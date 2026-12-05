@@ -71,6 +71,13 @@ export interface PipelineResult {
   catalog: FrontierCatalog;
   /** Items rejected, with reasons, for the rights-review document. */
   rejected: Array<{ id: string; title: string; provider: string; reasons: string[] }>;
+  /**
+   * Providers whose fetch threw (rate-limit challenge, outage, a response that
+   * is not a results page). Their items are absent from `catalog`; the ingest
+   * runner carries them over from the previous catalog rather than publishing
+   * a silently shrunken source.
+   */
+  failedProviders: Array<{ provider: string; error: string }>;
 }
 
 export async function runPipeline(opts: PipelineOptions): Promise<PipelineResult> {
@@ -78,15 +85,25 @@ export async function runPipeline(opts: PipelineOptions): Promise<PipelineResult
   const now = opts.now ?? Date.now();
   const stats = emptyStats();
   const rejected: PipelineResult['rejected'] = [];
+  const failedProviders: PipelineResult['failedProviders'] = [];
 
   const normalized: FrontierMediaItem[] = [];
 
   for (const adapter of opts.adapters) {
-    const raws = await adapter.fetchItems({
-      limit: opts.limitPerProvider,
-      logger: log,
-      fetchImpl: opts.fetchImpl,
-    });
+    let raws: Awaited<ReturnType<FrontierProviderAdapter['fetchItems']>>;
+    try {
+      raws = await adapter.fetchItems({
+        limit: opts.limitPerProvider,
+        logger: log,
+        fetchImpl: opts.fetchImpl,
+      });
+    } catch (err) {
+      // One blocked source must not cost every other source its refresh.
+      const error = err instanceof Error ? err.message : String(err);
+      failedProviders.push({ provider: adapter.provider, error });
+      log?.warn(`${adapter.provider}: fetch failed, nothing from it this run: ${error}`);
+      continue;
+    }
     stats.fetched += raws.length;
 
     for (const raw of raws) {
@@ -195,6 +212,7 @@ export async function runPipeline(opts: PipelineOptions): Promise<PipelineResult
       items: published.sort((a, b) => a.id.localeCompare(b.id)),
     },
     rejected,
+    failedProviders,
   };
 }
 

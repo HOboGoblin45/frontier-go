@@ -1,0 +1,545 @@
+{
+  "generatedAt": "2026-12-05T20:03:02.808Z",
+  "catalog": {
+    "path": "public/catalog/frontier-catalog.json",
+    "generatedAt": "2026-11-30T19:11:11.245Z",
+    "itemCount": 7175
+  },
+  "probe": {
+    "tool": "ffprobe",
+    "version": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "timeoutMs": 20000,
+    "order": "round-robin",
+    "limit": 50,
+    "offset": 0,
+    "providers": null
+  },
+  "summary": {
+    "probed": 50,
+    "present": 50,
+    "absent": 0,
+    "error": 0,
+    "byProvider": {
+      "nasa": {
+        "probed": 17,
+        "present": 17,
+        "absent": 0,
+        "error": 0
+      },
+      "noaa_ocean_exploration": {
+        "probed": 17,
+        "present": 17,
+        "absent": 0,
+        "error": 0
+      },
+      "nps": {
+        "probed": 16,
+        "present": 16,
+        "absent": 0,
+        "error": 0
+      }
+    }
+  },
+  "results": {
+    "nasa:_art002m1201002333B_SHARED_ART-SAW3_2026_100_2333B": {
+      "checkedAt": "2026-12-05T20:02:55.904Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160262
+    },
+    "noaa:10045:10044": {
+      "checkedAt": "2026-12-05T20:02:55.922Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317375
+    },
+    "nps:00092853-8225-420A-AAD2-F0DE021DA99A": {
+      "checkedAt": "2026-12-05T20:02:55.937Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 44100,
+      "bitRate": 60755
+    },
+    "nasa:0158 35sec Green Run Clip 03182021": {
+      "checkedAt": "2026-12-05T20:02:55.956Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10053:10051": {
+      "checkedAt": "2026-12-05T20:02:56.269Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317375
+    },
+    "nps:000F8FEF-AB5D-42FE-A567-29F3183CD95B": {
+      "checkedAt": "2026-12-05T20:02:56.387Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 73393
+    },
+    "nasa:12610-Webb_Moves_to_Johnson_Space_Center": {
+      "checkedAt": "2026-12-05T20:02:56.430Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10056:5307": {
+      "checkedAt": "2026-12-05T20:02:56.527Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317335
+    },
+    "nps:0019D9A9-80FE-40E0-880B-D6F2C81421CB": {
+      "checkedAt": "2026-12-05T20:02:56.584Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 96001
+    },
+    "nasa:12987-Worth_the_Wait": {
+      "checkedAt": "2026-12-05T20:02:56.742Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10057:6970": {
+      "checkedAt": "2026-12-05T20:02:56.897Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317375
+    },
+    "nps:001B1CCF-4B1C-408E-868C-D11B0E876A17": {
+      "checkedAt": "2026-12-05T20:02:56.914Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 96000
+    },
+    "nasa:1511201_JWST_L-D_Apvd_Final": {
+      "checkedAt": "2026-12-05T20:02:57.217Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10078:8569": {
+      "checkedAt": "2026-12-05T20:02:57.265Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 61290
+    },
+    "nps:001B1CFC-F521-4F0D-97B7-8D2966EBC3D8": {
+      "checkedAt": "2026-12-05T20:02:57.304Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 89940
+    },
+    "nasa:2016-07-29 - RS-25 Engine Test - 4K Full Duration": {
+      "checkedAt": "2026-12-05T20:02:57.405Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160002
+    },
+    "noaa:10082:2794": {
+      "checkedAt": "2026-12-05T20:02:57.541Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 61367
+    },
+    "nps:003CE658-561E-4867-8423-92A412B7F24E": {
+      "checkedAt": "2026-12-05T20:02:57.685Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 96050
+    },
+    "nasa:2016-10-21 - RS-25 Engine Test - AVAIL": {
+      "checkedAt": "2026-12-05T20:02:57.875Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160004
+    },
+    "noaa:10131:10129": {
+      "checkedAt": "2026-12-05T20:02:57.995Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 44100,
+      "bitRate": 131112
+    },
+    "nps:003D2740-6ECE-46B5-976D-DF5EFE811A67": {
+      "checkedAt": "2026-12-05T20:02:58.350Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 96000
+    },
+    "nasa:2018 SSC Overview V6": {
+      "checkedAt": "2026-12-05T20:02:58.448Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10136:10134": {
+      "checkedAt": "2026-12-05T20:02:58.543Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 61357
+    },
+    "nps:004CE5D4-31C4-40B9-860A-205109B8F273": {
+      "checkedAt": "2026-12-05T20:02:58.626Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 96004
+    },
+    "nasa:2018-10-31 - RS-25 Engine Test - 4K Full Duration": {
+      "checkedAt": "2026-12-05T20:02:58.642Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160004
+    },
+    "noaa:10152:10150": {
+      "checkedAt": "2026-12-05T20:02:58.956Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317283
+    },
+    "nps:00659BAA-571F-46E8-A472-95F15844228D": {
+      "checkedAt": "2026-12-05T20:02:59.024Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 75974
+    },
+    "nasa:2020_Human_Exploration_Rover_Challenge_Awards": {
+      "checkedAt": "2026-12-05T20:02:59.156Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10157:16421": {
+      "checkedAt": "2026-12-05T20:02:59.361Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317375
+    },
+    "nps:008B3E60-5D55-4203-96BF-B6C6C659E05D": {
+      "checkedAt": "2026-12-05T20:02:59.464Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 96000
+    },
+    "nasa:2020-10-13 - Artemis I Core Stage On B-Stand At Night - 4K": {
+      "checkedAt": "2026-12-05T20:02:59.483Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 159999
+    },
+    "noaa:10163:10162": {
+      "checkedAt": "2026-12-05T20:02:59.866Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317166
+    },
+    "nps:008ED824-817B-4AA4-AAF0-177B97DD17B7": {
+      "checkedAt": "2026-12-05T20:03:00.002Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 96000
+    },
+    "nasa:20250220-AAV3549-NACA-Series-AllEpisodes-v1": {
+      "checkedAt": "2026-12-05T20:03:00.238Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10175:10174": {
+      "checkedAt": "2026-12-05T20:03:00.276Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 93436
+    },
+    "nps:00903F48-B9E2-42A2-865C-2ACEE0915ECE": {
+      "checkedAt": "2026-12-05T20:03:00.396Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 96027
+    },
+    "nasa:20250220-AAV3553-NACA-Series-Engines-Glenn-v1": {
+      "checkedAt": "2026-12-05T20:03:00.472Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10179:9244": {
+      "checkedAt": "2026-12-05T20:03:00.617Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 61270
+    },
+    "nps:009EFD86-93B8-4A08-A56E-1E19DA87B2BF": {
+      "checkedAt": "2026-12-05T20:03:00.778Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 57494
+    },
+    "nasa:20250220-AAV3554-NACA-Series-Aeronautics-Armstrong-v1": {
+      "checkedAt": "2026-12-05T20:03:00.881Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160000
+    },
+    "noaa:10189:10188": {
+      "checkedAt": "2026-12-05T20:03:01.009Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 61300
+    },
+    "nps:00A64DD3-6665-4C79-A4BF-A61A1A4EB5DF": {
+      "checkedAt": "2026-12-05T20:03:01.105Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 97230
+    },
+    "nasa:2026-11-26 - RS-25 Engine Test - Full Duration": {
+      "checkedAt": "2026-12-05T20:03:01.482Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160006
+    },
+    "noaa:10196:10195": {
+      "checkedAt": "2026-12-05T20:03:01.563Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317257
+    },
+    "nps:00A7817E-8DD8-43AE-B574-C08430D2010C": {
+      "checkedAt": "2026-12-05T20:03:01.831Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 44100,
+      "bitRate": 58706
+    },
+    "nasa:20261105 PROMISE Announcement Teaser - UHD-animation": {
+      "checkedAt": "2026-12-05T20:03:01.998Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 159999
+    },
+    "noaa:10206:10205": {
+      "checkedAt": "2026-12-05T20:03:02.111Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317375
+    },
+    "nps:00B28949-FB11-487D-8D07-8DCD9FE834B3": {
+      "checkedAt": "2026-12-05T20:03:02.203Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 60692
+    },
+    "nasa:230192_ASU_Psyche_Psyche_1YearLaunchAnniv_UHD2398": {
+      "checkedAt": "2026-12-05T20:03:02.303Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 160002
+    },
+    "noaa:10214:10212": {
+      "checkedAt": "2026-12-05T20:03:02.434Z",
+      "method": "ffprobe",
+      "present": true,
+      "codec": "aac",
+      "channels": 2,
+      "channelLayout": "stereo",
+      "sampleRate": 48000,
+      "bitRate": 317375
+    }
+  }
+}

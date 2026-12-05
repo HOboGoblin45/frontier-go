@@ -1,0 +1,59 @@
+{
+  "query": {
+    "naId": 34590
+  },
+  "fetchedFrom": "search?naId=34590",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 34590,
+    "title": "BUFFALO VALLEY DAM DISASTER",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Moving Images"
+    ],
+    "localIdentifier": "111-LC-57327",
+    "useRestriction": {
+      "status": "Unrestricted"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "subjects": [
+      {
+        "heading": "West Virginia",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Motion pictures",
+        "authorityType": "specificRecordsType"
+      }
+    ],
+    "ancestors": [
+      {
+        "levelOfDescription": "recordGroup",
+        "title": "Records of the Office of the Chief Signal Officer",
+        "recordGroupNumber": 111,
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "Motion Picture Films from the Army Library Copy Collection",
+        "creators": [
+          {
+            "heading": "Department of Defense. Department of the Army. Office of the Deputy Chief of Staff for Operations and Plans. Training Directorate. U.S. Army Audiovisual Center. (1978 - 05/15/1984)",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/111/lc/111-lc-57327.mp4",
+        "objectFilename": "111-lc-57327.mp4"
+      }
+    ]
+  }
+}

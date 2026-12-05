@@ -86,7 +86,7 @@ SHUFFLE IS TRAVEL
 Every jump is somewhere genuinely different: a deep-sea octopus, then a battlefield, then desert tortoises, then Mars. The app deliberately puts distance between one place and the next.
 
 COLLECTIONS
-When you want more of something, stay a while. Bears, birds of prey, turtles and tortoises, wildflowers. Canyons, geysers, caves, volcanoes, lighthouses. The Civil War and the American Revolution. Apollo, Artemis, spacewalks, rocket launches and engines on the test stand. Whole deep-sea expeditions, shipwrecks and bioluminescence. New footage arrives every week.
+When you want more of something, stay a while. Bears, birds of prey, turtles and tortoises, wildflowers. Canyons, geysers, caves, volcanoes, lighthouses. The Civil War, the American Revolution and some of the first films ever made. Apollo, Artemis, spacewalks, rocket launches and engines on the test stand. Whole deep-sea expeditions, shipwrecks and bioluminescence. New footage arrives every week.
 
 THE GLOBE
 An interactive Earth showing where there is something to watch. Filter it to animals, plants, landscapes, landmarks or history, tap any place, and see everything filmed there and nearby. Every pin comes from the source's own records and says how precise it is.
@@ -98,22 +98,17 @@ YOUR DISCOVERY PASSPORT
 A quiet record of the places you have been. No points, no streaks, no badges.
 
 WHERE THE FOOTAGE COMES FROM
-Every clip is public-domain footage published by the National Park Service, NASA or NOAA Ocean Exploration, shown with its credit line and a link to its source. frontier go is an independent app and is not affiliated with, sponsored by or endorsed by any of them or by any government agency.
+Every clip is public-domain footage published by the National Park Service, the Library of Congress, NASA or NOAA Ocean Exploration, shown with its credit line and a link to its source. frontier go is an independent app and is not affiliated with, sponsored by or endorsed by any of them or by any government agency.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://hobogoblin45.github.io/frontier-go/privacy
 ```
 
-The "WHERE THE FOOTAGE COMES FROM" line names only the three sources with
-clips in the catalog on 2026-12-05 (National Park Service 4,684, NASA 2,017,
-NOAA 474). When the fixed Library of Congress feed and the National Archives
-feed are publishing, change it to:
-
-`... published by the National Park Service, the National Archives, the Library of Congress, NASA or NOAA Ocean Exploration, ...`
-
-and add "and some of the first films ever made" after "The Civil War and the
-American Revolution" in COLLECTIONS. `apply` refuses the longer line until
-both sources are in the catalog.
+The "WHERE THE FOOTAGE COMES FROM" line names the four sources with clips in
+the catalog on 2026-12-05 (National Park Service 4,682, NASA 2,017, Library of
+Congress 399, NOAA 474). When the National Archives feed is publishing, add
+"the National Archives," after "the National Park Service,". `apply` refuses
+that line until the catalog has National Archives clips.
 
 ## URLs
 
@@ -137,15 +132,18 @@ ships, aircraft and armies is in; graphic material (gore, executions, corpses,
 torture, sexual content, demeaning portrayals) is excluded at ingest by the
 safety gate, which fails closed.
 
-- **9+** (Apple: "infrequent guns or other weapons"): the Military, Aviation
-  and history channels show weapons, warships and historic weapons
-  demonstrations (NPS musket and cannon demonstrations are in the catalog
-  today), but no combat violence on screen.
+- **9+** (Apple: "infrequent guns or other weapons"): the catalog shows
+  weapons, warships and troops (NPS musket and cannon demonstrations; Library
+  of Congress films of the 1898 war such as "Troops embarking at San
+  Francisco" and "Wreck of the battleship Maine"), but no fighting on screen.
+  Checked 2026-12-05 against the 7,572-clip catalog: 250 titles mention war,
+  troops, guns or battle, none of them combat footage.
 - **13+** would be required if the catalog showed realistic violence, even
-  infrequently (Apple: "infrequent realistic violence" is 13+). Combat
-  footage from the National Archives would need that. The decision between
-  "9+, no combat footage" and "13+, combat footage allowed" is Charlie's; the
-  gate must enforce whichever is chosen before NARA history ships.
+  infrequently (Apple: "infrequent realistic violence" is 13+). The wave-1
+  family gate (`core/catalog/family.ts`) admits historical combat footage,
+  so the first National Archives or DVIDS combat film would make 9+ untrue.
+  Before those sources ship, either the gate keeps on-screen fighting out
+  (9+) or the rating moves to 13+. That choice is Charlie's.
 - **4+** is not honest for the current catalog because of the weapons
   demonstrations.
 

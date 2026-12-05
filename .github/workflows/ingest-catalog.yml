@@ -21,6 +21,11 @@ on:
         description: 'Comma-separated provider filter (blank = all)'
         required: false
         default: ''
+      allow_source_drop:
+        description: 'Publish even if a provider lost more than 20% of its items (source drop guard)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -52,10 +57,17 @@ jobs:
           # the adapter uses DEMO_KEY, about ten requests an hour, which the
           # adapter's large pages fit inside).
           NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
+          # The runner exits non-zero, failing this job, when a provider drops
+          # by more than 20% against the committed catalog. Only a person can
+          # override it, from the manual run form.
+          ALLOW_SOURCE_DROP: ${{ github.event.inputs.allow_source_drop == 'true' && '1' || '' }}
         run: |
           ARGS="--limit ${{ github.event.inputs.limit || '20000' }}"
           if [ -n "${{ github.event.inputs.providers }}" ]; then
-            ARGS="$ARGS --providers ${{ github.event.inputs.providers }}"
+            # A filtered run refreshes those providers and keeps every other
+            # provider's items; without --keep-others it would publish a
+            # catalog of only the filtered providers.
+            ARGS="$ARGS --providers ${{ github.event.inputs.providers }} --keep-others"
           fi
           npm run ingest -- $ARGS
 

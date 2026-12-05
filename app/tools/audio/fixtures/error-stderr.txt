@@ -1,0 +1,5 @@
+[tcp @ 000001d64824da80] Failed to resolve hostname example.invalid: The name does not resolve for the supplied parameters
+https://example.invalid/clip.mp4: I/O error
+{
+
+}

@@ -1,6 +1,7 @@
 import type { FrontierMediaItem } from '../types/media';
 import { rightsAreClear } from '../types/rights';
 import { safetyIsClear, blockingSafetyFlags } from '../types/safety';
+import { familyReview } from './family';
 
 /**
  * Production eligibility. Runs in the ingestion pipeline AND again on the
@@ -30,6 +31,9 @@ export function evaluateEligibility(item: FrontierMediaItem): EligibilityResult 
   if (!safetyIsClear(item.safety)) {
     for (const flag of blockingSafetyFlags(item.safety)) reasons.push(`safety:${flag}`);
   }
+  // Family review runs on the client too. A 'review' item is not a soft pass:
+  // it stays out until a person clears it, exactly like 'block'. See family.ts.
+  for (const reason of familyReview(item).reasons) reasons.push(`family:${reason}`);
 
   const s = item.stream;
   if (!s || !s.url) {

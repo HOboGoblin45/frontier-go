@@ -1,0 +1,69 @@
+{
+  "query": {
+    "naId": 37540
+  },
+  "fetchedFrom": "search?naId=37540",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 37540,
+    "title": "GUNTERVILLE DAM CONSTRUCTION",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Moving Images"
+    ],
+    "localIdentifier": "142.27",
+    "useRestriction": {
+      "status": "Undetermined"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "productionDates": [
+      {
+        "year": 1938,
+        "logicalDate": "1938-01-01"
+      }
+    ],
+    "generalNotes": [
+      "Rolls 10/23."
+    ],
+    "subjects": [
+      {
+        "heading": "Motion pictures",
+        "authorityType": "specificRecordsType"
+      }
+    ],
+    "ancestors": [
+      {
+        "levelOfDescription": "recordGroup",
+        "title": "Records of the Tennessee Valley Authority",
+        "recordGroupNumber": 142,
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "Moving Images Relating to the Tennessee Valley Authority",
+        "creators": [
+          {
+            "heading": "Tennessee Valley Authority. (1933 - )",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-27_r1.mp4",
+        "objectFilename": "142-27_r1.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-27_r2.mp4",
+        "objectFilename": "142-27_r2.mp4"
+      }
+    ]
+  }
+}

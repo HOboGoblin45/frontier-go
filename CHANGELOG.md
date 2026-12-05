@@ -7,6 +7,51 @@ before v4.0.0. Their entries are kept below for the history.
 
 ## [Unreleased]
 
+Wave 1 of the overhaul (history, nature and science; family-safe; Apple TV
+first). Built by ten parallel agents, reviewed and integrated here. The one
+change a viewer sees is the family-safety gate below; the rest changes the
+catalog pipeline, adds tooling and data, and adds research.
+
+### Added
+
+- **Family-safety gate** (`core/catalog/family.ts`), run in the pipeline and
+  again on the client like the rights gate, at the classroom standard (owner
+  decision: the best real footage over strict rules). Historical war and
+  combat footage, battlefields, prisons, riots, disasters, slavery history and
+  predation all stay in. Graphic material is blocked for good (executions,
+  corpses, gore, torture, sexual content, slurs, blackface). A person looks
+  first at text that warns of graphic footage, at massacres, genocide,
+  lynching and the camps, at suicide, and at a clip with no text at all. The
+  first draft held 700 clips (9.76%); this holds 2 (0.03%). The shipped
+  catalog is re-gated to 7,173 clips with the new `tools/ingest/regate.ts`,
+  which also writes the queue to `docs/review/family-queue.json`.
+
+### Fixed
+
+- **The Library of Congress feed fell from 403 clips to 0 (Nov 2026) without
+  any alert.** loc.gov answers bursts with a Cloudflare challenge (HTTP 429);
+  the adapter read the challenge page as "end of collection". It now paces at
+  one page every 6 s, honours Retry-After, and throws on a challenge, an
+  empty first page or a non-results body. Live yield after the fix is not yet
+  verified.
+- **One blocked source no longer stops the weekly refresh, and never shrinks
+  the catalog.** A provider whose fetch throws is reported, and its items are
+  carried over from the previous catalog with a warning.
+
+### Added
+
+- Source drop guard: the ingest exits non-zero when a provider loses more
+  than 20% of its items; a person can override it from the manual run form
+  (`allow_source_drop`).
+- Audio presence probe (`tools/audio/`) and an optional `audio` field on
+  media items. Nothing consumes it yet.
+- National Archives and Internet Archive provider adapters, not registered:
+  neither source's items pass eligibility yet.
+- Atlas groundwork: imagery manifest and tiler (`tools/atlas/`, dev dependency
+  `sharp`), 100 sourced Moon and Mars sites (`app/data/atlas/sites.json`), and
+  `native/AtlasKit`, Swift globe math with its own macOS CI.
+- Research: kid-safe contextual ad partners (`docs/research/AD-PARTNERS.md`).
+
 ### Changed
 
 - **App Store listing rewritten for the history, nature, science and space

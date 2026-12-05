@@ -1,0 +1,113 @@
+{
+  "query": {
+    "naId": 39085
+  },
+  "fetchedFrom": "search?naId=39085",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 39085,
+    "title": "FIRST POSTWAR AIRCRAFT CARRIER IS LAUNCHED [ETC.]",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Moving Images"
+    ],
+    "localIdentifier": "208-UN-177",
+    "useRestriction": {
+      "status": "Unrestricted"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "productionDates": [
+      {
+        "year": 1945,
+        "logicalDate": "1945-01-01"
+      }
+    ],
+    "generalNotes": [
+      "Script is available."
+    ],
+    "subjects": [
+      {
+        "heading": "San Francisco (Calif.)",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Nuremberg (Germany)",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "White House (Washington, D.C.)",
+        "authorityType": "organization"
+      },
+      {
+        "heading": "Department of Defense. Department of the Navy. Third Naval District. New York Naval Shipyard. (09/1947 - 1966)",
+        "authorityType": "organization"
+      },
+      {
+        "heading": "Department of Defense. Department of the Navy. Bureau of Naval Personnel. U.S. Naval Academy. (09/1947 - 1971)",
+        "authorityType": "organization"
+      },
+      {
+        "heading": "Truman, Harry S., 1884-1972",
+        "authorityType": "person"
+      },
+      {
+        "heading": "Byrnes, James F. (James Francis), 1882-1972",
+        "authorityType": "person"
+      },
+      {
+        "heading": "Motion pictures",
+        "authorityType": "specificRecordsType"
+      },
+      {
+        "heading": "War crime trials",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Aircraft carriers",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Canning and preserving",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Salmon",
+        "authorityType": "topicalSubject"
+      }
+    ],
+    "ancestors": [
+      {
+        "levelOfDescription": "recordGroup",
+        "title": "Records of the Office of War Information",
+        "recordGroupNumber": 208,
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "Motion Picture Films from United News Newsreels",
+        "creators": [
+          {
+            "heading": "Office for Emergency Management. Office of War Information. Overseas Operations Branch. New York Office. News and Features Bureau. (12/17/1942 - 09/15/1945)",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/208/un/208-un-177_5Mbps.mp4",
+        "objectFilename": "208-un-177_5Mbps.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/208/un/208-un-177_5Mbps.mp4",
+        "objectFilename": "208-un-177_5Mbps.mp4"
+      }
+    ]
+  }
+}

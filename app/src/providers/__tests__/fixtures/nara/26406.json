@@ -1,0 +1,83 @@
+{
+  "query": {
+    "naId": 26406
+  },
+  "fetchedFrom": "search?naId=26406",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 26406,
+    "title": "PANAMA CANAL ZONE",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Moving Images"
+    ],
+    "localIdentifier": "111-LC-33581",
+    "useRestriction": {
+      "status": "Unrestricted"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "subjects": [
+      {
+        "heading": "Canal Zone",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Panama",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Motion pictures",
+        "authorityType": "specificRecordsType"
+      },
+      {
+        "heading": "Dams",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Cranes, derricks, etc.",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Locomotives",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Ferries",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Antiaircraft guns",
+        "authorityType": "topicalSubject"
+      }
+    ],
+    "ancestors": [
+      {
+        "levelOfDescription": "recordGroup",
+        "title": "Records of the Office of the Chief Signal Officer",
+        "recordGroupNumber": 111,
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "Motion Picture Films from the Army Library Copy Collection",
+        "creators": [
+          {
+            "heading": "Department of Defense. Department of the Army. Office of the Deputy Chief of Staff for Operations and Plans. Training Directorate. U.S. Army Audiovisual Center. (1978 - 05/15/1984)",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/111/lc/111-lc-33581.mp4",
+        "objectFilename": "111-lc-33581.mp4"
+      }
+    ]
+  }
+}
