@@ -25,6 +25,13 @@ const PASS_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
   ['Ranger talk on the geology of the Grand Tetons', 'Faulting, ice and granite.', ['landscapes']],
   ['Painting the Golden Gate Bridge', 'A maintenance crew works the south tower.', ['landmarks']],
   ['Deer grazing in Cades Cove', 'White-tailed deer at the meadow edge.', ['mammals']],
+  // Battlefields, monuments and military machines are history and engineering
+  // (owner decision 2026-12-05): they stay in the feed.
+  ['Battle of the Atlantic', 'U-576 and Convoy KS-520 off Cape Hatteras.', ['history']],
+  ['World War II shipwrecks off Cape Hatteras', 'Archaeology of an underwater battlefield.', ['history']],
+  ['Civil War soldier’s letters', 'A sergeant writes home from the front.', ['history']],
+  ['Pearl Harbor: 75th anniversary dive', 'A Japanese midget submarine at the bottom.', ['history']],
+  ['Gettysburg battlefield at sunrise', 'Monuments along Cemetery Ridge.', ['history']],
 ];
 
 const BLOCK_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
@@ -41,10 +48,9 @@ const BLOCK_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
 ];
 
 const REVIEW_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
-  ['Battle of the Atlantic', 'U-576 and Convoy KS-520 off Cape Hatteras.', ['history']],
-  ['World War II shipwrecks off Cape Hatteras', 'Archaeology of an underwater battlefield.', ['history']],
-  ['Civil War soldier’s letters', 'A sergeant writes home from the front.', ['history']],
-  ['Pearl Harbor: 75th anniversary dive', 'A Japanese midget submarine at the bottom.', ['history']],
+  ['Combat footage from the Pacific front', 'Marines advance under fire.', ['history']],
+  ['Bombing of the harbor, 1941', 'Ships burn at their moorings.', ['history']],
+  ['Wounded soldiers at the field hospital', 'Surgeons work through the night.', ['history']],
   ['Andersonville prison camp', 'The stockade and its spring.', ['history']],
   ['Riot on Main Street, 1968', 'National Guard on the courthouse steps.', ['history']],
   ['The Johnstown Flood disaster', 'The dam gives way above the valley.', ['history']],
@@ -72,7 +78,7 @@ describe('family review', () => {
     }
   });
 
-  it('sends every war, prison, disaster and animal-kill title to a person', () => {
+  it('sends every combat, prison, disaster and animal-kill title to a person', () => {
     for (const [title, description, subjects] of REVIEW_TITLES) {
       const result = familyReview(text(title, description, subjects));
       expect(result.verdict, title).toBe('review');
@@ -97,8 +103,8 @@ describe('family review', () => {
   });
 
   it('does not block on a place name that contains a trigger word', () => {
-    // 'battle' is a review term and never a block term, so a place name cannot
-    // block; the guards exist so it cannot flood the queue either.
+    // A place name must not send an item anywhere; the guards mask 'kill' in
+    // 'Kill Devil Hills', and 'battle' is no longer a trigger at all.
     const battleCreek = familyReview(text('A walk along Battle Creek'));
     expect(battleCreek.verdict).toBe('pass');
     const killDevil = familyReview(text('The Wright Brothers at Kill Devil Hills'));
@@ -106,11 +112,11 @@ describe('family review', () => {
   });
 
   it('does not mistake a compound for its root word', () => {
-    // 'battleship' has its own entry; it must not also report 'battle'.
-    const ship = familyReview(text('Legendary battleship USS Nevada'));
-    expect(ship.verdict).toBe('review');
-    expect(ship.reasons).toContain('review:battleship');
-    expect(ship.reasons).not.toContain('review:battle');
+    // 'bombardment' has its own entry; it must not also report 'bomb'.
+    const fort = familyReview(text('Bombardment of Fort Sumter'));
+    expect(fort.verdict).toBe('review');
+    expect(fort.reasons).toContain('review:bombardment');
+    expect(fort.reasons).not.toContain('review:bomb');
   });
 
   it('does not fire inside ordinary words', () => {
@@ -121,15 +127,15 @@ describe('family review', () => {
 
   it('is case-folded', () => {
     expect(familyReview(text('MASSACRE AT WOUNDED KNEE')).verdict).toBe('block');
-    expect(familyReview(text('the BATTLE of the atlantic')).verdict).toBe('review');
+    expect(familyReview(text('COMBAT footage from the front')).verdict).toBe('review');
   });
 
   it('reads the description as well as the title', () => {
     const result = familyReview(
-      text('A day at the cape', 'Divers survey a World War II wreck.', ['history']),
+      text('A day at the cape', 'Divers survey a ship sunk in a bombing raid.', ['history']),
     );
     expect(result.verdict).toBe('review');
-    expect(result.reasons).toContain('review:war');
+    expect(result.reasons).toContain('review:bombing');
   });
 });
 
@@ -142,10 +148,10 @@ describe('family gate in production eligibility', () => {
   });
 
   it('keeps a review item out, so nothing publishes before a person sees it', () => {
-    const item = text('Battle of the Atlantic', 'A convoy battle off the cape.', ['history']);
+    const item = text('Bombing of the harbor, 1941', 'Ships burn at their moorings.', ['history']);
     const { eligible, reasons } = evaluateEligibility(item);
     expect(eligible).toBe(false);
-    expect(reasons).toContain('family:review:battle');
+    expect(reasons).toContain('family:review:bombing');
     expect(productionItems([item])).toHaveLength(0);
   });
 
@@ -157,13 +163,13 @@ describe('family gate in production eligibility', () => {
   it('lists review items only, with the terms that sent them there', () => {
     const items = [
       text('Building Hoover Dam'),
-      text('Battle of the Atlantic'),
+      text('Bombing of the harbor, 1941'),
       text('Autopsy of a fallen soldier'),
       text('Andersonville prison camp'),
     ];
     const queue = reviewQueue(items);
     expect(queue.map((q) => q.title).sort()).toEqual(
-      ['Andersonville prison camp', 'Battle of the Atlantic'].sort(),
+      ['Andersonville prison camp', 'Bombing of the harbor, 1941'].sort(),
     );
     expect(queue.every((q) => q.reasons.length > 0 && q.reasons.every((r) => r.startsWith('review:'))))
       .toBe(true);

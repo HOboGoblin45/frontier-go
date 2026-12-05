@@ -8,9 +8,23 @@ before v4.0.0. Their entries are kept below for the history.
 ## [Unreleased]
 
 Wave 1 of the overhaul (history, nature and science; family-safe; Apple TV
-first). Built by ten parallel agents, reviewed and integrated here. Nothing in
-this section changes the app a viewer runs; it changes the catalog pipeline,
-adds tooling and data, and adds research.
+first). Built by ten parallel agents, reviewed and integrated here. The one
+change a viewer sees is the family-safety gate below; the rest changes the
+catalog pipeline, adds tooling and data, and adds research.
+
+### Added
+
+- **Family-safety gate** (`core/catalog/family.ts`), run in the pipeline and
+  again on the client like the rights gate. Block terms (executions, corpses,
+  slurs and the like) keep an item out for good; review terms keep it out
+  until a person clears it, and a clip with no text at all goes to review.
+  Narrowed by owner decision: battlefields, monuments and military machines
+  are history and engineering and stay in; only text describing combat or
+  harm, prisons, riots, disasters, suicide, slavery or segregation goes to
+  review. The first draft held 700 clips (9.76%), mostly battlefield parks;
+  the narrowed gate holds 150 (2.09%). The shipped catalog is re-gated to
+  7,025 clips with the new `tools/ingest/regate.ts`, which also writes the
+  queue to `docs/review/family-queue.json`.
 
 ### Fixed
 

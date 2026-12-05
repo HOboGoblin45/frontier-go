@@ -16,8 +16,9 @@ import { SUBJECT_LABELS } from '../types/subjects';
  *   IN    machines, engineering, logistics, history
  *   OUT   combat, casualties, executions, graphic medical footage, detailed
  *         animal kills, racist or demeaning portrayals
- *   REVIEW anything about war, riot, disaster or prison, and anything the text
- *         below cannot decide
+ *   REVIEW fighting or harm itself, riot, disaster, prison, slavery, and
+ *         anything the text below cannot decide. Battlefields, monuments
+ *         and military machines are IN (owner decision, 2026-12-05).
  *
  * Two verdicts keep an item out of the published feed: 'block' and 'review'.
  * 'review' is not a soft pass - it is a queue, and nothing leaves the queue
@@ -86,20 +87,21 @@ export const FAMILY_BLOCK_TERMS: ReadonlyArray<string> = Object.freeze([
 
 /**
  * Text that requires a person to look before the item can be published.
- * War, riot, disaster and prison are in scope for the history channel, but not
- * without a decision; the same goes for killing and for the history of
- * slavery and segregation, where the framing decides whether the clip is
- * history or a demeaning portrayal.
+ *
+ * Narrowed 2026-12-05 (owner decision): battlefield landscapes, monuments,
+ * museums, uniforms, ships and other military machines are history and
+ * engineering, and they stay in the feed. Words that only say a clip is about
+ * a war or a battlefield ('war', 'battlefield', 'soldiers', 'confederate',
+ * 'gettysburg', 'musket', 'navy') are therefore not review terms. What still
+ * goes to a person is text that describes fighting or harm itself (combat,
+ * gunfire, bombing, killing, the wounded, casualties), prisons and riots,
+ * disasters, suicide, and the history of slavery and segregation, where the
+ * framing decides whether the clip is history or a demeaning portrayal.
  */
 export const FAMILY_REVIEW_TERMS: ReadonlyArray<string> = Object.freeze([
-  'war', 'wars', 'warfare',
-  'battle', 'battles', 'battlefield', 'battlefields', 'battleship',
-  'combat', 'soldier', 'soldiers', 'troop', 'troops',
-  'military', 'army', 'navy', 'veteran', 'veterans',
-  'invasion', 'artillery', 'musket', 'rifle', 'weapon', 'weapons',
-  'gunfire', 'bomb', 'bombing', 'bombed', 'missile', 'torpedo',
-  'd-day', 'pearl harbor', 'gettysburg', 'antietam',
-  'confederate', 'confederacy',
+  'combat', 'firefight', 'gunfire', 'shootout',
+  'bomb', 'bombing', 'bombed', 'bombardment', 'air raid',
+  'invasion', 'ambush', 'bayonet charge',
   'prison', 'prisoner', 'prisoners', 'jail', 'inmate', 'inmates',
   'riot', 'riots', 'uprising', 'rebellion',
   'disaster', 'disasters',
