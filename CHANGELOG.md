@@ -58,6 +58,29 @@ catalog pipeline, adds tooling and data, and adds research.
   `native/AtlasKit`, Swift globe math with its own macOS CI.
 - Research: kid-safe contextual ad partners (`docs/research/AD-PARTNERS.md`).
 
+### Changed
+
+- **App Store listing rewritten for the history, nature, science and space
+  direction** (`store-listing/`). New store name "frontier go: History &
+  Nature", subtitle, keywords, promotional text and description; review
+  notes cover all five sources (National Park Service, NASA, NOAA, Library of
+  Congress, National Archives) and the rule each is cleared by. The "Free. No
+  ads." promise is gone, because ads are the decided business model.
+- **Age rating 13+, not 4+** (Charlie, 2026-12-05), so historical combat
+  footage can be shown; Apple rates infrequent realistic violence 13+. The
+  rating and the advertising flag are now lines in `description.md`, and
+  `asc-store.mjs` sends Apple's current `INFREQUENT` values rather than the
+  deprecated `INFREQUENT_OR_MILD`.
+- `asc-store.mjs` `apply` and `submit` refuse a description that names a
+  source with no clips in the shipped catalog; CI fails the same way, so a
+  source dropping to zero (as the Library of Congress did in November) is
+  caught.
+- `docs/SUBMISSION-CHECKLIST.md` rewritten for frontier go; the Trailer
+  Roulette one moved to `docs/archive/trailer-roulette/`.
+- Store screenshots re-captioned and re-pinned (wildlife, history, globe,
+  collections, deep sea); `store-screenshots.yml` regenerates them on
+  GitHub's runners.
+
 ## [4.4.2] — 2026-09-24
 
 ### Fixed

@@ -78,6 +78,8 @@ export function readListing(dir = LISTING) {
     marketingUrl: urlFrom(md, 'Marketing'),
     privacyPolicyUrl: urlFrom(md, 'Privacy policy'),
     reviewNotes: notesBlock ? notesBlock[1].trim() : '',
+    ageRating: ageRatingFrom(md),
+    advertising: advertisingFrom(md),
   };
   // Apple's limits, checked here so a bad edit fails before any request.
   const limits = { name: 30, subtitle: 30, promotionalText: 170, description: 4000, reviewNotes: 4000 };
@@ -91,8 +93,23 @@ export function readListing(dir = LISTING) {
   return listing;
 }
 
-/** Age rating answers for 4+: documentary footage, no mature content of any kind. */
-export const AGE_RATING_4_PLUS = {
+/** `- Rating: 9+` from the Age rating section. */
+export function ageRatingFrom(markdown) {
+  const m = markdown.match(/^- Rating:\s*(\S+)/m);
+  if (!m) throw new Error('store-listing: no "- Rating:" line under Age rating');
+  if (!AGE_RATINGS[m[1]]) throw new Error(`store-listing: age rating "${m[1]}" is not one of ${Object.keys(AGE_RATINGS).join(', ')}`);
+  return m[1];
+}
+
+/** `- Advertising: yes|no` from the Age rating section. */
+export function advertisingFrom(markdown) {
+  const m = markdown.match(/^- Advertising:\s*(yes|no)\b/im);
+  if (!m) throw new Error('store-listing: no "- Advertising: yes|no" line under Age rating');
+  return m[1].toLowerCase() === 'yes';
+}
+
+/** Answers that are the same at every rating: documentary footage, no mature content. */
+const AGE_RATING_BASE = {
   alcoholTobaccoOrDrugUseOrReferences: 'NONE',
   contests: 'NONE',
   gamblingSimulated: 'NONE',
@@ -116,6 +133,53 @@ export const AGE_RATING_4_PLUS = {
   unrestrictedWebAccess: false,
   userGeneratedContent: false,
 };
+
+/**
+ * Age rating answers by target rating, from Apple's age rating values
+ * (developer.apple.com/help/app-store-connect/reference/age-ratings, read
+ * 2026-12-05): infrequent guns or other weapons is 9+; infrequent realistic
+ * violence is 13+. Apple deprecated INFREQUENT_OR_MILD in favour of
+ * INFREQUENT. Graphic or sadistic violence stays NONE at every level: it makes
+ * an app unpublishable, and the safety gate excludes it.
+ */
+export const AGE_RATINGS = {
+  '4+': { ...AGE_RATING_BASE },
+  '9+': { ...AGE_RATING_BASE, gunsOrOtherWeapons: 'INFREQUENT' },
+  '13+': { ...AGE_RATING_BASE, gunsOrOtherWeapons: 'INFREQUENT', violenceRealistic: 'INFREQUENT' },
+};
+
+/** Kept for callers of the old name. */
+export const AGE_RATING_4_PLUS = AGE_RATINGS['4+'];
+
+/** The answers to send: the rating's, with the listing's advertising flag. */
+export function ageRatingAnswers(listing) {
+  return { ...AGE_RATINGS[listing.ageRating], advertising: listing.advertising };
+}
+
+/**
+ * Sources a description may name, and the catalog provider id that must have
+ * clips for the name to be true. Internet Archive and National Archives share
+ * the 'archives' provider id.
+ */
+export const NAMED_SOURCES = {
+  'National Park Service': 'nps',
+  'Library of Congress': 'loc',
+  'National Archives': 'archives',
+  'NOAA': 'noaa_ocean_exploration',
+  'NASA': 'nasa',
+};
+
+/** Names in the description whose provider has no clips in the catalog. */
+export function sourcesMissingFromCatalog(description, byProvider) {
+  return Object.entries(NAMED_SOURCES)
+    .filter(([name, id]) => new RegExp(`\\b${name}\\b`).test(description) && !(byProvider[id] > 0))
+    .map(([name]) => name);
+}
+
+export function catalogByProvider(root = ROOT) {
+  const meta = JSON.parse(fs.readFileSync(path.join(root, 'app', 'public', 'catalog', 'catalog-meta.json'), 'utf8'));
+  return meta.stats?.byProvider || {};
+}
 
 /** Folder name -> App Store Connect display type. 6.9" and 13" cover every device. */
 export const SCREENSHOT_SETS = {
@@ -257,9 +321,9 @@ async function stepAppInfo(listing) {
   }
 
   const rating = included.find((x) => x.type === 'ageRatingDeclarations');
-  const r = diff(rating?.attributes, AGE_RATING_4_PLUS);
+  const r = diff(rating?.attributes, ageRatingAnswers(listing));
   if (rating && Object.keys(r).length) {
-    await change(`age rating (4+): ${Object.keys(r).join(', ')}`, () =>
+    await change(`age rating (${listing.ageRating}${listing.advertising ? ', advertising' : ''}): ${Object.keys(r).join(', ')}`, () =>
       asc('PATCH', `/v1/ageRatingDeclarations/${rating.id}`, { data: { type: 'ageRatingDeclarations', id: rating.id, attributes: r } }));
   }
 }
@@ -461,6 +525,12 @@ async function main() {
     process.exit(2);
   }
   const listing = readListing();
+  const missing = sourcesMissingFromCatalog(listing.description, catalogByProvider());
+  if (missing.length) {
+    const msg = `the description names ${missing.join(', ')}, which has no clips in the shipped catalog`;
+    if (WRITE) throw new Error(`store-listing: ${msg}. Take the name out of description.md or wait for its ingest.`);
+    console.log(`warning: ${msg}; apply will refuse until that changes.`);
+  }
   const build = await pickBuild();
   const buildVersion = build.marketingVersion;
   console.log(`mode=${MODE} build=${build.attributes.version} (${buildVersion})`);
