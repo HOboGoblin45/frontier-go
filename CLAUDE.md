@@ -56,6 +56,10 @@ No account.
   that failure loud.
 - **The bundle id is load-bearing.** It is the previous product's name and it
   must not be tidied. See `docs/FRONTIER-GO-MIGRATION.md` §7.
+- **Every ad request carries `tfat=1` first, and no identifier.** Child
+  treatment is not a setting. Never add the App Tracking Transparency prompt,
+  `ppid`, `rdid` or the IDFA. A build with the IMA SDK changes the App Privacy
+  answers (`docs/PRIVACY-NUTRITION-LABEL.md`) and the privacy policy first.
 - Charlie is Windows-only with PowerShell 5.1: no `??`, no `&&` chains in
   suggested commands; give plain multi-line blocks.
 
@@ -90,6 +94,7 @@ No account.
 | Dive Replay (app) | `src/state/useDiveReplay.ts`, `ui/screens/DiveScreen.tsx`, `ui/components/DepthScrubber.tsx`, `DivesList.tsx` |
 | Deep Atlas (website) | `tools/site/atlas.ts`, stills `tools/dives/stills.ts` (cache `app/.cache/stills`) |
 | Dive footage mirror | `tools/dives/mirror.ts`, `tools/dives/sigv4.ts`, workflow `mirror-dives.yml` (needs MIRROR_* secrets) |
+| Ads (off; two switches: `FRONTIER_ADS=1` build + `app/data/ads/ads-config.json`) | `src/core/ads/` (config, policy, adTag), `playAdBreak` in `FrontierPlayer.swift` + `AdBreakPlayer.swift` (copy of `native/FrontierAds/Sources/FrontierAdsIMA/`), docs `docs/ADS.md`, `docs/legal/COPPA-COUNSEL-BRIEF.md` |
 | Site URLs (one place) | `core/platform/site.ts` — `https://hobogoblin45.github.io/frontier-go` |
 
 ## Verification status

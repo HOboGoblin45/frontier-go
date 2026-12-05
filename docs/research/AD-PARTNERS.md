@@ -221,6 +221,24 @@ review and compensating with our own blocking rules.
 
 ## Open questions
 
+Follow-up 2026-12-05 (`docs/ADS.md` has the decision and sources):
+
+- **Resolved:** child treatment reaches tvOS. `tfat=1` is a VAST tag
+  parameter (support.google.com/admanager/answer/10678356, `tfat`), and the
+  TFAT page says video requests take it by appending it to the ad tag
+  (answer/3671211, "Google Interactive Media Ads SDK").
+- **Resolved:** a fixed ceiling is possible: `min_ad_duration` /
+  `max_ad_duration` in milliseconds (answer/10678356).
+- **New:** Ad Exchange video requires content "targeted to users age 13 and
+  older" (answer/2554762). Programmatic fill for a family app is doubtful;
+  direct-sold sponsors are not affected.
+- **New:** the IMA iOS 3.34.1 and tvOS 4.18.1 frameworks' own privacy
+  manifests declare Device ID as linked and used for tracking, plus coarse
+  location, advertising data, product interaction, performance and other
+  diagnostic data. See `PRIVACY-NUTRITION-LABEL.md`.
+
+Original list:
+
 - Whether IMA on tvOS carries an age-treatment signal equivalent to TFAT, or
   whether child treatment has to be enforced in Ad Manager ad rules only.
   **UNVERIFIED** — the TFAT page describes ad requests generally `[S22]`.
