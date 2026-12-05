@@ -1,9 +1,10 @@
 name: Store screenshots
 
 # Regenerates the App Store screenshots in store-listing/screenshots/ from the
-# real app (app/tools/screenshots/capture.mjs) and uploads them as an
-# artifact. Review them, then commit them; store-listing.yml uploads whatever
-# is committed.
+# real app (app/tools/screenshots/capture.mjs), uploads them as an artifact
+# and, on a claude/** branch, commits them back to that branch so they are
+# reviewed in its pull request. Nothing reaches frontier-go without a merge;
+# store-listing.yml uploads whatever is committed there.
 #
 # It runs here rather than in a sandbox because the frames pin real clips, and
 # their poster frames come from nps.gov, images.nasa.gov and
@@ -18,7 +19,7 @@ on:
       - '.github/workflows/store-screenshots.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   capture:
@@ -65,3 +66,16 @@ jobs:
             store-listing/screenshots/ipad-13/*.png
           if-no-files-found: error
           retention-days: 30
+
+      - name: Commit to the branch (claude/** pushes only)
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A store-listing/screenshots/iphone-6.9 store-listing/screenshots/ipad-13
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged."
+          else
+            git commit -m "store listing: regenerate screenshots"
+            git push origin "HEAD:${GITHUB_REF}"
+          fi
