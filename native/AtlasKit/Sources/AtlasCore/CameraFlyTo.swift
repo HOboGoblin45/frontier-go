@@ -152,9 +152,13 @@ public enum CameraPath {
     /// - Coincident endpoints: the answer is `d0`, unchanged.
     /// - Ordinary separation: spherical linear interpolation.
     /// - Antipodal endpoints: slerp is undefined because every great circle
-    ///   through `d0` also passes through `d1`. A deterministic perpendicular
-    ///   axis is chosen and the vector rotated about it, so the path is still a
-    ///   great circle and is identical on every device and every run.
+    ///   through `d0` also passes through `d1`. The rotation axis is the
+    ///   body's north axis made perpendicular to `d0`, so the camera travels
+    ///   east along the parallel-like great circle instead of tumbling over a
+    ///   pole (from the equator it stays on the equator). Only when `d0` is at
+    ///   a pole, where that projection vanishes, is a deterministic
+    ///   perpendicular used. Either way the path is a great circle and is
+    ///   identical on every device and every run.
     static func slerpDirection(
         from d0: Vector3,
         to d1: Vector3,
@@ -165,7 +169,8 @@ public enum CameraPath {
 
         let sinTheta = sin(theta)
         if sinTheta < 1e-9 {
-            guard let axis = d0.deterministicPerpendicular() else { return d1 }
+            let towardNorth = Vector3.north - d0.scaled(by: Vector3.north.dot(d0))
+            guard let axis = towardNorth.normalized() ?? d0.deterministicPerpendicular() else { return d1 }
             return d0.rotated(about: axis, by: theta * t).normalized() ?? d1
         }
 

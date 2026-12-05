@@ -66,7 +66,9 @@ public struct GeoPoint: Hashable, Sendable {
     /// care must compare directions rather than longitudes.
     public init?(unitVector v: Vector3) {
         guard let unit = v.normalized() else { return nil }
-        let lat = asin(min(max(unit.y, -1.0), 1.0)) * GeoPoint.radiansToDegrees
+        // atan2 against the horizontal component, not asin(y): asin is
+        // ill-conditioned near the poles and lost about 6e-13 there.
+        let lat = atan2(unit.y, (unit.x * unit.x + unit.z * unit.z).squareRoot()) * GeoPoint.radiansToDegrees
         let lon = atan2(unit.x, unit.z) * GeoPoint.radiansToDegrees
         guard lat.isFinite, lon.isFinite else { return nil }
         self.latitude = min(max(lat, -90.0), 90.0)

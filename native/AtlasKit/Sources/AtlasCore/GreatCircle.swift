@@ -5,22 +5,26 @@ public enum GreatCircle {
 
     /// Central angle between two points, in radians, `0...pi`.
     ///
-    /// Haversine, which stays accurate for the very small angles a globe at
-    /// street scale produces (the law-of-cosines form collapses to zero there)
-    /// and is naturally antimeridian-safe: the longitude difference is wrapped
-    /// into `-180...180` before use, and `sin^2` is even, so a 358 degree gap
-    /// and a 2 degree gap give the same answer.
+    /// The Vincenty special case for a sphere (`atan2` of the cross and dot
+    /// magnitudes, written in latitude and longitude). Haversine was used
+    /// first and is accurate for small angles but ill-conditioned near
+    /// antipodal points, where it disagreed with the vector form by up to
+    /// 2.4e-11 rad. This form is well-conditioned everywhere. The longitude
+    /// difference is wrapped into `-180...180`, so a 358 degree gap and a 2
+    /// degree gap give the same answer.
     public static func centralAngle(from a: GeoPoint, to b: GeoPoint) -> Double {
         let phi1 = a.latitude * GeoPoint.degreesToRadians
         let phi2 = b.latitude * GeoPoint.degreesToRadians
-        let dPhi = (b.latitude - a.latitude) * GeoPoint.degreesToRadians
         let dLambda = GeoPoint.normalizedLongitude(b.longitude - a.longitude) * GeoPoint.degreesToRadians
 
-        let sinPhi = sin(dPhi / 2.0)
-        let sinLambda = sin(dLambda / 2.0)
-        let h = sinPhi * sinPhi + cos(phi1) * cos(phi2) * sinLambda * sinLambda
-        let clamped = min(max(h, 0.0), 1.0)
-        let c = 2.0 * asin(clamped.squareRoot())
+        let sin1 = sin(phi1), cos1 = cos(phi1)
+        let sin2 = sin(phi2), cos2 = cos(phi2)
+        let cosL = cos(dLambda)
+        let east = cos2 * sin(dLambda)
+        let north = cos1 * sin2 - sin1 * cos2 * cosL
+        let y = (east * east + north * north).squareRoot()
+        let x = sin1 * sin2 + cos1 * cos2 * cosL
+        let c = atan2(y, x)
         return min(max(c, 0.0), Double.pi)
     }
 

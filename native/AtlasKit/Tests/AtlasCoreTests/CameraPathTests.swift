@@ -147,9 +147,11 @@ final class CameraPathTests: XCTestCase {
         let end = try camera(.earth, 10, -179, 1000)
         let frames = try CameraPath.flyTo(from: start, to: end, keyframes: 5)
 
-        // Total arc must be 2 degrees, not 358.
+        // Total arc is the short way: 2 degrees of longitude at latitude 10,
+        // which is 2 * asin(cos 10 * sin 1) = 1.96961 degrees, not 358.
         let total = GreatCircle.centralAngle(from: start.direction, to: end.direction)
-        XCTAssertEqual(total * 180 / Double.pi, 2.0, accuracy: 1e-9)
+        let expected = 2 * asin(cos(10 * Double.pi / 180) * sin(Double.pi / 180)) * 180 / Double.pi
+        XCTAssertEqual(total * 180 / Double.pi, expected, accuracy: 1e-9)
 
         // The midpoint is over the antimeridian, not over Greenwich.
         let middle = frames[2].state.point
