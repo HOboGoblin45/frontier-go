@@ -6,10 +6,13 @@ import type { AdsConfig } from './config';
  * Every parameter is from Google's "All VAST ad tag parameters" reference
  * (support.google.com/admanager/answer/10678356), read 2026-12-05:
  *
- * - tfat=1   child age treatment. Personalised ads and remarketing off,
- *            third-party ad vendors and measurement pixels off, IDFA not
- *            transmitted (answer/3671211). First, because Google asks for it
- *            in the first 500 characters. Always sent: not configurable.
+ * - tfat=1   child age treatment (the default). Personalised ads and
+ *            remarketing off, third-party ad vendors and measurement pixels
+ *            off, IDFA not transmitted (answer/3671211).
+ *   tfat=2   teen age treatment (config.ageTreatment = 'teen'). Personalised
+ *            ads and remarketing off, Google's teen ad-serving protections.
+ *            Always one or the other, always first (Google asks for it in the
+ *            first 500 characters); tfat=0 cannot be produced.
  * - npa=1    non-personalised ads.
  * - rdp=1    restricted data processing.
  * - ltd=1    limited ads: IMA treats the request as identifier-less and
@@ -65,7 +68,7 @@ export function contextualParams(ctx: AdContext): string {
 
 export function buildAdTagUrl(config: AdsConfig, ctx: AdContext, muted: boolean): string {
   const params: Array<[string, string]> = [
-    ['tfat', '1'],
+    ['tfat', config.ageTreatment === 'teen' ? '2' : '1'],
     ['npa', '1'],
     ['rdp', '1'],
   ];

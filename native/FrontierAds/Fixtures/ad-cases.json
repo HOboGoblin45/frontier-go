@@ -4,12 +4,14 @@
     "on": {
       "enabled": true, "networkCode": "21234567", "adUnit": "frontier_go/between_clips",
       "intervalSeconds": 600, "maxAdSeconds": 15, "maxBreaksPerHour": 4,
-      "noFillRetrySeconds": 180, "loadTimeoutSeconds": 8, "limitedAds": true
+      "noFillRetrySeconds": 180, "loadTimeoutSeconds": 8, "limitedAds": true,
+      "ageTreatment": "child"
     },
     "onNoLtd": {
       "enabled": true, "networkCode": "21234567", "adUnit": "frontier_go/tv",
       "intervalSeconds": 900, "maxAdSeconds": 30, "maxBreaksPerHour": 2,
-      "noFillRetrySeconds": 300, "loadTimeoutSeconds": 10, "limitedAds": false
+      "noFillRetrySeconds": 300, "loadTimeoutSeconds": 10, "limitedAds": false,
+      "ageTreatment": "teen"
     }
   },
   "parse": [
@@ -26,6 +28,9 @@
     { "name": "limitedAds not boolean", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "limitedAds": "yes" }, "enabled": false },
     { "name": "enabled as the number 1", "raw": { "enabled": 1, "networkCode": "21234567", "adUnit": "a" }, "enabled": false },
     { "name": "interval as a boolean", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "intervalSeconds": true }, "enabled": false },
+    { "name": "age treatment none", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "ageTreatment": "none" }, "enabled": false },
+    { "name": "age treatment as a number", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "ageTreatment": 0 }, "enabled": false },
+    { "name": "teen accepted", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "ageTreatment": "teen" }, "enabled": true },
     { "name": "unknown keys are ignored, cannot switch off child treatment", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "tfat": 0, "childDirected": false }, "enabled": true, "intervalSeconds": 600, "maxAdSeconds": 15, "limitedAds": true }
   ],
   "policy": [
@@ -55,10 +60,10 @@
       "url": "https://pubads.g.doubleclick.net/gampad/ads?tfat=1&npa=1&rdp=1&ltd=1&iu=/21234567/frontier_go/between_clips&sz=640x480&gdfp_req=1&output=vast&env=vp&impl=s&unviewed_position_start=1&plcmt=1&vpa=auto&vpmute=0&min_ad_duration=1000&max_ad_duration=15000&description_url=https://hobogoblin45.github.io/frontier-go/d/ex2104-dive-5-1a2b3c/&cust_params=env%3Ddeepocean%26subj%3Dfish%2Csea-life%2Cbirds%26src%3Dnoaa"
     },
     {
-      "name": "muted, no limited ads, no context, unsafe page URL dropped",
+      "name": "teen treatment, muted, no limited ads, no context, unsafe page URL dropped",
       "config": "onNoLtd", "muted": true,
       "ctx": { "descriptionUrl": "https://example.com/a?b=c&tfat=0" },
-      "url": "https://pubads.g.doubleclick.net/gampad/ads?tfat=1&npa=1&rdp=1&iu=/21234567/frontier_go/tv&sz=640x480&gdfp_req=1&output=vast&env=vp&impl=s&unviewed_position_start=1&plcmt=1&vpa=auto&vpmute=1&min_ad_duration=1000&max_ad_duration=30000"
+      "url": "https://pubads.g.doubleclick.net/gampad/ads?tfat=2&npa=1&rdp=1&iu=/21234567/frontier_go/tv&sz=640x480&gdfp_req=1&output=vast&env=vp&impl=s&unviewed_position_start=1&plcmt=1&vpa=auto&vpmute=1&min_ad_duration=1000&max_ad_duration=30000"
     }
   ]
 }

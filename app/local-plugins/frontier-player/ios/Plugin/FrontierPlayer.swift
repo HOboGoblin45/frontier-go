@@ -1287,12 +1287,16 @@ public class FrontierPlayer: CAPPlugin, CAPBridgedPlugin {
     ///
     /// The JS side decides when (src/core/ads/policy.ts) and builds the
     /// request (src/core/ads/adTag.ts). This side refuses anything that does
-    /// not ask Google for child treatment first, refuses during Picture in
+    /// not open with an age treatment (tfat=1 child or tfat=2 teen, never
+    /// tfat=0), refuses during Picture in
     /// Picture, AirPlay or in the background, and always resolves: a break
     /// that cannot run is a skipped break, never a stalled channel.
     @objc func playAdBreak(_ call: CAPPluginCall) {
-        let prefix = "https://pubads.g.doubleclick.net/gampad/ads?tfat=1&"
-        guard let tag = call.getString("adTagUrl"), tag.hasPrefix(prefix) else {
+        let prefixes = [
+            "https://pubads.g.doubleclick.net/gampad/ads?tfat=1&",
+            "https://pubads.g.doubleclick.net/gampad/ads?tfat=2&",
+        ]
+        guard let tag = call.getString("adTagUrl"), prefixes.contains(where: { tag.hasPrefix($0) }) else {
             call.resolve(["played": false, "outcome": "skipped", "reason": "invalid-tag"])
             return
         }

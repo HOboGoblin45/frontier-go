@@ -15,9 +15,14 @@
  *
  * Parsing fails closed. Anything missing, out of range or of the wrong type
  * turns ads off rather than being repaired, the same rule the rights gate
- * follows. Child treatment (`tfat=1`) is not a setting at all: the ad tag
- * builder always sends it, so no configuration can switch it off.
+ * follows. Age treatment can be `child` (tfat=1, the default) or `teen`
+ * (tfat=2), never "none": the ad tag always opens with one of them, and the
+ * native player refuses a request that does not. Which one to publish is a
+ * legal call (docs/legal/COPPA-COUNSEL-BRIEF.md); the app is rated 13+ but
+ * its footage plainly draws children.
  */
+
+export type AgeTreatment = 'child' | 'teen';
 
 export interface AdsConfig {
   enabled: boolean;
@@ -37,6 +42,8 @@ export interface AdsConfig {
   loadTimeoutSeconds: number;
   /** Send ltd=1: IMA treats the request as identifier-less and stores nothing. */
   limitedAds: boolean;
+  /** Google age treatment for every request: child (tfat=1) or teen (tfat=2). */
+  ageTreatment: AgeTreatment;
 }
 
 export const ADS_DISABLED: AdsConfig = Object.freeze({
@@ -49,6 +56,7 @@ export const ADS_DISABLED: AdsConfig = Object.freeze({
   noFillRetrySeconds: 180,
   loadTimeoutSeconds: 8,
   limitedAds: true,
+  ageTreatment: 'child',
 });
 
 const NETWORK = /^\d{3,20}$/;
@@ -71,6 +79,8 @@ export function parseAdsConfig(raw: unknown): AdsConfig {
   const noFillRetrySeconds = int(r.noFillRetrySeconds ?? ADS_DISABLED.noFillRetrySeconds, 60, 3600);
   const loadTimeoutSeconds = int(r.loadTimeoutSeconds ?? ADS_DISABLED.loadTimeoutSeconds, 2, 20);
   const limitedAds = r.limitedAds ?? ADS_DISABLED.limitedAds;
+  const ageTreatment = r.ageTreatment ?? ADS_DISABLED.ageTreatment;
+  if (ageTreatment !== 'child' && ageTreatment !== 'teen') return ADS_DISABLED;
   if (intervalSeconds === null || maxAdSeconds === null || maxBreaksPerHour === null
     || noFillRetrySeconds === null || loadTimeoutSeconds === null || typeof limitedAds !== 'boolean') {
     return ADS_DISABLED;
@@ -85,6 +95,7 @@ export function parseAdsConfig(raw: unknown): AdsConfig {
     noFillRetrySeconds,
     loadTimeoutSeconds,
     limitedAds,
+    ageTreatment,
   };
 }
 

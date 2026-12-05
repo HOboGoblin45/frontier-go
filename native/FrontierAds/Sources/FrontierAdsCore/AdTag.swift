@@ -3,8 +3,8 @@ import Foundation
 /// The Google Ad Manager VAST request for one break. Mirrors
 /// app/src/core/ads/adTag.ts, which documents every parameter and its source.
 ///
-/// `tfat=1` (child age treatment) is always first and cannot be configured
-/// away. No identifier parameter (ppid, rdid, idtype, is_lat) is ever sent.
+/// An age treatment is always first: `tfat=1` (child, the default) or
+/// `tfat=2` (teen). `tfat=0` cannot be produced. No identifier parameter (ppid, rdid, idtype, is_lat) is ever sent.
 public struct AdContext: Sendable {
     public var environment: String?
     public var subjects: [String]
@@ -57,7 +57,7 @@ public enum AdTag {
     }
 
     public static func url(_ config: AdsConfig, _ ctx: AdContext, muted: Bool) -> String {
-        var params: [(String, String)] = [("tfat", "1"), ("npa", "1"), ("rdp", "1")]
+        var params: [(String, String)] = [("tfat", config.ageTreatment == .teen ? "2" : "1"), ("npa", "1"), ("rdp", "1")]
         if config.limitedAds { params.append(("ltd", "1")) }
         params += [
             ("iu", "/\(config.networkCode)/\(config.adUnit)"),

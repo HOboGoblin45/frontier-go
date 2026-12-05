@@ -7,5 +7,6 @@
   "maxBreaksPerHour": 4,
   "noFillRetrySeconds": 180,
   "loadTimeoutSeconds": 8,
-  "limitedAds": true
+  "limitedAds": true,
+  "ageTreatment": "child"
 }

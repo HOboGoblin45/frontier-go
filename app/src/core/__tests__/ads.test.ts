@@ -109,13 +109,16 @@ describe('ad tag', () => {
     });
   }
 
-  it('always asks for child treatment, first, and never sends an identifier', () => {
+  it('always opens with an age treatment (child unless teen is published) and never sends an identifier', () => {
     for (const name of Object.keys(FIXTURE.configs)) {
-      const url = buildAdTagUrl(config(name), {}, false);
+      const cfg = config(name);
+      const url = buildAdTagUrl(cfg, {}, false);
       const query = url.split('?')[1];
-      expect(query.startsWith('tfat=1&')).toBe(true);
-      expect(url.indexOf('tfat=1')).toBeLessThan(500);
-      for (const banned of ['ppid', 'rdid', 'idtype', 'is_lat', 'tfat=0', 'tfat=2']) {
+      const tfat = cfg.ageTreatment === 'teen' ? 'tfat=2' : 'tfat=1';
+      expect(query.startsWith(`${tfat}&`)).toBe(true);
+      expect(url.indexOf(tfat)).toBeLessThan(500);
+      expect(query.split('&').filter((p) => p.startsWith('tfat='))).toEqual([tfat]);
+      for (const banned of ['ppid', 'rdid', 'idtype', 'is_lat', 'tfat=0']) {
         expect(query.split('&').some((p) => p.startsWith(banned))).toBe(false);
       }
     }

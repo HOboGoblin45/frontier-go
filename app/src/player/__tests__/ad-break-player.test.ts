@@ -32,8 +32,12 @@ describe('AdBreakPlayer', () => {
     expect(podspec).toMatch(/if ENV\['FRONTIER_ADS'\] == '1'\s+s\.dependency 'GoogleAds-IMA-iOS-SDK'/);
   });
 
-  it('the native side refuses a request that does not open with child treatment', () => {
-    expect(plugin).toContain('"https://pubads.g.doubleclick.net/gampad/ads?tfat=1&"');
+  it('the native side accepts only tags that open with child or teen treatment', () => {
+    const accepted = [...plugin.matchAll(/"(https:\/\/pubads\.g\.doubleclick\.net\/gampad\/ads\?[^"]*)"/g)].map((m) => m[1]);
+    expect(accepted.sort()).toEqual([
+      'https://pubads.g.doubleclick.net/gampad/ads?tfat=1&',
+      'https://pubads.g.doubleclick.net/gampad/ads?tfat=2&',
+    ]);
   });
 
   it('nothing asks for tracking permission', () => {

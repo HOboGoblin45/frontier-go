@@ -118,8 +118,16 @@ final class FixtureTests: XCTestCase {
         let cfg = AdsConfig.parse(data: Data(#"{"enabled":true,"networkCode":"21234567","adUnit":"a","limitedAds":false}"#.utf8))
         let query = AdTag.url(cfg, AdContext(), muted: false).components(separatedBy: "?")[1]
         XCTAssertTrue(query.hasPrefix("tfat=1&"))
-        for banned in ["ppid", "rdid", "idtype", "is_lat"] {
+        for banned in ["ppid", "rdid", "idtype", "is_lat", "tfat=0"] {
             XCTAssertFalse(query.components(separatedBy: "&").contains { $0.hasPrefix(banned) }, banned)
         }
+    }
+
+    func testTeenTreatmentFirstWhenPublished() {
+        let cfg = AdsConfig.parse(data: Data(#"{"enabled":true,"networkCode":"21234567","adUnit":"a","ageTreatment":"teen"}"#.utf8))
+        XCTAssertEqual(cfg.ageTreatment, .teen)
+        let query = AdTag.url(cfg, AdContext(), muted: false).components(separatedBy: "?")[1]
+        XCTAssertTrue(query.hasPrefix("tfat=2&"))
+        XCTAssertEqual(query.components(separatedBy: "&").filter { $0.hasPrefix("tfat=") }, ["tfat=2"])
     }
 }

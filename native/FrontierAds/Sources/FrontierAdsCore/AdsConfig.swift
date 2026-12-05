@@ -3,8 +3,13 @@ import Foundation
 /// Ad configuration, published by the website. Mirrors app/src/core/ads/config.ts.
 ///
 /// Parsing fails closed: anything missing, out of range or of the wrong type
-/// gives `AdsConfig.disabled`. Child treatment is not a field: the ad tag
-/// always sends `tfat=1`.
+/// gives `AdsConfig.disabled`. Age treatment is child (`tfat=1`, the default)
+/// or teen (`tfat=2`); there is no value that turns it off.
+public enum AgeTreatment: String, Equatable, Sendable {
+    case child
+    case teen
+}
+
 public struct AdsConfig: Equatable, Sendable {
     public var enabled: Bool
     public var networkCode: String
@@ -15,10 +20,11 @@ public struct AdsConfig: Equatable, Sendable {
     public var noFillRetrySeconds: Int
     public var loadTimeoutSeconds: Int
     public var limitedAds: Bool
+    public var ageTreatment: AgeTreatment
 
     public init(enabled: Bool, networkCode: String, adUnit: String, intervalSeconds: Int,
                 maxAdSeconds: Int, maxBreaksPerHour: Int, noFillRetrySeconds: Int,
-                loadTimeoutSeconds: Int, limitedAds: Bool) {
+                loadTimeoutSeconds: Int, limitedAds: Bool, ageTreatment: AgeTreatment = .child) {
         self.enabled = enabled
         self.networkCode = networkCode
         self.adUnit = adUnit
@@ -28,6 +34,7 @@ public struct AdsConfig: Equatable, Sendable {
         self.noFillRetrySeconds = noFillRetrySeconds
         self.loadTimeoutSeconds = loadTimeoutSeconds
         self.limitedAds = limitedAds
+        self.ageTreatment = ageTreatment
     }
 
     public static let disabled = AdsConfig(
@@ -54,9 +61,17 @@ public struct AdsConfig: Equatable, Sendable {
         case .bool(let b)?: limited = b
         default: return .disabled
         }
+        var age = d.ageTreatment
+        switch r["ageTreatment"] {
+        case nil: break
+        case .string(let s)?:
+            guard let a = AgeTreatment(rawValue: s) else { return .disabled }
+            age = a
+        default: return .disabled
+        }
         return AdsConfig(enabled: true, networkCode: network, adUnit: unit, intervalSeconds: interval,
                          maxAdSeconds: maxAd, maxBreaksPerHour: perHour, noFillRetrySeconds: retry,
-                         loadTimeoutSeconds: timeout, limitedAds: limited)
+                         loadTimeoutSeconds: timeout, limitedAds: limited, ageTreatment: age)
     }
 
     /// Parse raw JSON bytes. Bad JSON, or anything but an object, means no ads.
