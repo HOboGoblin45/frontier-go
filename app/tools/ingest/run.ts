@@ -15,6 +15,7 @@ import { runPipeline, stampAddedAt, type StreamProbe } from '../../src/core/cata
 import type { FrontierCatalog, FrontierMediaItem } from '../../src/core/types/media';
 import { isAgencyTitleCard } from '../../src/core/catalog/artwork';
 import { subjectsFor } from '../../src/core/catalog/subjects';
+import { compareProviderCounts } from '../../src/core/catalog/sourceGuard';
 import jpeg from 'jpeg-js';
 import { ADAPTERS } from '../../src/providers/index';
 import type { DiveIndex } from '../../src/core/dives/types';
@@ -155,6 +156,40 @@ async function main() {
       + `from the previous catalog (${[...new Set(kept.map((i) => i.provider))].join(', ')}). The fetch, normalise and `
       + 'rejection counts below are for the refreshed providers; "published" is the whole catalog.';
   }
+
+  // A provider that used to publish and now publishes nothing is a broken
+  // source, not a quiet week. Refuse to overwrite a good catalog with one that
+  // lost a source unless a human says the drop is intended. The comparison is
+  // against catalog-meta.json on disk, read before this run overwrites it.
+  let previousCounts: Record<string, number> | null = null;
+  try {
+    const meta = JSON.parse(await readFile(resolve(OUT_DIR, 'catalog-meta.json'), 'utf8')) as {
+      stats?: { byProvider?: Record<string, number> };
+    };
+    previousCounts = meta.stats?.byProvider ?? null;
+  } catch { /* first ever run: nothing to compare */ }
+  // A --providers run only refreshes that subset; the rest are not expected in
+  // its stats, so hold the comparison to the providers this run touched.
+  const refreshed = only ? new Set<string>(adapters.map((a) => a.provider)) : null;
+  const inScope = (counts: Record<string, number>) => (refreshed
+    ? Object.fromEntries(Object.entries(counts).filter(([p]) => refreshed.has(p)))
+    : counts);
+  const drops = previousCounts
+    ? compareProviderCounts(inScope(previousCounts), inScope(catalog.stats.byProvider))
+    : [];
+  if (drops.length > 0) {
+    console.error('');
+    console.error('::error::source drop guard: a provider lost most or all of its items');
+    for (const d of drops) {
+      console.error(`  ${d.provider}: ${d.previous} -> ${d.current} (${Math.round(d.dropFraction * 100)}% gone)`);
+    }
+    if (process.env.ALLOW_SOURCE_DROP !== '1') {
+      console.error('  Refusing to publish. Set ALLOW_SOURCE_DROP=1 to allow it deliberately.');
+      process.exit(1);
+    }
+    console.error('  ALLOW_SOURCE_DROP=1 set; publishing anyway.');
+  }
+
   catalog.items = stampAddedAt(catalog.items, previous, catalog.generatedAt);
   const arrived = catalog.items.filter((i) => i.addedAt === catalog.generatedAt).length;
   console.log(`  new since the previous catalog: ${arrived}`);
