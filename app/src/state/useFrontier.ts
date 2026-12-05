@@ -5,7 +5,11 @@ import { INITIAL_PLAYBACK_STATE } from '../core/types/playback';
 import type { DiscoveryHistory, SavedDiscovery } from '../core/types/history';
 import { EMPTY_HISTORY } from '../core/types/history';
 import { loadCatalog, loadRemoteCatalog, shouldAdopt, type LoadedCatalog } from '../core/catalog/catalog';
-import { REMOTE_CATALOG_URL } from '../core/platform/site';
+import { ADS_CONFIG_URL, REMOTE_CATALOG_URL } from '../core/platform/site';
+import {
+  ADS_DISABLED, EMPTY_LEDGER, adContextFor, buildAdTagUrl, decideAdBreak, loadAdsConfig, recordBreak, recordWatched,
+  type AdLedger, type AdOutcome, type AdsConfig,
+} from '../core/ads';
 import type { Collection } from '../core/catalog/collections';
 import { buildDeck } from '../core/shuffle/engine';
 import { constraintForItem, type ExplorationConstraint } from '../core/shuffle/constraint';
@@ -14,7 +18,7 @@ import { toggleSaved } from '../core/history/saved';
 import { get, set, KEYS } from '../core/platform/storage';
 import { track } from '../core/analytics/analytics';
 import * as haptics from '../core/platform/haptics';
-import FrontierPlayer, { assertNative, toPlayable } from '../player/frontierPlayer';
+import FrontierPlayer, { adsSdk, assertNative, playAdBreak, toPlayable } from '../player/frontierPlayer';
 
 /**
  * The channel.
@@ -53,6 +57,8 @@ export interface FrontierState {
   travel: TravelEvent | null;
   nativeWarning: string | null;
   starved: boolean;
+  /** An ad break is on screen (the native overlay covers the interface). */
+  adBreak: boolean;
 }
 
 export function useFrontier() {
@@ -69,6 +75,7 @@ export function useFrontier() {
   const [nativeWarning, setNativeWarning] = useState<string | null>(null);
   const [starved, setStarved] = useState(false);
   const [localHealth, setLocalHealth] = useState<LocalHealthMap>({});
+  const [adBreak, setAdBreak] = useState(false);
 
   // Refs hold everything the event handlers need without re-subscribing.
   const deckRef = useRef<FrontierMediaItem[]>([]);
@@ -92,6 +99,16 @@ export function useFrontier() {
    * replaced by, channel items.
    */
   const suspendedRef = useRef(false);
+
+  // Ads (src/core/ads). Off until the website's ads-config.json says on AND
+  // the build carries the IMA SDK. The ledger is this session's alone: it is
+  // never stored and never sent anywhere.
+  const adsConfigRef = useRef<AdsConfig>(ADS_DISABLED);
+  const adsSdkRef = useRef(false);
+  const adLedgerRef = useRef<AdLedger>(EMPTY_LEDGER);
+  const adBusyRef = useRef(false);
+  const playbackRef = useRef<PlaybackState>(INITIAL_PLAYBACK_STATE);
+  useEffect(() => { playbackRef.current = playback; }, [playback]);
 
   const pool = useMemo(() => {
     if (!catalog) return [];
@@ -141,6 +158,7 @@ export function useFrontier() {
     if (!item) return;
     const watched = positionRef.current;
     const duration = durationRef.current;
+    adLedgerRef.current = recordWatched(adLedgerRef.current, watched);
     const completed = reason === 'ended'
       || completedRef.current
       || (duration > 0 && watched >= duration - 1.5);
@@ -169,6 +187,38 @@ export function useFrontier() {
     if (reason === 'ended') track('auto_advance', { itemId: item.id });
     completedRef.current = false;
     positionRef.current = 0;
+  }, []);
+
+  // ----------------------------------------------------------------- ads
+
+  /**
+   * At a transition into `item`, play an ad break if one is due. Never blocks
+   * the channel: the next clip is already loaded and paused behind the ad, and
+   * any failure is a skipped break.
+   */
+  const maybeAdBreak = useCallback(async (item: FrontierMediaItem) => {
+    if (adBusyRef.current) return;
+    const config = adsConfigRef.current;
+    const p = playbackRef.current;
+    const decision = decideAdBreak(config, adLedgerRef.current, {
+      nowSeconds: Date.now() / 1000,
+      sdkAvailable: adsSdkRef.current,
+      suspended: suspendedRef.current,
+      pipActive: p.pipActive,
+      airPlayActive: p.airPlayActive,
+      foreground: typeof document === 'undefined' || document.visibilityState !== 'hidden',
+    });
+    if (!decision.due) return;
+    adBusyRef.current = true;
+    try {
+      const res = await playAdBreak(buildAdTagUrl(config, adContextFor(item), p.muted), config.loadTimeoutSeconds);
+      if (res.outcome === 'unavailable') adsSdkRef.current = false;
+      const outcome: AdOutcome = res.played ? 'played' : res.outcome === 'no-fill' ? 'no-fill' : 'error';
+      adLedgerRef.current = recordBreak(config, adLedgerRef.current, outcome, Date.now() / 1000);
+      track('ad_break', { outcome: res.outcome, reason: res.reason || null });
+    } finally {
+      adBusyRef.current = false;
+    }
   }, []);
 
   // -------------------------------------------------------------- events
@@ -257,7 +307,10 @@ export function useFrontier() {
         haptics.travel();
 
         void primeNext();
+        void maybeAdBreak(next);
       });
+
+      await on('onAdBreak', (d) => { setAdBreak(!!d.active); });
 
       await on('onQueueStarved', () => {
         if (suspendedRef.current) return;
@@ -276,7 +329,7 @@ export function useFrontier() {
     })();
 
     return () => { cancelled = true; removers.forEach((r) => r()); };
-  }, [closeOutCurrent, primeNext, takeNext]);
+  }, [closeOutCurrent, maybeAdBreak, primeNext, takeNext]);
 
   // ---------------------------------------------------------------- boot
 
@@ -307,6 +360,14 @@ export function useFrontier() {
 
         const check = await assertNative();
         if (!check.ok) setNativeWarning(check.message || 'Native player unavailable');
+
+        // The ad switch. Not awaited: no ad can be due for ten minutes, and
+        // any failure leaves ads off.
+        void Promise.all([adsSdk(), loadAdsConfig(ADS_CONFIG_URL)]).then(([sdk, config]) => {
+          if (cancelled) return;
+          adsSdkRef.current = sdk !== '';
+          adsConfigRef.current = config;
+        });
 
         // New footage without an app update. The bundled catalog is already
         // playing; this only ever swaps in a newer, healthy one, and only the
@@ -535,6 +596,7 @@ export function useFrontier() {
     travel,
     nativeWarning,
     starved,
+    adBreak,
   };
 
   return {

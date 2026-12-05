@@ -36,4 +36,5 @@ CAP_PLUGIN(FrontierPlayer, "FrontierPlayer",
     CAP_PLUGIN_METHOD(setNowPlayingMetadata, CAPPluginReturnPromise);
     CAP_PLUGIN_METHOD(setVideoInsets, CAPPluginReturnPromise);
     CAP_PLUGIN_METHOD(getDiagnostics, CAPPluginReturnPromise);
+    CAP_PLUGIN_METHOD(playAdBreak, CAPPluginReturnPromise);
 )

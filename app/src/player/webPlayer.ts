@@ -1,5 +1,5 @@
 import { WebPlugin } from '@capacitor/core';
-import type { FrontierPlayerPlugin, PlayableItem } from './types';
+import type { AdBreakResult, FrontierPlayerPlugin, PlayableItem } from './types';
 
 /**
  * Web implementation.
@@ -254,6 +254,11 @@ export class WebFrontierPlayer extends WebPlugin implements FrontierPlayerPlugin
   async getState() { return this.snapshot() as never; }
   async setNowPlayingMetadata() { return { applied: false }; }
   async getDiagnostics() {
-    return { native: false, implementation: 'web-video-element', pipSupported: !!document.pictureInPictureEnabled };
+    return { native: false, implementation: 'web-video-element', pipSupported: !!document.pictureInPictureEnabled, adsSdk: '' };
+  }
+
+  /** The web build carries no ad SDK; the channel simply carries on. */
+  async playAdBreak(): Promise<AdBreakResult> {
+    return { played: false, outcome: 'unavailable', reason: 'web build' };
   }
 }

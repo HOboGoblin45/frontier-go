@@ -69,6 +69,8 @@ async function main() {
   await mkdir(resolve(OUT, 'catalog'), { recursive: true });
   await writeFile(resolve(OUT, 'catalog/frontier-catalog.json'), raw);
   await cp(resolve(APP, 'public/catalog/catalog-meta.json'), resolve(OUT, 'catalog/catalog-meta.json'));
+  // The ad switch the app reads at launch. Off until Charlie turns it on.
+  await cp(resolve(APP, 'data/ads/ads-config.json'), resolve(OUT, 'ads-config.json'));
 
   // One page per clip that passes the client's own gate - the same gate the
   // app applies - so a link never advertises something the app would refuse.
