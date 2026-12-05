@@ -72,12 +72,12 @@ public struct Gates: Sendable {
             return FamilyResult(verdict: .review, reasons: ["review:missing-text"])
         }
         var text = raw
+        // Literal, as JavaScript's split/join is: no Unicode normalisation.
         for place in rules.family.placeGuards {
-            text = text.replacingOccurrences(of: place, with: " ")
+            text = text.replacingOccurrences(of: place, with: " ", options: .literal)
         }
-        let scalars = Array(text.unicodeScalars)
-        let block = blockTerms.filter { Gates.containsWholeWord(scalars, $0) }.map { "block:\($0)" }
-        let review = reviewTerms.filter { Gates.containsWholeWord(scalars, $0) }.map { "review:\($0)" }
+        let block = blockTerms.filter { Gates.containsWholeWord(text, $0) }.map { "block:\($0)" }
+        let review = reviewTerms.filter { Gates.containsWholeWord(text, $0) }.map { "review:\($0)" }
         if !block.isEmpty { return FamilyResult(verdict: .block, reasons: block + review) }
         if !review.isEmpty { return FamilyResult(verdict: .review, reasons: review) }
         return FamilyResult(verdict: .pass, reasons: [])
@@ -85,25 +85,18 @@ public struct Gates: Sendable {
 
     /// The TypeScript matcher is `(^|[^a-z0-9])term($|[^a-z0-9])` over the
     /// lower-cased text: a hit needs a non-ASCII-alphanumeric (or the edge) on
-    /// both sides. Matching on unicode scalars mirrors that one-for-one; a
-    /// Character-level match would treat combining marks differently.
-    static func containsWholeWord(_ text: [Unicode.Scalar], _ term: String) -> Bool {
-        let needle = Array(term.unicodeScalars)
-        guard !needle.isEmpty, needle.count <= text.count else { return false }
-        var start = 0
-        while start + needle.count <= text.count {
-            var match = true
-            for k in 0..<needle.count where text[start + k] != needle[k] {
-                match = false
-                break
-            }
-            if match {
-                let beforeOK = start == 0 || !isWordScalar(text[start - 1])
-                let end = start + needle.count
-                let afterOK = end == text.count || !isWordScalar(text[end])
-                if beforeOK && afterOK { return true }
-            }
-            start += 1
+    /// both sides. The search is a literal (no normalisation) substring search,
+    /// and the boundary test looks at the neighbouring unicode scalar, which
+    /// is what a JavaScript regex character class sees.
+    static func containsWholeWord(_ text: String, _ term: String) -> Bool {
+        guard !term.isEmpty else { return false }
+        let scalars = text.unicodeScalars
+        var from = text.startIndex
+        while from < text.endIndex, let r = text.range(of: term, options: .literal, range: from..<text.endIndex) {
+            let beforeOK = r.lowerBound == text.startIndex || !isWordScalar(scalars[scalars.index(before: r.lowerBound)])
+            let afterOK = r.upperBound == text.endIndex || !isWordScalar(scalars[r.upperBound])
+            if beforeOK && afterOK { return true }
+            from = scalars.index(after: r.lowerBound)
         }
         return false
     }

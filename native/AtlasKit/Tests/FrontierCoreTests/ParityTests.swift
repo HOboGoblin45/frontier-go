@@ -15,9 +15,14 @@ final class ParityTests: XCTestCase {
         let data = try Data(contentsOf: shippedCatalogURL)
         let raw = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let rawCount = try XCTUnwrap(raw["items"] as? [Any]).count
+        let t0 = Date()
         let file = try JSONDecoder().decode(CatalogFile.self, from: data)
+        let t1 = Date()
         XCTAssertEqual(file.items.count, rawCount, "items the Swift model could not decode")
         XCTAssertGreaterThan(Gates().productionItems(file.items).count, 1000)
+        let t2 = Date()
+        // Startup cost on a TV is decode plus gate; printed so CI shows it.
+        print(String(format: "catalog: %d items, decode %.2f s, gate %.2f s (debug build)", file.items.count, t1.timeIntervalSince(t0), t2.timeIntervalSince(t1)))
     }
 
     func testSwiftAndTypeScriptGatesAgreeOnEveryShippedItem() throws {
