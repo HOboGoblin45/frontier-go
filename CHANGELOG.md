@@ -25,6 +25,12 @@ catalog pipeline, adds tooling and data, and adds research.
   first draft held 700 clips (9.76%); this holds 2 (0.03%). The shipped
   catalog is re-gated to 7,173 clips with the new `tools/ingest/regate.ts`,
   which also writes the queue to `docs/review/family-queue.json`.
+- **Internet Archive: Prelinger Archives** registered as a provider. A live
+  check in CI (`archive-sample-check.yml`) found 1,886 of 10,573 films with a
+  public-domain or CC0 record, 56 of 60 sampled films eligible, and every
+  sampled MP4 reachable with byte ranges. Films carry no coordinates, so they
+  play in channels but do not appear on the globe. U.S. Government Films is
+  built but not registered (2 of 60 sampled films eligible).
 
 ### Fixed
 
