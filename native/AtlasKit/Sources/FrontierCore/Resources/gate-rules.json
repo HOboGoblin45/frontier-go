@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "family": {
+    "blockTerms": [
+      "execution",
+      "executions",
+      "torture",
+      "tortured",
+      "decapitate",
+      "decapitated",
+      "behead",
+      "beheaded",
+      "beheading",
+      "dismember",
+      "dismembered",
+      "mutilate",
+      "mutilated",
+      "mutilation",
+      "gore",
+      "gory",
+      "bloodbath",
+      "corpse",
+      "corpses",
+      "autopsy",
+      "rape",
+      "raped",
+      "rapist",
+      "nude",
+      "nudity",
+      "topless",
+      "blackface",
+      "brownface",
+      "racial slur",
+      "hate speech"
+    ],
+    "reviewTerms": [
+      "graphic content",
+      "graphic footage",
+      "graphic images",
+      "disturbing images",
+      "disturbing footage",
+      "viewer discretion",
+      "massacre",
+      "massacred",
+      "genocide",
+      "holocaust",
+      "atrocity",
+      "atrocities",
+      "ethnic cleansing",
+      "lynching",
+      "lynched",
+      "concentration camp",
+      "death camp",
+      "gas chamber",
+      "suicide"
+    ],
+    "placeGuards": [
+      "battle creek",
+      "battle mountain",
+      "kill devil hills",
+      "kill devil hill"
+    ]
+  },
+  "subjectLabels": {
+    "mammals": "Mammals",
+    "birds": "Birds",
+    "reptiles_amphibians": "Reptiles and amphibians",
+    "fish": "Fish",
+    "sea_life": "Sea life",
+    "insects": "Insects and spiders",
+    "plants": "Plants and fungi",
+    "landscapes": "Landscapes",
+    "landmarks": "Landmarks",
+    "history": "Human history",
+    "native_heritage": "Native heritage",
+    "deep_sea": "Deep sea",
+    "space": "Space"
+  },
+  "safetyBlockingFlags": [
+    "graphicContent",
+    "disturbingContent",
+    "identifiablePersons",
+    "sensitiveMilitaryContent",
+    "explicitContent",
+    "uncertainRights"
+  ],
+  "eligibility": {
+    "minDurationSeconds": 8,
+    "maxDurationSeconds": 1500,
+    "minWidth": 640,
+    "minHeight": 360
+  },
+  "rights": {
+    "distributable": [
+      "public_domain",
+      "government_work",
+      "cc0",
+      "cc_by",
+      "cc_by_sa",
+      "commercial_license"
+    ]
+  }
+}

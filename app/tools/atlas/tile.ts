@@ -217,7 +217,9 @@ async function main(): Promise<void> {
   if (!fs.existsSync(args.source)) throw new Error(`source not found: ${args.source}`);
 
   const entry = manifest.datasets.find((d) => d.id === args.body || d.body === args.body);
-  const body = entry?.body ?? args.body;
+  // The output directory is the dataset id, not the body: Earth has a day and a
+  // night dataset, and naming both `earth` would let the second overwrite the first.
+  const body = entry?.id ?? args.body;
 
   const meta = await sharp(args.source).metadata();
   if (!meta.width || !meta.height) throw new Error('could not read source dimensions');

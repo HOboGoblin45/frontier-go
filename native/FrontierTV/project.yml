@@ -1,0 +1,82 @@
+# XcodeGen spec for the Apple TV app. There is no .xcodeproj in the
+# repository: development happens on Windows, so the project is generated on
+# the macOS CI runner (`xcodegen generate`) and never edited by hand.
+name: FrontierTV
+options:
+  deploymentTarget:
+    tvOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  AtlasKit:
+    path: ../AtlasKit
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    # Shown on the App Store; the iPhone app keeps its own version line.
+    MARKETING_VERSION: "4.5.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  FrontierTV:
+    type: application
+    platform: tvOS
+    sources:
+      - path: Sources
+      - path: Resources/Atlas
+        type: folder
+        buildPhase: resources
+      # The same catalog the iPhone app ships, so the channel can start
+      # before the network answers. Gated again on device.
+      - path: ../../app/public/catalog/frontier-catalog.json
+        buildPhase: resources
+    dependencies:
+      - package: AtlasKit
+        product: AtlasCore
+      - package: AtlasKit
+        product: FrontierCore
+      - package: AtlasKit
+        product: AtlasScene
+      - sdk: DeviceDiscoveryUI.framework
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: frontier go
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [arm64]
+        UIUserInterfaceStyle: Dark
+        ITSAppUsesNonExemptEncryption: false
+        NSLocalNetworkUsageDescription: frontier go connects to your iPhone so you can use it to spin the globe and search for places.
+        NSApplicationServices:
+          Browses:
+            - NSApplicationServiceIdentifier: frontier-remote
+              NSApplicationServicePlatformSupport: [iOS]
+              NSApplicationServiceUsageDescription: Use your iPhone to spin the globe and search for places on the TV.
+    settings:
+      base:
+        # Same bundle id as the iPhone app: one App Store record, one
+        # purchase, both platforms. Load-bearing; see FRONTIER-GO-MIGRATION.md.
+        PRODUCT_BUNDLE_IDENTIFIER: app.trailerroulette.ios
+        PRODUCT_NAME: FrontierTV
+        TARGETED_DEVICE_FAMILY: "3"
+        GENERATE_INFOPLIST_FILE: NO
+  FrontierTVTests:
+    type: bundle.unit-test
+    platform: tvOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: FrontierTV
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.trailerroulette.ios.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  FrontierTV:
+    build:
+      targets:
+        FrontierTV: all
+        FrontierTVTests: [test]
+    test:
+      targets:
+        - FrontierTVTests

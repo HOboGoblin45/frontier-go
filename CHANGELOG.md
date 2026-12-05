@@ -14,6 +14,36 @@ catalog pipeline, adds tooling and data, and adds research.
 
 ### Added
 
+- **Apple TV app** (`native/FrontierTV`, tvOS 26). A shuffled channel that
+  starts playing on launch in Apple's native player (Siri Remote scrubbing,
+  info panel, AirPlay and audio routes for free), with Shuffle and "Show on
+  the Atlas" in the transport bar and the title, place and credit on every
+  clip. Same App Store record and bundle id as the iPhone app. Built and
+  tested in the tvOS simulator on GitHub's Mac runners from an XcodeGen spec;
+  not yet run on an Apple TV.
+- **The Atlas, native** (`native/AtlasKit/Sources/AtlasScene`). A RealityKit
+  globe of Earth, the Moon and Mars under the NASA star map, with clustered
+  pins, a centre reticle that snaps to the nearest place, great-circle
+  fly-to, and a place sheet with "Play all". Siri Remote: swipe to spin,
+  click up/down to zoom, left/right to change body, click to open, Play/Pause
+  to play the place. Region reference points are drawn smaller and
+  translucent and labelled as such; mission footage with no published point
+  is listed with its body, never pinned.
+- **Swift port of the client gates and shuffle** (`FrontierCore`). Rights,
+  safety, family and eligibility run on the TV exactly as on iPhone. The
+  word lists and thresholds are exported from TypeScript
+  (`tools/native/export.ts --rules`), not copied; `gateRules.test.ts` fails
+  on drift, and the AtlasKit workflow runs both gates over the whole shipped
+  catalog and fails on any disagreement.
+- **iPhone-as-controller, TV half.** Apple's DeviceDiscoveryUI picker and a
+  framed JSON protocol with size limits and input clamping. The iPhone half
+  (advertising the service from the iPhone app) is not built yet.
+- **Atlas imagery workflow** (`atlas-tiles.yml`). Downloads the manifest's
+  public-domain imagery, reduces the 92,160 px USGS Mars mosaic to 16,384 px,
+  cuts every dataset into the 512 px tile pyramid, publishes it as the
+  `atlas-tiles` release asset (served at `/atlas/` by the site deploy), and
+  commits the 2048 px base image each body bundles in the TV app.
+
 - **Family-safety gate** (`core/catalog/family.ts`), run in the pipeline and
   again on the client like the rights gate, at the classroom standard (owner
   decision: the best real footage over strict rules). Historical war and
@@ -33,6 +63,16 @@ catalog pipeline, adds tooling and data, and adds research.
   built but not registered (2 of 60 sampled films eligible).
 
 ### Fixed
+
+- **Eligibility let an incomplete safety record through.** A safety record
+  with a flag missing, or set to something other than `true`/`false`, failed
+  `safetyIsClear` but recorded no reason, so `evaluateEligibility` called the
+  item eligible. It now records `safety:incomplete` and rejects it. Found by
+  the Swift port's tests; no shipped item was affected (the parity run gates
+  all 7,173 the same way).
+- `tools/atlas/tile.ts` wrote day and night Earth into the same `earth/`
+  folder, so whichever ran second overwrote the first. Tiles now go under the
+  dataset id (`earth-day/`, `earth-night/`).
 
 - **The Library of Congress feed fell from 403 clips to 0 (Nov 2026) without
   any alert.** loc.gov answers bursts with a Cloudflare challenge (HTTP 429);
