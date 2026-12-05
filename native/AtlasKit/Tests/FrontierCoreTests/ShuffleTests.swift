@@ -4,13 +4,19 @@ import XCTest
 final class ShuffleTests: XCTestCase {
 
     func pool() throws -> [MediaItem] {
-        try (0..<30).map { i in
-            try item(id: "nasa:\(i)", [
-                "channel": i % 3 == 0 ? "deep_sea" : "space",
-                "environment": i % 2 == 0 ? "orbit" : "deep_ocean",
-                "location": ["type": "underwater", "latitude": Double(i * 5 - 70), "longitude": Double(i * 11 - 160), "accuracy": "site", "coordinateSource": "t"],
-            ])
+        var out: [MediaItem] = []
+        for i in 0..<30 {
+            let channel: String = i % 3 == 0 ? "deep_sea" : "space"
+            let environment: String = i % 2 == 0 ? "orbit" : "deep_ocean"
+            let latitude = Double(i * 5 - 70)
+            let longitude = Double(i * 11 - 160)
+            let location: [String: Any] = [
+                "type": "underwater", "latitude": latitude, "longitude": longitude,
+                "accuracy": "site", "coordinateSource": "t",
+            ]
+            out.append(try item(id: "nasa:\(i)", ["channel": channel, "environment": environment, "location": location]))
         }
+        return out
     }
 
     func testDeckIsDeterministicForASeedAndHasNoRepeats() throws {
