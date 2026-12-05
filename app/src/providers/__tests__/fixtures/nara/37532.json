@@ -1,0 +1,84 @@
+{
+  "query": {
+    "naId": 37532
+  },
+  "fetchedFrom": "search?naId=37532",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 37532,
+    "title": "DOUGLASS DAM CONSTRUCTION FOOTAGE",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Moving Images"
+    ],
+    "localIdentifier": "142.19",
+    "useRestriction": {
+      "status": "Undetermined"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "productionDates": [
+      {
+        "year": 1942,
+        "logicalDate": "1942-01-01"
+      }
+    ],
+    "generalNotes": [
+      "Rolls 1, 12, 33, 35, 42."
+    ],
+    "subjects": [
+      {
+        "heading": "Motion pictures",
+        "authorityType": "specificRecordsType"
+      }
+    ],
+    "ancestors": [
+      {
+        "levelOfDescription": "recordGroup",
+        "title": "Records of the Tennessee Valley Authority",
+        "recordGroupNumber": 142,
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "Moving Images Relating to the Tennessee Valley Authority",
+        "creators": [
+          {
+            "heading": "Tennessee Valley Authority. (1933 - )",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-19-r1_2Mbps.mp4",
+        "objectFilename": "142-19-r1_2Mbps.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-19-r2_2Mbps.mp4",
+        "objectFilename": "142-19-r2_2Mbps.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-19-r3_2Mbps.mp4",
+        "objectFilename": "142-19-r3_2Mbps.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-19-r4_2Mbps.mp4",
+        "objectFilename": "142-19-r4_2Mbps.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-19-r5_2Mbps.mp4",
+        "objectFilename": "142-19-r5_2Mbps.mp4"
+      }
+    ]
+  }
+}

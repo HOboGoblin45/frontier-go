@@ -1,0 +1,72 @@
+{
+  "query": {
+    "naId": 125849585
+  },
+  "fetchedFrom": "search?naId=125849585",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 125849585,
+    "title": "Newsreel Outtakes related to the Tennessee Valley Authority",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Moving Images"
+    ],
+    "localIdentifier": "MT-MTT-233M",
+    "useRestriction": {
+      "note": "Some or all of this material may be restricted by copyright or other intellectual property restrictions.",
+      "specificUseRestrictions": [
+        "Copyright"
+      ],
+      "status": "Unrestricted"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "generalNotes": [
+      "Title from 200 MT 02.01, segment (c). Production file and catalog cards available. Description on caption for segment (M) does not match film. Some events may be staged. Most reels are out of frame. REF: Fielding, R., \"The March of Time, 1935-1951.\"",
+      "Contributor: Camera operator, Photog. Charles Herbert, D. Maedler",
+      "Contributor: Other, Sd. Gerolami, Bradshaw, C. J. Davis",
+      "Reels of related material can be found at MT-MTT-233U, MT-MTT-233ST, MT-MTT-233N, MT-MTT-233D, MT-MTT-233X, MT-MTT-233R, MT-MTT-233P, MT-MTT-233O, MT-MTT-233L, MT-MTT-233K, MT-MTT-233J, MT-MTT-233I, MT-MTT-233H and MT-MTT-233G."
+    ],
+    "subjects": [
+      {
+        "heading": "Motion pictures",
+        "authorityType": "specificRecordsType"
+      },
+      {
+        "heading": "Rural electrification",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Electricity",
+        "authorityType": "topicalSubject"
+      }
+    ],
+    "ancestors": [
+      {
+        "levelOfDescription": "collection",
+        "title": "\"March of Time\" Collection",
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "Outtakes from 'March Of Time' Newsreels",
+        "creators": [
+          {
+            "heading": "Time, Inc.",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/MT/MT-MTT/02/mt-mtt-233m.mp4",
+        "objectFilename": "mt-mtt-233m.mp4"
+      }
+    ]
+  }
+}

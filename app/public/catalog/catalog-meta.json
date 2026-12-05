@@ -8,18 +8,18 @@
     "safetyRejected": 604,
     "qualityRejected": 1992,
     "duplicatesCollapsed": 140,
-    "published": 7175,
+    "published": 7173,
     "byProvider": {
-      "noaa_ocean_exploration": 474,
       "nasa": 2017,
-      "nps": 4684
+      "noaa_ocean_exploration": 474,
+      "nps": 4682
     },
     "byChannel": {
-      "deep_sea": 474,
       "space": 1484,
-      "archives": 2315,
       "field_science": 318,
-      "wild_earth": 2584
+      "archives": 2314,
+      "wild_earth": 2583,
+      "deep_sea": 474
     }
   }
 }

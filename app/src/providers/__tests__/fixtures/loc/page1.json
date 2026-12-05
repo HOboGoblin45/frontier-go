@@ -1,0 +1,557 @@
+{
+ "results": [
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/2021604034",
+    "http://www.loc.gov/item/2021604034/",
+    "https://search.catalog.loc.gov/instances/c3cb3a1a-a06a-50e0-8848-1be9a99f5ae9",
+    "https://hdl.loc.gov/loc.mbrsmi/ntscrm.02757922",
+    "http://www.loc.gov/resource/ntscrm.02757922/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "turvey, carl",
+    "united states. department of agriculture. motion picture service",
+    "evans, raymond",
+    "hyslop, james augustus",
+    "american film center"
+   ],
+   "date": "1939",
+   "dates": [
+    "1939"
+   ],
+   "description": [
+    "Uses close-up, stop motion photography to portray the life cycle and habits of cicadas in brood 10 of 1936."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-18T19:06:15.658Z",
+   "group": [
+    "nsr",
+    "catalog-split-06",
+    "catalog",
+    "national-screening-room",
+    "main-catalog-split-06"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2021604034/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02757922/02757922.gif"
+   ],
+   "index": 1,
+   "item": {
+    "call_number": [
+     "FAA 0058 (viewing print)"
+    ],
+    "contributors": [
+     "Hyslop, James Augustus, 1884-1953, screenwriter",
+     "Turvey, Carl, 1906-1962, cinematographer",
+     "Evans, Raymond, 1875-1962, film editor",
+     "United States. Department of Agriculture. Motion Picture Service, production company, film distributor",
+     "American Film Center, associated name"
+    ],
+    "created_published": [
+     "United States : U.S. Department of Agriculture Motion Picture Service, 1939."
+    ],
+    "date": "1939",
+    "digital_id": [
+     "https://hdl.loc.gov/loc.mbrsmi/ntscrm.02757922"
+    ],
+    "format": [
+     "moving image"
+    ],
+    "genre": [
+     "Nature films",
+     "Educational films",
+     "Short films",
+     "Nonfiction films"
+    ],
+    "language": [
+     "eng"
+    ],
+    "medium": [
+     "viewing print 1 film reel of 1 (ca. 8 min., ca. 360 ft.) : sd., b&w ; 16 mm."
+    ],
+    "notes": [
+     "Credits taken from catalog record for 1937 long version of film, The cicada brood X 1936.",
+     "Summary from M/B/RS Film and Television catalog card.",
+     "LC also holds a long version of this film released in 1937 under the title, The cicada brood X 1936.",
+     "Sources used: M/B/RS Film and Television catalog card; Motion pictures of the U.S. Department of Agriculture [ catalog] 1954, p. 20-21 viewed online May 7, 2021 via HathiTrust Digital Library.",
+     "Photography, Carl Turvey ; editor, Raymond Evans."
+    ],
+    "source_collection": [
+     "U.S. Government Films Collection (Library of Congress)"
+    ],
+    "subjects": [
+     "Periodical cicada"
+    ],
+    "summary": [
+     "Uses close-up, stop motion photography to portray the life cycle and habits of cicadas in brood 10 of 1936."
+    ],
+    "title": "Cicada"
+   },
+   "language": [
+    "english"
+   ],
+   "mime_type": [
+    "image/gif",
+    "video/mp4",
+    "image/jpeg",
+    "video/quicktime",
+    "application/x-video"
+   ],
+   "number": [
+    "2021-11-30t14:36:19",
+    "2021604034",
+    "film reel",
+    "2025-06-07t10:55:06.400000"
+   ],
+   "number_carrier_type": [
+    "film reel"
+   ],
+   "number_lccn": [
+    "2021604034"
+   ],
+   "number_source_modified": [
+    "2025-06-07t10:55:06.400000",
+    "2021-11-30t14:36:19"
+   ],
+   "online_format": [
+    "image",
+    "video"
+   ],
+   "original_format": [
+    "film, video"
+   ],
+   "partof": [
+    "national screening room",
+    "catalog"
+   ],
+   "resources": [
+    {
+     "caption": "digital viewing copy",
+     "duration": 470,
+     "files": 1,
+     "height": 1080,
+     "image": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02757922/02757922.gif",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:mbrs:ntscrm:02757922:02757922/info.json",
+     "media_object_id": "D21768C222B34ED5E053CAE7938CAECB",
+     "poster": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02757922/02757922.gif",
+     "url": "https://www.loc.gov/resource/ntscrm.02757922/",
+     "video": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/02757922/02757922.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:mbrs:ntscrm:02757922:02757922/full/full/0/full/default.m3u8",
+     "width": 1440
+    }
+   ],
+   "shelf_id": "FAA 0058 (viewing print)",
+   "site": [
+    "catalog"
+   ],
+   "subject": [
+    "periodical cicada",
+    "nonfiction films",
+    "educational films",
+    "short films",
+    "nature films"
+   ],
+   "timestamp": "2026-11-18T19:12:25.489Z",
+   "title": "Cicada",
+   "type": [
+    "moving image"
+   ],
+   "url": "https://www.loc.gov/item/2021604034/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/mp76000001",
+    "http://www.loc.gov/item/mp76000001/",
+    "https://search.catalog.loc.gov/instances/e44ec4a2-e3f9-553b-b614-218f116838b6",
+    "https://hdl.loc.gov/loc.mbrsmi/ntscrm.01903710",
+    "http://www.loc.gov/resource/ntscrm.01903710/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "hill, louis warren",
+    "theodore roosevelt association collection (library of congress)",
+    "burnquist, j. a. a. (joseph alfred arner)",
+    "irvin, vivian r.",
+    "roosevelt, theodore"
+   ],
+   "date": "1917",
+   "dates": [
+    "1917"
+   ],
+   "description": [
+    "Roosevelt views a large pro-war parade assembled in his honor in St. Paul, Minn. on Sept. 28, 1917. Long shot of large American flag as it is carried by women through crowd; close shots of officials on platform observing parade, including Roosevelt; Louis W. Hill, parade organizer and civic leader; Joseph A. A. Burnquist, governor of Minnesota (1915-1921); and Vivian R. Irvin, mayor of St. Paul."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-18T19:06:12.779Z",
+   "group": [
+    "nsr",
+    "catalog-split-11",
+    "catalog",
+    "national-screening-room",
+    "main-catalog-split-11"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/mp76000001/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01903710/01903710.gif"
+   ],
+   "index": 9,
+   "item": {
+    "call_number": [
+     "FAB 0651 (viewing print)",
+     "FAB 1054 (viewing print, copy 2)",
+     "FRA 5692 (dupe neg pic)",
+     "FRA 6023 (non-viewing pos pic)",
+     "FRA 6022 (non-viewing pos pic, copy 2)"
+    ],
+    "contributors": [
+     "Roosevelt, Theodore, 1858-1919",
+     "Hill, Louis Warren, -1948",
+     "Burnquist, J. A. A. (Joseph Alfred Arner), 1879-1961",
+     "Irvin, Vivian R.",
+     "Theodore Roosevelt Association Collection (Library of Congress)"
+    ],
+    "created_published": [
+     "United States : [s.n., 1917]."
+    ],
+    "date": "1917",
+    "digital_id": [
+     "https://hdl.loc.gov/loc.mbrsmi/ntscrm.01903710"
+    ],
+    "format": [
+     "moving image"
+    ],
+    "genre": [
+     "Newsreels",
+     "Short films",
+     "Silent films",
+     "Nonfiction films"
+    ],
+    "language": [
+     "eng"
+    ],
+    "location": [
+     "Minnesota--Saint Paul"
+    ],
+    "medium": [
+     "viewing print. 1 film reel of 1 (19 ft.) : si., b&w ; 16 mm.",
+     "viewing print (copy 2) 1 film reel of 1 (12 ft.) : si., b&w ; 16 mm.",
+     "dupe neg pic. 1 film reel of 1 (12 ft.) : si., b&w ; 16 mm.",
+     "non-viewing pos pic. 1 film reel of 1 (12 ft.) : si., b&w ; 16 mm.",
+     "non-viewing pos pic (copy 2) 1 film reel of 1 (12 ft.) : si., b&w ; 16 mm."
+    ],
+    "notes": [
+     "Copyright: unknown.",
+     "Viewing print (copy 1) lacks interior title but is longer than viewing print (copy 2), dupe neg pic, and non-viewing pos pic due to longer printing of interior titles.",
+     "Duration: 0:29 at 16 fps.",
+     "Sources used: St. Paul pioneer press, 9/29/1917: 1; Chrislock, Carl H. The progressive era in Minnesota, 1899-1918: 144.",
+     "Appearing: Theodore Roosevelt, Louis W. Hill, Joseph A. A. Burnquist, Vivian R. Irvin.",
+     "Available also through the Library of Congress Web site as digital files.",
+     "copies 1 and 2 viewing prints, dupe neg pic and copies 1 and 2 non-viewing pos pics; Received: 5/1968 from USDA lab; preservation; Theodore Roosevelt Association Collection.",
+     "Received: 1967; transferred to LC from National Park Service, NPS acquired from RMA, RMA purchased from Hollis; viewing print (cppy 1) lacks interior title but is longer than viewing print (copy 2), dupe neg pic, and non-viewing pos pic due to longer printing of interior titles; transferred to safety from LC nitrate at USDA lab: 5/1968."
+    ],
+    "number_former_id": [
+     "https://www.loc.gov/item/mp76000001",
+     "https://www.loc.gov/item/mp 76000001"
+    ],
+    "other_title": [
+     "Theodore Roosevelt in St. Paul, Minn. 1917",
+     "TR in Saint Paul, Minn. 1917",
+     "Roosevelt Memorial Association title: TR in St. Paul, Minn., 1918",
+     "Roosevelt Memorial Association title: TR speaking at St. Paul, Minn., 1918"
+    ],
+    "repository": [
+     "Library of Congress Motion Picture, Broadcasting and Recorded Sound Division Washington, D.C. 20540 USA dcu"
+    ],
+    "subjects": [
+     "Parades--Minnesota--Saint Paul",
+     "World War, 1914-1918--Public opinion"
+    ],
+    "summary": [
+     "Roosevelt views a large pro-war parade assembled in his honor in St. Paul, Minn. on Sept. 28, 1917. Long shot of large American flag as it is carried by women through crowd; close shots of officials on platform observing parade, including Roosevelt; Louis W. Hill, parade organizer and civic leader; Joseph A. A. Burnquist, governor of Minnesota (1915-1921); and Vivian R. Irvin, mayor of St. Paul."
+    ],
+    "title": "TR in St. Paul, Minn. [1917]"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "minnesota",
+    "saint paul"
+   ],
+   "mime_type": [
+    "image/gif",
+    "video/mp4",
+    "image/jpeg",
+    "video/quicktime",
+    "application/x-video"
+   ],
+   "number": [
+    "mp76000001",
+    "film reel",
+    "http://www.loc.gov/item/mp76000001",
+    "2025-06-06t17:36:00.500000",
+    "2024-01-31t16:07:44",
+    "http://www.loc.gov/item/mp 76000001"
+   ],
+   "number_carrier_type": [
+    "film reel"
+   ],
+   "number_former_id": [
+    "http://www.loc.gov/item/mp76000001",
+    "http://www.loc.gov/item/mp 76000001"
+   ],
+   "number_lccn": [
+    "mp76000001"
+   ],
+   "number_source_modified": [
+    "2025-06-06t17:36:00.500000",
+    "2024-01-31t16:07:44"
+   ],
+   "online_format": [
+    "image",
+    "video"
+   ],
+   "original_format": [
+    "film, video"
+   ],
+   "other_title": [
+    "Theodore Roosevelt in St. Paul, Minn. 1917",
+    "TR in Saint Paul, Minn. 1917",
+    "Roosevelt Memorial Association title: TR in St. Paul, Minn., 1918",
+    "Roosevelt Memorial Association title: TR speaking at St. Paul, Minn., 1918"
+   ],
+   "partof": [
+    "theodore roosevelt: his life and times on film",
+    "catalog",
+    "motion picture, broadcasting and recorded sound division",
+    "national screening room"
+   ],
+   "resources": [
+    {
+     "caption": "Digital viewing copy",
+     "duration": 58,
+     "files": 1,
+     "height": 1080,
+     "image": "//tile.loc.gov/storage-services/service/mbrs/ntscrm/01903710/01903710.gif",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:mbrs:ntscrm:01903710:01903710/info.json",
+     "media_object_id": "10E696E34DEAD2CDE0635D0C938CBEA9",
+     "poster": "//tile.loc.gov/storage-services/service/mbrs/ntscrm/01903710/01903710.jpg",
+     "url": "https://www.loc.gov/resource/ntscrm.01903710/",
+     "video": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/01903710/01903710.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:mbrs:ntscrm:01903710:01903710/full/full/0/full/default.m3u8",
+     "width": 1440
+    }
+   ],
+   "shelf_id": "FAB 0651 (viewing print) FAB 1054 (viewing print, copy 2) FRA 5692 (dupe neg pic) FRA 6023 (non-viewing pos pic) FRA 6022 (non-viewing pos pic, copy 2)",
+   "site": [
+    "catalog"
+   ],
+   "subject": [
+    "saint paul",
+    "public opinion",
+    "world war",
+    "minnesota",
+    "nonfiction films",
+    "parades",
+    "newsreels",
+    "short films",
+    "silent films"
+   ],
+   "timestamp": "2026-11-18T19:14:07.377Z",
+   "title": "TR in St. Paul, Minn. [1917]",
+   "type": [
+    "moving image"
+   ],
+   "url": "https://www.loc.gov/item/mp76000001/"
+  },
+  {
+   "access_restricted": false,
+   "aka": [
+    "http://lccn.loc.gov/2015600171",
+    "http://www.loc.gov/item/2015600171/",
+    "https://search.catalog.loc.gov/instances/b2a49035-4b84-53b5-ba0b-7edcaacb30e3",
+    "https://hdl.loc.gov/loc.mbrsmi/ntscrm.00056155",
+    "http://www.loc.gov/resource/ntscrm.00056155/"
+   ],
+   "campaigns": [],
+   "contributor": [
+    "castle, eugene w.",
+    "copyright collection (library of congress)",
+    "castle films, inc"
+   ],
+   "date": "1945",
+   "dates": [
+    "1945"
+   ],
+   "description": [
+    "MP3043 U.S. Copyright Office Copyright: Castle Films, Inc.; 15Nov45; MP3043. Contents from AVCMS record. Not viewed. Sources used: M/B/RS Film and Television catalog card; original cataloging record (fi 53000007); Copyright catalog, motion pictures, 1950-1959, p. 237; M/B/RS Dictionary catalog card. Editor, Eugene W. Castle."
+   ],
+   "digitized": true,
+   "extract_timestamp": "2026-11-18T19:06:13.222Z",
+   "group": [
+    "nsr",
+    "catalog-split-07",
+    "catalog",
+    "national-screening-room",
+    "main-catalog-split-07"
+   ],
+   "hassegments": false,
+   "id": "http://www.loc.gov/item/2015600171/",
+   "image_url": [
+    "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00056155/00056155.gif"
+   ],
+   "index": 4,
+   "item": {
+    "call_number": [
+     "FAA 4321 (viewing print)"
+    ],
+    "contents": [
+     "H.M.S. Barham bombed and capsizes. -- Nazi V-2 terror rockets. -- President Franklin D. Roosevelt dies, Millions mourn, Harry Truman takes the oath of office. -- Russians take Berlin. -- Allies enter to establish zones of occupation. -- President Truman in Berlin -- Footage from liberated nations:  Britain, France, Holland, Denmark, Norway. -- Shots of Axis war criminals: Hess, Göring, von Rundstedt, Petain, Laval, Yamashita. -- Iwo Jima. -- Okinawa. -- Atomic bomb at Nagasaki. -- Japanese surrender on U.S.S. Missouri. -- Yanks in Tokyo. -- First Cavalry. -- General MacArthur at U.S. Embassy. -- President Truman attends Navy Day. -- Millions of U.S. troops and gigantic U.S. fleet come home."
+    ],
+    "contributors": [
+     "Castle, Eugene W., editor of moving image work",
+     "Castle Films, inc., production company",
+     "Copyright Collection (Library of Congress)"
+    ],
+    "created_published": [
+     "[United States : Castle Films, 1945]"
+    ],
+    "date": "1945",
+    "digital_id": [
+     "https://hdl.loc.gov/loc.mbrsmi/ntscrm.00056155"
+    ],
+    "format": [
+     "moving image"
+    ],
+    "genre": [
+     "Newsreels",
+     "Short films",
+     "Nonfiction films"
+    ],
+    "language": [
+     "eng"
+    ],
+    "location": [
+     "Nagasaki-shi (Japan)"
+    ],
+    "medium": [
+     "viewing print 1 film reel of 1 (ca. 10 min., ca. 400 ft.) : sd., b&w ; 16 mm."
+    ],
+    "notes": [
+     "MP3043 U.S. Copyright Office",
+     "Copyright: Castle Films, Inc.; 15Nov45; MP3043.",
+     "Contents from AVCMS record.",
+     "Not viewed.",
+     "Sources used: M/B/RS Film and Television catalog card; original cataloging record (fi 53000007); Copyright catalog, motion pictures, 1950-1959, p. 237; M/B/RS Dictionary catalog card.",
+     "Editor, Eugene W. Castle."
+    ],
+    "subjects": [
+     "Roosevelt, Franklin D.--(Franklin Delano),--1882-1945--Death and burial",
+     "Truman, Harry S.,--1884-1972--Inaugurations",
+     "Barham (Ship)",
+     "World War, 1939-1945",
+     "Atomic bomb",
+     "Nagasaki-shi (Japan)--History--Bombardment, 1945"
+    ],
+    "title": "News parade of the year 1945"
+   },
+   "language": [
+    "english"
+   ],
+   "location": [
+    "japan",
+    "nagasaki"
+   ],
+   "mime_type": [
+    "image/gif",
+    "video/mp4",
+    "image/jpeg",
+    "video/quicktime",
+    "application/x-video"
+   ],
+   "number": [
+    "2015600171",
+    "2025-06-07t06:42:19.600000",
+    "film reel",
+    "2022-01-05t15:44:25"
+   ],
+   "number_carrier_type": [
+    "film reel"
+   ],
+   "number_lccn": [
+    "2015600171"
+   ],
+   "number_source_modified": [
+    "2025-06-07t06:42:19.600000",
+    "2022-01-05t15:44:25"
+   ],
+   "online_format": [
+    "image",
+    "video"
+   ],
+   "original_format": [
+    "film, video"
+   ],
+   "partof": [
+    "national screening room",
+    "catalog"
+   ],
+   "resources": [
+    {
+     "caption": "digital viewing copy",
+     "closed_captions": "https://tile.loc.gov/streaming-services/iiif/service:mbrs:ntscrm:00056155:00056155/full/full/0/full/default.vtt",
+     "duration": 573,
+     "files": 1,
+     "fulltext_file": "https://tile.loc.gov/streaming-services/iiif/service:mbrs:ntscrm:00056155:00056155/full/full/0/full/default.txt",
+     "height": 1080,
+     "image": "//tile.loc.gov/storage-services/service/mbrs/ntscrm/00056155/00056155.gif",
+     "info": "https://tile.loc.gov/streaming-services/iiif/service:mbrs:ntscrm:00056155:00056155/info.json",
+     "media_object_id": "D21766D1C72B4DCDE053CAE7938C7BD0",
+     "poster": "//tile.loc.gov/storage-services/service/mbrs/ntscrm/00056155/00056155.jpg",
+     "url": "https://www.loc.gov/resource/ntscrm.00056155/",
+     "video": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00056155/00056155.mp4",
+     "video_stream": "https://tile.loc.gov/streaming-services/iiif/service:mbrs:ntscrm:00056155:00056155/full/full/0/full/default.m3u8",
+     "width": 1440
+    }
+   ],
+   "shelf_id": "FAA 4321 (viewing print)",
+   "site": [
+    "catalog"
+   ],
+   "subject": [
+    "truman, harry s.",
+    "atomic bomb",
+    "short films",
+    "franklin delano)",
+    "world war",
+    "history",
+    "nonfiction films",
+    "nagasaki-shi (japan)",
+    "death and burial",
+    "bombardment",
+    "newsreels",
+    "barham (ship)",
+    "inaugurations",
+    "roosevelt, franklin d."
+   ],
+   "timestamp": "2026-11-18T19:11:34.317Z",
+   "title": "News parade of the year 1945",
+   "type": [
+    "moving image"
+   ],
+   "url": "https://www.loc.gov/item/2015600171/"
+  }
+ ],
+ "pagination": {
+  "current": 1,
+  "from": 1,
+  "of": 1295,
+  "next": "https://www.loc.gov/collections/national-screening-room/?c=100&fo=json&sp=2",
+  "last": "https://www.loc.gov/collections/national-screening-room/?c=100&fo=json&sp=3"
+ }
+}
