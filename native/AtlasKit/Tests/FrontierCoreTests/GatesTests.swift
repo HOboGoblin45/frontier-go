@@ -59,7 +59,7 @@ final class GatesTests: XCTestCase {
         malformed["explicitContent"] = "no"
         let decoded = try item(["safety": malformed])
         XCTAssertNil(decoded.safety?.flags["explicitContent"], "a string must not decode as a flag")
-        XCTAssertFalse(gates.evaluate(decoded).eligible)
+        XCTAssertEqual(gates.evaluate(decoded).reasons, ["safety:incomplete"])
     }
 
     // MARK: Family

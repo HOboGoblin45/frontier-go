@@ -120,7 +120,10 @@ public struct Gates: Sendable {
             reasons.append("rights:\(item.rights?.classification ?? "missing")")
         }
         if !safetyIsClear(item.safety) {
-            for flag in blockingSafetyFlags(item.safety) { reasons.append("safety:\(flag)") }
+            let flags = blockingSafetyFlags(item.safety)
+            for flag in flags { reasons.append("safety:\(flag)") }
+            // Not clear with no flag set: one is missing or not a boolean.
+            if flags.isEmpty { reasons.append("safety:incomplete") }
         }
         for reason in familyReview(item).reasons { reasons.append("family:\(reason)") }
 

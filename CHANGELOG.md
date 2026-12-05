@@ -64,6 +64,12 @@ catalog pipeline, adds tooling and data, and adds research.
 
 ### Fixed
 
+- **Eligibility let an incomplete safety record through.** A safety record
+  with a flag missing, or set to something other than `true`/`false`, failed
+  `safetyIsClear` but recorded no reason, so `evaluateEligibility` called the
+  item eligible. It now records `safety:incomplete` and rejects it. Found by
+  the Swift port's tests; no shipped item was affected (the parity run gates
+  all 7,173 the same way).
 - `tools/atlas/tile.ts` wrote day and night Earth into the same `earth/`
   folder, so whichever ran second overwrote the first. Tiles now go under the
   dataset id (`earth-day/`, `earth-night/`).
