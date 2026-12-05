@@ -68,6 +68,23 @@ jobs:
         working-directory: app
         run: npx tsx tools/site/build.ts
 
+      # The Atlas tile pyramid is built by atlas-tiles.yml and kept as a
+      # release asset rather than in git (it is tens of megabytes of JPEG and
+      # changes only when the imagery manifest does). A deploy before the
+      # first imagery run simply has no /atlas/ yet; the apps fall back to the
+      # base image they bundle.
+      - name: Add the Atlas tiles
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          if gh release download atlas-tiles -p atlas-tiles.tar -D "$RUNNER_TEMP" 2>/dev/null; then
+            tar -xf "$RUNNER_TEMP/atlas-tiles.tar" -C app/site-dist
+            du -sh app/site-dist/atlas
+          else
+            echo "no atlas-tiles release yet; deploying without /atlas/"
+          fi
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app/site-dist
