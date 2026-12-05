@@ -177,5 +177,11 @@ jobs:
             echo "base images unchanged"
           else
             git commit -m "atlas: bundled base images from the imagery workflow"
-            git push origin "HEAD:${GITHUB_REF_NAME}"
+            # The run takes a quarter of an hour; the branch may have moved.
+            # The images touch only their own folder, so a rebase is safe.
+            for attempt in 1 2 3 4; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+              sleep $((attempt * 15))
+            done
+            exit 1
           fi
