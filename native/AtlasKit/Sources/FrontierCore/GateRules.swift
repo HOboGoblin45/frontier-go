@@ -12,6 +12,12 @@ public struct GateRules: Decodable, Sendable {
         public let blockTerms: [String]
         public let reviewTerms: [String]
         public let placeGuards: [String]
+
+        public init(blockTerms: [String], reviewTerms: [String], placeGuards: [String]) {
+            self.blockTerms = blockTerms
+            self.reviewTerms = reviewTerms
+            self.placeGuards = placeGuards
+        }
     }
 
     public struct Eligibility: Decodable, Sendable {
@@ -19,10 +25,19 @@ public struct GateRules: Decodable, Sendable {
         public let maxDurationSeconds: Double
         public let minWidth: Double
         public let minHeight: Double
+
+        public init(minDurationSeconds: Double, maxDurationSeconds: Double, minWidth: Double, minHeight: Double) {
+            self.minDurationSeconds = minDurationSeconds
+            self.maxDurationSeconds = maxDurationSeconds
+            self.minWidth = minWidth
+            self.minHeight = minHeight
+        }
     }
 
     public struct Rights: Decodable, Sendable {
         public let distributable: [String]
+
+        public init(distributable: [String]) { self.distributable = distributable }
     }
 
     public let version: Int
@@ -72,25 +87,4 @@ public struct GateRules: Decodable, Sendable {
         self.eligibility = eligibility
         self.rights = rights
     }
-}
-
-extension GateRules.Family {
-    public init(blockTerms: [String], reviewTerms: [String], placeGuards: [String]) {
-        self.blockTerms = blockTerms
-        self.reviewTerms = reviewTerms
-        self.placeGuards = placeGuards
-    }
-}
-
-extension GateRules.Eligibility {
-    public init(minDurationSeconds: Double, maxDurationSeconds: Double, minWidth: Double, minHeight: Double) {
-        self.minDurationSeconds = minDurationSeconds
-        self.maxDurationSeconds = maxDurationSeconds
-        self.minWidth = minWidth
-        self.minHeight = minHeight
-    }
-}
-
-extension GateRules.Rights {
-    public init(distributable: [String]) { self.distributable = distributable }
 }
