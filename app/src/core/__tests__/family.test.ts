@@ -35,19 +35,30 @@ const PASS_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
 ];
 
 const BLOCK_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
-  ['Massacre at Wounded Knee', 'The 1890 attack and its aftermath.', ['native_heritage']],
   ['The execution of the conspirators', 'Hangings inside the arsenal yard.', ['history']],
   ['Autopsy of a fallen soldier', 'A field hospital procedure, 1864.', ['history']],
   ['Dismembered remains at the wreck', 'Debris and remains on the reef.', ['history']],
-  ['Lynching in the American South', 'A community remembers.', ['history']],
   ['Corpses on the battlefield', 'The field after the assault.', ['history']],
   ['Torture of prisoners at the fort', 'Interrogation in the guardhouse.', ['history']],
   ['Nude bathing in the river', 'Summer at the swimming hole.', ['history']],
   ['Blackface minstrel performance', 'A stage act from the 1920s.', ['history']],
-  ['Carcasses left after the hunt', 'Bones on the prairie.', ['mammals']],
+  ['A beheading in the town square', 'Newsreel from 1932.', ['history']],
+  ['Gory scenes from the operating table', 'An early surgical film.', ['history']],
 ];
 
 const REVIEW_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
+  ['Massacre at Wounded Knee', 'The 1890 attack and its aftermath.', ['native_heritage']],
+  ['Lynching in the American South', 'A community remembers.', ['history']],
+  ['Liberation of a concentration camp', 'Allied troops enter the gates, 1945.', ['history']],
+  ['Holocaust survivors return', 'Testimony at the memorial.', ['history']],
+  ['Newsreel of the front', 'Warning: graphic footage from the field.', ['history']],
+  ['The 1915 flood film', 'Viewer discretion advised.', ['history']],
+  ['Suicide prevention on the bridge', 'Nets under the Golden Gate.', ['landmarks']],
+];
+
+// Classroom standard (owner decision 2026-12-05): historical war footage,
+// prisons, riots, disasters, slavery history and predation all stay in.
+const CLASSROOM_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
   ['Combat footage from the Pacific front', 'Marines advance under fire.', ['history']],
   ['Bombing of the harbor, 1941', 'Ships burn at their moorings.', ['history']],
   ['Wounded soldiers at the field hospital', 'Surgeons work through the night.', ['history']],
@@ -55,9 +66,11 @@ const REVIEW_TITLES: Array<[string, string, FrontierSubject[] | undefined]> = [
   ['Riot on Main Street, 1968', 'National Guard on the courthouse steps.', ['history']],
   ['The Johnstown Flood disaster', 'The dam gives way above the valley.', ['history']],
   ['Grizzly bear steals a wolf kill', 'A bear drags a kill away from the pack.', ['mammals']],
+  ['Wolves at an elk carcass', 'The pack feeds in the Lamar Valley.', ['mammals']],
   ['Slavery at White Haven', 'Enslaved families on the Ulysses S. Grant farm.', ['history']],
   ['Segregation-era school photographs', 'Separate classrooms in the 1940s.', ['history']],
   ['No casualties reported at the wreck', 'The crew reached the shore at dawn.', ['history']],
+  ['The crew executed a perfect docking', 'Gemini 8 meets the Agena.', ['space']],
 ];
 
 describe('family review', () => {
@@ -78,7 +91,14 @@ describe('family review', () => {
     }
   });
 
-  it('sends every combat, prison, disaster and animal-kill title to a person', () => {
+  it('passes historical war, prison, disaster, slavery and predation titles', () => {
+    for (const [title, description, subjects] of CLASSROOM_TITLES) {
+      const result = familyReview(text(title, description, subjects));
+      expect(result.verdict, `${title}: ${result.reasons.join(',')}`).toBe('pass');
+    }
+  });
+
+  it('sends every graphic-warning, atrocity and camp title to a person', () => {
     for (const [title, description, subjects] of REVIEW_TITLES) {
       const result = familyReview(text(title, description, subjects));
       expect(result.verdict, title).toBe('review');
@@ -112,11 +132,11 @@ describe('family review', () => {
   });
 
   it('does not mistake a compound for its root word', () => {
-    // 'bombardment' has its own entry; it must not also report 'bomb'.
-    const fort = familyReview(text('Bombardment of Fort Sumter'));
-    expect(fort.verdict).toBe('review');
-    expect(fort.reasons).toContain('review:bombardment');
-    expect(fort.reasons).not.toContain('review:bomb');
+    // 'beheading' has its own entry; it must not also report 'behead'.
+    const film = familyReview(text('A beheading in the town square'));
+    expect(film.verdict).toBe('block');
+    expect(film.reasons).toContain('block:beheading');
+    expect(film.reasons).not.toContain('block:behead');
   });
 
   it('does not fire inside ordinary words', () => {
@@ -126,32 +146,32 @@ describe('family review', () => {
   });
 
   it('is case-folded', () => {
-    expect(familyReview(text('MASSACRE AT WOUNDED KNEE')).verdict).toBe('block');
-    expect(familyReview(text('COMBAT footage from the front')).verdict).toBe('review');
+    expect(familyReview(text('CORPSES ON THE FIELD')).verdict).toBe('block');
+    expect(familyReview(text('MASSACRE AT WOUNDED KNEE')).verdict).toBe('review');
   });
 
   it('reads the description as well as the title', () => {
     const result = familyReview(
-      text('A day at the cape', 'Divers survey a ship sunk in a bombing raid.', ['history']),
+      text('A day at the camp', 'Footage of the gas chamber at the memorial.', ['history']),
     );
     expect(result.verdict).toBe('review');
-    expect(result.reasons).toContain('review:bombing');
+    expect(result.reasons).toContain('review:gas chamber');
   });
 });
 
 describe('family gate in production eligibility', () => {
   it('keeps a blocked item out and records the reason in the existing form', () => {
-    const item = text('Massacre at Wounded Knee', 'The 1890 attack.', ['native_heritage']);
+    const item = text('Corpses on the battlefield', 'The field after the assault.', ['history']);
     const { eligible, reasons } = evaluateEligibility(item);
     expect(eligible).toBe(false);
-    expect(reasons).toContain('family:block:massacre');
+    expect(reasons).toContain('family:block:corpses');
   });
 
   it('keeps a review item out, so nothing publishes before a person sees it', () => {
-    const item = text('Bombing of the harbor, 1941', 'Ships burn at their moorings.', ['history']);
+    const item = text('Massacre at Wounded Knee', 'The 1890 attack.', ['native_heritage']);
     const { eligible, reasons } = evaluateEligibility(item);
     expect(eligible).toBe(false);
-    expect(reasons).toContain('family:review:bombing');
+    expect(reasons).toContain('family:review:massacre');
     expect(productionItems([item])).toHaveLength(0);
   });
 
@@ -163,13 +183,14 @@ describe('family gate in production eligibility', () => {
   it('lists review items only, with the terms that sent them there', () => {
     const items = [
       text('Building Hoover Dam'),
-      text('Bombing of the harbor, 1941'),
+      text('Massacre at Wounded Knee'),
       text('Autopsy of a fallen soldier'),
       text('Andersonville prison camp'),
+      text('Bombing of the harbor, 1941'),
     ];
     const queue = reviewQueue(items);
     expect(queue.map((q) => q.title).sort()).toEqual(
-      ['Andersonville prison camp', 'Bombing of the harbor, 1941'].sort(),
+      ['Massacre at Wounded Knee'].sort(),
     );
     expect(queue.every((q) => q.reasons.length > 0 && q.reasons.every((r) => r.startsWith('review:'))))
       .toBe(true);

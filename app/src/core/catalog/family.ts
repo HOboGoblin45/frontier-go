@@ -13,12 +13,13 @@ import { SUBJECT_LABELS } from '../types/subjects';
  * a human ever sees the item.
  *
  * Policy, as agreed for the history direction:
- *   IN    machines, engineering, logistics, history
- *   OUT   combat, casualties, executions, graphic medical footage, detailed
- *         animal kills, racist or demeaning portrayals
- *   REVIEW fighting or harm itself, riot, disaster, prison, slavery, and
- *         anything the text below cannot decide. Battlefields, monuments
- *         and military machines are IN (owner decision, 2026-12-05).
+ *   IN    anything a school would show: machines, engineering, history,
+ *         historical war and combat footage, nature including predation
+ *   OUT   graphic material: executions, corpses, gore, torture, sexual
+ *         content, slurs and demeaning portrayals such as blackface
+ *   REVIEW text that warns the footage is disturbing, concentration camps,
+ *         suicide, and an item with no text at all
+ * (Owner decision, 2026-12-05: the best real content over strict rules.)
  *
  * Two verdicts keep an item out of the published feed: 'block' and 'review'.
  * 'review' is not a soft pass - it is a queue, and nothing leaves the queue
@@ -27,14 +28,11 @@ import { SUBJECT_LABELS } from '../types/subjects';
  *
  * The split between the two lists is about recoverability, not about how bad
  * the subject is. 'block' is for words that no surrounding context can make
- * acceptable (an execution, a corpse, a racial slur). 'review' is for words
- * that are evidence of a sensitive subject the framing decides - war, prison,
- * disaster, killing, the history of slavery. 'casualty' and 'concentration
- * camp' sit in 'review' although the policy puts casualties out, because the
- * shipped catalog proves the words appear in legitimate interpretation: a
- * shipwreck report that says "no casualties", and an art film about a painter
- * incarcerated during the Second World War. Both still stay out of the feed
- * until a person clears them; hard-blocking them would make that impossible.
+ * acceptable (an execution, a corpse, gore, nudity, a racial slur). 'review'
+ * is for subjects a school does teach but whose footage is often graphic -
+ * massacres, genocide, lynching, the camps - so a person looks at the clip
+ * rather than the word deciding. Hard-blocking them would make a legitimate
+ * history clip unrecoverable.
  *
  * Matching is case-folded and whole-word. Substring matching was rejected
  * because it turns 'Battle Creek' into combat and 'battleship' into 'battle';
@@ -46,16 +44,19 @@ import { SUBJECT_LABELS } from '../types/subjects';
  *   'dead'/'death' 'Death Valley', 'Dead Horse Point' are places, and 'dead'
  *                 alone is not evidence of anything
  *   'blood'       'blood sample' is science; 'bloodbath' is on the block list
- *   'hunt'        'fossil hunt', 'hunt for water' - the kill itself is caught
- *                 by 'kill'/'carcass', not by the activity
+ *   'hunt', 'kill', 'carcass'
+ *                 predators taking prey is nature footage and stays in
+ *   'war', 'battle', 'combat', 'soldier', 'bomb', 'casualties', 'killed'
+ *                 historical war footage stays in (classroom standard)
+ *   'executed'    'the crew executed the manoeuvre'; only 'execution' blocks
  *   'disease', 'hurricane', 'flood', 'eruption', 'earthquake'
  *                 weather and geology science, not disaster footage by itself
  *   'lynch'       a surname in this catalog (Dr. Matthew Lynch, NASA); only
  *                 the unambiguous 'lynching'/'lynched' are listed
  *
- * Place names that contain a trigger word are masked before matching, so
- * 'Kill Devil Hills' (Wright Brothers National Memorial) and 'Battle Creek'
- * do not send an item to review on the strength of their name alone. The list
+ * Place names that contain a trigger word are masked before matching, so a
+ * place cannot send an item anywhere on the strength of its name alone (the
+ * guards predate the classroom standard and cost nothing to keep). The list
  * is short on purpose: every entry is a spot where the word denotes a place,
  * not the thing. Masking removes only those occurrences; any other trigger in
  * the same text still applies.
@@ -70,47 +71,36 @@ export interface FamilyReviewResult {
 
 /** Text that disqualifies an item outright, in any framing. */
 export const FAMILY_BLOCK_TERMS: ReadonlyArray<string> = Object.freeze([
-  'massacre', 'massacred', 'genocide', 'holocaust', 'atrocity', 'atrocities',
-  'execution', 'executions', 'executed',
-  'lynching', 'lynched',
+  'execution', 'executions',
   'torture', 'tortured',
-  'decapitate', 'decapitated', 'behead', 'beheaded',
+  'decapitate', 'decapitated', 'behead', 'beheaded', 'beheading',
   'dismember', 'dismembered', 'mutilate', 'mutilated', 'mutilation',
   'gore', 'gory', 'bloodbath',
-  'corpse', 'corpses', 'carcass', 'carcasses',
+  'corpse', 'corpses',
   'autopsy',
   'rape', 'raped', 'rapist',
   'nude', 'nudity', 'topless',
   'blackface', 'brownface', 'racial slur', 'hate speech',
-  'death camp', 'gas chamber', 'ethnic cleansing',
 ]);
 
 /**
  * Text that requires a person to look before the item can be published.
  *
- * Narrowed 2026-12-05 (owner decision): battlefield landscapes, monuments,
- * museums, uniforms, ships and other military machines are history and
- * engineering, and they stay in the feed. Words that only say a clip is about
- * a war or a battlefield ('war', 'battlefield', 'soldiers', 'confederate',
- * 'gettysburg', 'musket', 'navy') are therefore not review terms. What still
- * goes to a person is text that describes fighting or harm itself (combat,
- * gunfire, bombing, killing, the wounded, casualties), prisons and riots,
- * disasters, suicide, and the history of slavery and segregation, where the
- * framing decides whether the clip is history or a demeaning portrayal.
+ * Classroom standard (owner decision, 2026-12-05): the best real footage wins
+ * over strict rules. Historical war and combat footage, battlefields, military
+ * machines, prisons, riots, disasters, the history of slavery and segregation,
+ * and predators taking prey are all material a school would show, so none of
+ * those words is a trigger. Graphic material is caught by the block list.
+ * What is left here is text that says outright the footage may be disturbing,
+ * and the two subjects where the footage itself is so often graphic that a
+ * person should look first.
  */
 export const FAMILY_REVIEW_TERMS: ReadonlyArray<string> = Object.freeze([
-  'combat', 'firefight', 'gunfire', 'shootout',
-  'bomb', 'bombing', 'bombed', 'bombardment', 'air raid',
-  'invasion', 'ambush', 'bayonet charge',
-  'prison', 'prisoner', 'prisoners', 'jail', 'inmate', 'inmates',
-  'riot', 'riots', 'uprising', 'rebellion',
-  'disaster', 'disasters',
-  'casualty', 'casualties', 'concentration camp',
-  'kill', 'killed', 'killing', 'kills',
-  'wounded', 'wound', 'wounds',
-  'death toll', 'death march',
-  'slave', 'slaves', 'slavery', 'enslaved',
-  'segregation', 'racist', 'racism',
+  'graphic content', 'graphic footage', 'graphic images',
+  'disturbing images', 'disturbing footage', 'viewer discretion',
+  'massacre', 'massacred', 'genocide', 'holocaust', 'atrocity', 'atrocities',
+  'ethnic cleansing', 'lynching', 'lynched',
+  'concentration camp', 'death camp', 'gas chamber',
   'suicide',
 ]);
 

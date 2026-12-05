@@ -15,16 +15,16 @@ catalog pipeline, adds tooling and data, and adds research.
 ### Added
 
 - **Family-safety gate** (`core/catalog/family.ts`), run in the pipeline and
-  again on the client like the rights gate. Block terms (executions, corpses,
-  slurs and the like) keep an item out for good; review terms keep it out
-  until a person clears it, and a clip with no text at all goes to review.
-  Narrowed by owner decision: battlefields, monuments and military machines
-  are history and engineering and stay in; only text describing combat or
-  harm, prisons, riots, disasters, suicide, slavery or segregation goes to
-  review. The first draft held 700 clips (9.76%), mostly battlefield parks;
-  the narrowed gate holds 150 (2.09%). The shipped catalog is re-gated to
-  7,025 clips with the new `tools/ingest/regate.ts`, which also writes the
-  queue to `docs/review/family-queue.json`.
+  again on the client like the rights gate, at the classroom standard (owner
+  decision: the best real footage over strict rules). Historical war and
+  combat footage, battlefields, prisons, riots, disasters, slavery history and
+  predation all stay in. Graphic material is blocked for good (executions,
+  corpses, gore, torture, sexual content, slurs, blackface). A person looks
+  first at text that warns of graphic footage, at massacres, genocide,
+  lynching and the camps, at suicide, and at a clip with no text at all. The
+  first draft held 700 clips (9.76%); this holds 2 (0.03%). The shipped
+  catalog is re-gated to 7,173 clips with the new `tools/ingest/regate.ts`,
+  which also writes the queue to `docs/review/family-queue.json`.
 
 ### Fixed
 
