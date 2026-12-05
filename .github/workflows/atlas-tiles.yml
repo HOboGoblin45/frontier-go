@@ -1,0 +1,181 @@
+name: Atlas imagery
+
+# Downloads the public-domain planetary imagery listed in
+# app/tools/atlas/manifest.json, cuts it into the 512 px tile pyramid the
+# native globe loads (app/tools/atlas/tile.ts), and publishes the tiles as the
+# `atlas-tiles` release asset, which the site deploy unpacks to
+# <site>/atlas/<dataset>/<z>/<x>/<y>.jpg. It also writes the 2048 x 1024 base
+# image each body bundles in the Apple TV app and commits those to the branch
+# it ran on.
+#
+# Every URL comes from the manifest, and every dataset in it is a US
+# Government work (docs/ATLAS-IMAGERY.md). Nothing is downloaded that the
+# manifest does not name.
+#
+# Runs on GitHub's machines because the imagery is large (Mars alone is
+# 11.9 GiB at full resolution) and the development sandbox cannot reach the
+# NASA and USGS hosts.
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_base_images:
+        description: Commit the bundled base images to this branch
+        type: boolean
+        default: true
+  # Also on a change to this workflow on a work branch, because a dispatch
+  # needs the workflow on the default branch first.
+  push:
+    branches: [frontier-go, 'claude/**']
+    paths: ['app/tools/atlas/manifest.json', '.github/workflows/atlas-tiles.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-tiles
+  cancel-in-progress: false
+
+jobs:
+  tiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SRC: /mnt/atlas/src
+      OUT: /mnt/atlas/out
+      MANIFEST: app/tools/atlas/manifest.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+
+      - name: Tools and scratch disk
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gdal-bin ffmpeg jq
+          sudo mkdir -p /mnt/atlas
+          sudo chown "$USER" /mnt/atlas
+          mkdir -p "$SRC" "$OUT"
+          df -h / /mnt
+
+      - name: Download Earth, Moon and stars
+        run: |
+          set -e
+          url() { jq -r --arg id "$1" '.datasets[] | select(.id==$id) | .url' "$MANIFEST"; }
+          alt() { jq -r --arg id "$1" --argjson w "$2" '.datasets[] | select(.id==$id) | .alternates[] | select(.width==$w) | .url' "$MANIFEST"; }
+          fetch() { curl -fL --retry 5 --retry-delay 10 -o "$2" "$1"; ls -la "$2"; }
+          fetch "$(url earth-day)" "$SRC/earth-day.jpg"
+          fetch "$(url earth-night)" "$SRC/earth-night.jpg"
+          fetch "$(url moon)" "$SRC/moon.tif"
+          # The 8192 px star map: level 3, the same as the other bodies.
+          fetch "$(alt stars 8192)" "$SRC/stars.exr"
+
+      - name: Mars at 16384 x 8192 from the 92160 px USGS mosaic
+        run: |
+          set -e
+          URL=$(jq -r '.datasets[] | select(.id=="mars") | .url' "$MANIFEST")
+          export GDAL_HTTP_MAX_RETRY=5 GDAL_HTTP_RETRY_DELAY=10 GDAL_DISABLE_READDIR_ON_OPEN=EMPTY_DIR CPL_VSIL_CURL_CHUNK_SIZE=10485760
+          gdalinfo "/vsicurl/$URL" > "$SRC/mars-info.txt"
+          grep -E 'Size is|Band|Overviews' "$SRC/mars-info.txt" | head -20
+          if grep -q 'Overviews' "$SRC/mars-info.txt"; then
+            # Internal overviews: GDAL reads only the level it needs.
+            gdal_translate -of GTiff -outsize 16384 8192 -r average -b 1 -b 2 -b 3 "/vsicurl/$URL" "$SRC/mars.tif"
+          else
+            curl -fL --retry 5 --retry-delay 10 -o "$SRC/mars-full.tif" "$URL"
+            gdal_translate -of GTiff -outsize 16384 8192 -r average -b 1 -b 2 -b 3 "$SRC/mars-full.tif" "$SRC/mars.tif"
+            rm -f "$SRC/mars-full.tif"
+          fi
+          gdalinfo "$SRC/mars.tif" | grep 'Size is'
+
+      - name: Stars from linear EXR to a viewable 16-bit TIFF
+        run: |
+          set -e
+          # The raw values are linear and about 1.7 percent of full scale on
+          # average; the 9x stretch is the one docs/ATLAS-IMAGERY.md records.
+          ffmpeg -y -loglevel error -i "$SRC/stars.exr" -frames:v 1 \
+            -vf "lutrgb=r='min(65535,val*9)':g='min(65535,val*9)':b='min(65535,val*9)'" \
+            -pix_fmt rgb48le "$SRC/stars.tif"
+          ls -la "$SRC/stars.tif"
+
+      - name: Cut the tiles
+        working-directory: app
+        run: |
+          set -e
+          npx tsx tools/atlas/tile.ts --body earth-day --source "$SRC/earth-day.jpg" --out "$OUT/atlas"
+          npx tsx tools/atlas/tile.ts --body earth-night --source "$SRC/earth-night.jpg" --out "$OUT/atlas"
+          npx tsx tools/atlas/tile.ts --body moon --source "$SRC/moon.tif" --out "$OUT/atlas"
+          npx tsx tools/atlas/tile.ts --body mars --source "$SRC/mars.tif" --out "$OUT/atlas"
+          npx tsx tools/atlas/tile.ts --body stars --source "$SRC/stars.tif" --out "$OUT/atlas"
+
+      - name: Base images for the apps
+        working-directory: app
+        run: |
+          set -e
+          mkdir -p "$OUT/base"
+          for id in earth-day earth-night moon mars stars; do
+            case $id in
+              earth-day|earth-night) src="$SRC/$id.jpg" ;;
+              *) src="$SRC/$id.tif" ;;
+            esac
+            npx tsx tools/atlas/base.ts --source "$src" --out "$OUT/base/$id.jpg" --width 2048
+          done
+
+      - name: Index and package
+        run: |
+          set -e
+          cd "$OUT/atlas"
+          # What the client can rely on: each dataset's deepest level and
+          # tile count, plus the manifest's credit and licence per dataset.
+          node -e '
+            const fs = require("fs"), path = require("path");
+            const manifest = JSON.parse(fs.readFileSync(process.env.GITHUB_WORKSPACE + "/" + process.env.MANIFEST, "utf8"));
+            const out = { generatedAt: new Date().toISOString(), tileSize: 512, layout: manifest.layout, datasets: [] };
+            for (const d of manifest.datasets) {
+              if (!fs.existsSync(d.id)) continue;
+              const levels = fs.readdirSync(d.id).filter((z) => /^\d+$/.test(z)).map(Number).sort((a, b) => a - b);
+              let tiles = 0;
+              for (const z of levels) for (const x of fs.readdirSync(path.join(d.id, String(z)))) tiles += fs.readdirSync(path.join(d.id, String(z), x)).length;
+              out.datasets.push({ id: d.id, body: d.body, role: d.role, maxLevel: levels[levels.length - 1], tiles, credit: d.credit, licence: d.licence.id, source: d.page });
+            }
+            fs.writeFileSync("index.json", JSON.stringify(out, null, 2));
+            console.log(JSON.stringify(out.datasets, null, 2));
+          '
+          du -sh .
+          cd "$OUT"
+          tar -cf atlas-tiles.tar atlas
+          ls -la atlas-tiles.tar
+
+      - name: Publish the tiles as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          if ! gh release view atlas-tiles >/dev/null 2>&1; then
+            gh release create atlas-tiles --target "$GITHUB_SHA" --title "Atlas imagery tiles" \
+              --notes "Tile pyramid for the native globe, built by the Atlas imagery workflow from app/tools/atlas/manifest.json. Every dataset is a US Government work; see docs/ATLAS-IMAGERY.md. The site deploy unpacks this to /atlas/." \
+              --prerelease
+          fi
+          gh release upload atlas-tiles "$OUT/atlas-tiles.tar" "$OUT/atlas/index.json" --clobber
+
+      - name: Commit the bundled base images
+        if: github.event_name == 'push' || inputs.commit_base_images
+        run: |
+          set -e
+          DEST=native/FrontierTV/Resources/Atlas
+          mkdir -p "$DEST"
+          cp "$OUT/base/"*.jpg "$DEST/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          if git diff --cached --quiet; then
+            echo "base images unchanged"
+          else
+            git commit -m "atlas: bundled base images from the imagery workflow"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
