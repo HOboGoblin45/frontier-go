@@ -6,13 +6,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fencedAfter, readListing, urlFrom, AGE_RATING_4_PLUS, SCREENSHOT_SETS } from './asc-store.mjs';
+import {
+  fencedAfter, readListing, urlFrom, AGE_RATINGS, AGE_RATING_4_PLUS, SCREENSHOT_SETS,
+  ageRatingFrom, advertisingFrom, ageRatingAnswers, sourcesMissingFromCatalog, catalogByProvider,
+} from './asc-store.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..');
 
 test('the committed listing parses and fits every Apple limit', () => {
   const l = readListing(path.join(ROOT, 'store-listing'));
-  assert.equal(l.name, 'frontier go: Deep Sea & Space');
+  assert.equal(l.name, 'frontier go: History & Nature');
+  assert.ok(l.name.length <= 30);
   assert.ok(l.subtitle.length <= 30);
   assert.ok(Buffer.byteLength(l.keywords) <= 100);
   assert.ok(l.description.startsWith('frontier go is'));
@@ -20,6 +24,10 @@ test('the committed listing parses and fits every Apple limit', () => {
   assert.match(l.supportUrl, /^https:\/\/hobogoblin45\.github\.io\/frontier-go\/support$/);
   assert.match(l.privacyPolicyUrl, /\/privacy$/);
   assert.ok(l.reviewNotes.includes('17 U.S.C. 105'));
+  assert.ok(l.reviewNotes.length <= 4000);
+  assert.ok(!/trailer/i.test(`${l.name} ${l.subtitle} ${l.keywords} ${l.description} ${l.reviewNotes}`), 'the retired product is not mentioned');
+  assert.equal(l.ageRating, '9+');
+  assert.equal(l.advertising, false);
   assert.ok(!l.reviewNotes.includes('```'));
 });
 
@@ -38,14 +46,47 @@ test('urlFrom reads the labelled line', () => {
 test('agency names in name, subtitle or keywords are refused', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'listing-'));
   const md = fs.readFileSync(path.join(ROOT, 'store-listing', 'description.md'), 'utf8')
-    .replace('tv,screensaver', 'nasa,screensaver');
+    .replace('documentary,tv', 'nasa,tv');
+  assert.notEqual(md, fs.readFileSync(path.join(ROOT, 'store-listing', 'description.md'), 'utf8'));
   fs.writeFileSync(path.join(dir, 'description.md'), md);
   fs.copyFileSync(path.join(ROOT, 'store-listing', 'review-notes.md'), path.join(dir, 'review-notes.md'));
   assert.throws(() => readListing(dir), /agency names/);
 });
 
-test('age rating answers are all none or false', () => {
+test('4+ answers are all none or false', () => {
   for (const v of Object.values(AGE_RATING_4_PLUS)) assert.ok(v === 'NONE' || v === false);
+});
+
+test('each rating raises only the answers Apple ties to it', () => {
+  const changed = (r) => Object.keys(AGE_RATINGS[r]).filter((k) => AGE_RATINGS[r][k] !== AGE_RATING_4_PLUS[k]).sort();
+  assert.deepEqual(changed('9+'), ['gunsOrOtherWeapons']);
+  assert.deepEqual(changed('13+'), ['gunsOrOtherWeapons', 'violenceRealistic']);
+  for (const r of Object.keys(AGE_RATINGS)) {
+    assert.equal(AGE_RATINGS[r].violenceRealisticProlongedGraphicOrSadistic, 'NONE', r);
+    for (const v of Object.values(AGE_RATINGS[r])) assert.ok(!/OR_MILD|OR_INTENSE/.test(String(v)), 'deprecated enum');
+  }
+});
+
+test('rating and advertising lines are read, and bad ones refused', () => {
+  assert.equal(ageRatingFrom('- Rating: 13+\n'), '13+');
+  assert.throws(() => ageRatingFrom('- Rating: 12+\n'), /not one of/);
+  assert.throws(() => ageRatingFrom('nothing'), /Rating/);
+  assert.equal(advertisingFrom('- Advertising: yes'), true);
+  assert.equal(advertisingFrom('- Advertising: no'), false);
+  assert.throws(() => advertisingFrom('- Advertising: maybe'), /Advertising/);
+  assert.equal(ageRatingAnswers({ ageRating: '9+', advertising: true }).advertising, true);
+});
+
+test('a source named in the description must have clips in the catalog', () => {
+  const by = { nps: 10, nasa: 5, noaa_ocean_exploration: 2 };
+  assert.deepEqual(sourcesMissingFromCatalog('by the National Park Service, NASA or NOAA Ocean Exploration', by), []);
+  assert.deepEqual(sourcesMissingFromCatalog('the Library of Congress and the National Archives', by), ['Library of Congress', 'National Archives']);
+  assert.deepEqual(sourcesMissingFromCatalog('the Library of Congress', { ...by, loc: 3 }), []);
+});
+
+test('the committed description names only sources in the committed catalog', () => {
+  const l = readListing(path.join(ROOT, 'store-listing'));
+  assert.deepEqual(sourcesMissingFromCatalog(l.description, catalogByProvider(ROOT)), []);
 });
 
 test('every screenshot folder exists with six PNGs of the right size', () => {

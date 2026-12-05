@@ -1,89 +1,119 @@
 # App Store listing — frontier go
 
-Everything below is what is in App Store Connect. Written 2026-09-22 for the
-first public release (4.2.0); description updated 2026-09-23 for 4.4.0 (national
-parks, wildlife and history). The reasoning is in
-`docs/GROWTH-AND-ACQUISITION-PLAN.md` §6.
+Everything below is what App Store Connect should say. `asc-store.mjs` reads
+the fenced blocks under each `##` heading and applies them; text outside the
+blocks is for people.
+
+Rewritten 2026-12-05 for the decided direction (the overhaul plan,
+https://claude.ai/artifact/8X3GYzKHLrhxowBUMoALVo): the best continuous
+history, nature, science and space channel, for the whole family, with every
+clip from a public archive. It replaces the 4.2.0 copy, which sold deep sea
+and space only.
 
 Rules this copy follows:
 
-- **No "NASA" or "NOAA" in the name, subtitle or keywords.** NASA's advertising
-  guidelines prohibit its name alongside a product name, Apple forbids
-  company names in keywords (2.3.7), and "nasa" is owned by NASA's own app
-  anyway. The agencies are credited, factually, in the description.
+- **It describes the build it ships with, and nothing later.** No Apple TV
+  app, no channels by their planned names, no ad-free purchase, until the
+  build attached to the version has them (Apple 2.3.1, 2.3.2). The lines to
+  add when those ship are under "When the overhaul ships" at the end.
+- **Every source the description names must be in the shipped catalog.**
+  `apply` and `submit` refuse to run when the description names a source
+  (National Park Service, Library of Congress, National Archives, NOAA, NASA)
+  that has no clips in `app/public/catalog/catalog-meta.json`. Take the name
+  out, or wait for its ingest, rather than overriding it.
+- **No "NASA" or "NOAA" in the name, subtitle or keywords.** NASA's
+  advertising guidelines prohibit its name alongside a product name, Apple
+  forbids company names in keywords (2.3.7). The agencies are credited,
+  factually, in the description.
 - **No implied endorsement**, and a plain statement that there is none.
+- **No "no ads" promise.** Ads are the decided business model; a promise made
+  now would have to be broken in the listing later.
 - **Terms and privacy links at the end of the description**, because the app
-  uses Apple's standard licence agreement, which App Store product pages do not
-  link on their own.
+  uses Apple's standard licence agreement, which product pages do not link on
+  their own.
 
 ## Name (30) — 29
 
 ```
-frontier go: Deep Sea & Space
+frontier go: History & Nature
 ```
 
-The home-screen name stays `frontier go`; the App Store name carries the two
-strongest search terms.
+The home-screen name stays `frontier go` (decided by Charlie 2026-12-05). The
+store name carries the two pillars a parent searches for; space and science
+are in the subtitle, so all four are indexed without repeating a word.
 
 ## Subtitle (30) — 28
 
 ```
-Ambient ocean & Earth videos
+Real space & science footage
 ```
 
-## Keywords (100 bytes) — 97
+## Keywords (100 bytes) — 100
 
 ```
-tv,screensaver,relaxing,slow,nature,underwater,rov,dive,iss,mars,moon,rocket,launch,sleep,science
+documentary,tv,wildlife,animals,parks,ocean,deep sea,earth,planet,mars,moon,rocket,ships,planes,kids
 ```
 
-Chosen from the research pass on which searches are winnable: the top results
-for "ambient tv", "slow tv", "screensaver", "ocean videos", "earth from space"
-and "relaxing videos" have a few hundred ratings or fewer, where "nasa",
-"space" and "documentary" are owned by NASA, games and PBS. Apple combines
-words across name, subtitle and keywords, so "deep sea videos", "space
-screensaver", "ocean tv" and "earth from space" are all covered without
-repeating a word.
+Apple combines words across name, subtitle and keywords, so "history
+documentary", "nature tv", "space videos", "wildlife documentary", "kids
+documentary" and "earth from space" are all covered without repeating a word
+already in the name or subtitle. "kids" is accurate for a 4+/9+ family app and
+is a keyword only; the app is not in the Kids Category (overhaul plan,
+"Rules a child-friendly app with ads must follow").
 
 ## Promotional text (170) — 158
 
 ```
-New footage every week. Open it and you are three kilometres down a Pacific seamount. Tap Shuffle and you are over a hurricane, seen from orbit. Free, no ads.
+History, nature, science and space, playing the moment you open it. Real footage from public archives, checked before it plays. Free, with no account to make.
 ```
 
 ## Description
 
 ```
-frontier go is a continuously playing window into extraordinary places on Earth and beyond: wildlife, wild places, landmarks, history, the deep sea and space.
+frontier go is a continuous channel of real footage from history, nature, science and space, with every clip placed where it was filmed on an interactive globe.
 
-Open it and you are already somewhere: three kilometres down a Pacific seamount, elk bugling in the Rockies, a geyser basin at dawn, San Francisco the morning after the 1906 earthquake, a hurricane seen from orbit. Tap Shuffle and you are somewhere else.
+Open it and you are already somewhere: elk bugling in the Rockies, a Civil War battlefield, three kilometres down a Pacific seamount, a hurricane seen from orbit. Tap Shuffle and you are somewhere else.
 
-Free. No ads. No account. Nothing about you leaves your phone.
+Free. No account. Nothing to sign up for.
 
-NO DECISIONS REQUIRED
-There is no catalog to browse and no account to make. The first thing you see is footage, and it keeps playing by itself, like a channel, for as long as you leave it on.
+NOTHING FROM AN ALGORITHM
+There are no creators, no comments and no recommendation rabbit holes. Every clip comes from a public archive, and every clip passes a rights check and a content check before it can play. Anything whose rights could not be confirmed, and anything graphic, is left out.
 
-SHUFFLE IS TRANSPORTATION
-Every jump is somewhere genuinely different: a deep-sea octopus, then a Civil War battlefield, then desert tortoises, then Mars. The app deliberately puts distance between one place and the next.
+MADE FOR THE WHOLE FAMILY
+Wildlife, national parks, landmarks, historic sites, early film, rockets, the Moon, Mars and the deep sea: the kind of footage a classroom would show, playing like a channel for as long as you leave it on.
+
+SHUFFLE IS TRAVEL
+Every jump is somewhere genuinely different: a deep-sea octopus, then a battlefield, then desert tortoises, then Mars. The app deliberately puts distance between one place and the next.
 
 COLLECTIONS
-When you want more of something, stay a while. Birds, mammals, reptiles, fish, insects, plants and fungi. Canyons, geysers, caves, lighthouses. The Civil War, the Revolution, some of the first films ever made. Hundreds of national parks and historic sites, whole deep-sea expeditions, Apollo. New footage arrives every week.
+When you want more of something, stay a while. Bears, birds of prey, turtles and tortoises, wildflowers. Canyons, geysers, caves, volcanoes, lighthouses. The Civil War and the American Revolution. Apollo, Artemis, spacewalks, rocket launches and engines on the test stand. Whole deep-sea expeditions, shipwrecks and bioluminescence. New footage arrives every week.
 
 THE GLOBE
-An interactive Earth showing where there is something to watch and where you have been. Filter it to animals, plants, landscapes, landmarks or history, tap any place, and see everything filmed there and nearby. Every pin comes from the source's own records and says how precise it is.
+An interactive Earth showing where there is something to watch. Filter it to animals, plants, landscapes, landmarks or history, tap any place, and see everything filmed there and nearby. Every pin comes from the source's own records and says how precise it is.
 
 MADE FOR THE TELEVISION
-AirPlay to the big screen, Picture in Picture, lock-screen controls and background audio. Turn on Ambient mode to hide everything but the picture, and set the sleep timer to fall asleep three kilometres down.
+AirPlay to the big screen, Picture in Picture, lock-screen controls and background audio. Turn on Ambient mode to hide everything but the picture, and set the sleep timer to drift off three kilometres down.
 
 YOUR DISCOVERY PASSPORT
 A quiet record of the places you have been. No points, no streaks, no badges.
 
 WHERE THE FOOTAGE COMES FROM
-Every clip is public-domain footage published by the National Park Service, the Library of Congress, NOAA Ocean Exploration or NASA, shown with its credit line and a link to its source. Anything whose rights could not be confirmed is left out. frontier go is an independent app and is not affiliated with, sponsored by or endorsed by any of them or by any government agency.
+Every clip is public-domain footage published by the National Park Service, NASA or NOAA Ocean Exploration, shown with its credit line and a link to its source. frontier go is an independent app and is not affiliated with, sponsored by or endorsed by any of them or by any government agency.
 
 Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Privacy Policy: https://hobogoblin45.github.io/frontier-go/privacy
 ```
+
+The "WHERE THE FOOTAGE COMES FROM" line names only the three sources with
+clips in the catalog on 2026-12-05 (National Park Service 4,684, NASA 2,017,
+NOAA 474). When the fixed Library of Congress feed and the National Archives
+feed are publishing, change it to:
+
+`... published by the National Park Service, the National Archives, the Library of Congress, NASA or NOAA Ocean Exploration, ...`
+
+and add "and some of the first films ever made" after "The Civil War and the
+American Revolution" in COLLECTIONS. `apply` refuses the longer line until
+both sources are in the catalog.
 
 ## URLs
 
@@ -94,24 +124,68 @@ Privacy Policy: https://hobogoblin45.github.io/frontier-go/privacy
 ## Categories
 
 - Primary: **Entertainment** — it is watched like television.
-- Secondary: **Education**.
+- Secondary: **Education** — history, nature and science from public archives.
 
 ## Age rating
 
-4+. Documentary footage of places, animals, machines and historical events; anything graphic or disturbing is excluded at ingest. No violence, no
-mature themes, no user-generated content, no unrestricted web access (links
-open in Safari), no gambling, no purchases.
+- Rating: 9+
+- Advertising: no
+
+The rating follows what the catalog may show, and the catalog follows the
+classroom standard Charlie set on 2026-12-05: historical footage of weapons,
+ships, aircraft and armies is in; graphic material (gore, executions, corpses,
+torture, sexual content, demeaning portrayals) is excluded at ingest by the
+safety gate, which fails closed.
+
+- **9+** (Apple: "infrequent guns or other weapons"): the Military, Aviation
+  and history channels show weapons, warships and historic weapons
+  demonstrations (NPS musket and cannon demonstrations are in the catalog
+  today), but no combat violence on screen.
+- **13+** would be required if the catalog showed realistic violence, even
+  infrequently (Apple: "infrequent realistic violence" is 13+). Combat
+  footage from the National Archives would need that. The decision between
+  "9+, no combat footage" and "13+, combat footage allowed" is Charlie's; the
+  gate must enforce whichever is chosen before NARA history ships.
+- **4+** is not honest for the current catalog because of the weapons
+  demonstrations.
+
+`Advertising: yes` when the first ad SDK or sponsor card ships. App Privacy
+changes at the same time (see `docs/PRIVACY-NUTRITION-LABEL.md`).
+
+Apple added two declarations (Shared Location, Dating and Relationships) that
+every app must answer by 2027-01-12. Both are "No" for frontier go. The
+script does not set them, because their API attribute names were not verified;
+answer them by hand in App Store Connect (App Information, Age Rating).
 
 ## App Privacy
 
-**Data Not Collected.** The app has no account, no analytics SDK, no
-advertising identifier and no server of its own. Its only network requests are
-for the video being played (agency and Library of Congress servers) and for the public catalog file
-(GitHub Pages), neither of which carries anything about the user.
+**Data Not Collected**, for the build as it is today. The app has no account,
+no analytics SDK, no advertising identifier and no server of its own. Its only
+network requests are for the video being played (the archives' own servers)
+and for the public catalog file (GitHub Pages), neither of which carries
+anything about the user. This changes when ads ship.
 
 ## Screenshots
 
 `store-listing/screenshots/iphone-6.9/` (1320 x 2868) and
-`store-listing/screenshots/ipad-13/` (2064 x 2752), six each, generated from the
-real app by `app/tools/screenshots/capture.mjs`. No agency insignia or emblem,
-no recognisable astronaut, no agency name in a caption.
+`store-listing/screenshots/ipad-13/` (2064 x 2752), six each, generated from
+the real app by `app/tools/screenshots/capture.mjs` (run by the
+`store-screenshots.yml` workflow, because the sandbox cannot reach nps.gov).
+No agency insignia or emblem, no recognisable astronaut, no agency name in a
+caption.
+
+## When the overhaul ships
+
+Add these, in this order, only when the attached build has them:
+
+- Apple TV app: a section "ON YOUR TELEVISION" ("A native Apple TV app that
+  opens straight into playback. The Siri Remote swipes between places.") and
+  Apple TV screenshots (`store-listing/screenshots/appletv/`, 3840 x 2160).
+- Channels by name: Machines, Military, Space, Megaprojects, How things are
+  made, National parks, Aviation, Earth and weather.
+- The Atlas: "Earth, the Moon, Mars, the planets and the stars" replaces the
+  globe paragraph.
+- Ads: "Free, with short breaks between clips, never in the middle of one"
+  replaces "Free. No account. Nothing to sign up for." Set
+  `Advertising: yes` above.
+- The ad-free purchase, if and when it exists.

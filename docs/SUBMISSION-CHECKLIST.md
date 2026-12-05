@@ -1,167 +1,161 @@
-# App Store submission checklist
+# App Store submission checklist — frontier go
 
-Single source of truth for "ready to submit." Walk this top to bottom. Don't skip.
+The one list for "ready to submit". Walk it top to bottom. Rewritten
+2026-12-05; the Trailer Roulette checklist it replaces is in
+`docs/archive/trailer-roulette/SUBMISSION-CHECKLIST.md`.
 
-## 0. Pre-flight (do these days before submit-day)
+Charlie is on Windows with no Mac: everything that builds runs on GitHub's
+macOS runners, and everything App Store Connect exposes in its API is applied
+from `store-listing/` by a workflow. The few steps Apple keeps in its web UI
+are marked **(by hand)**.
 
-- [ ] All `BUG-BASH-CHECKLIST.md` items green on internal TestFlight builds
-- [ ] At least 3 days of TestFlight stability (no crashes from internal group)
-- [ ] At least 2 external testers signed off
-- [ ] Privacy policy hosted at a public URL (e.g., `https://trailer-roulette-landing-<hash>.vercel.app/privacy` for v1; will swap to `trailerroulette.app/privacy` post-launch)
-- [ ] Vercel deployment of `landing-page/` working and reachable
+**Nobody submits for App Review or presses Release without Charlie's OK.**
+`store-listing.yml` in `submit` mode sends the version to review; Release is
+always manual.
+
+## Where things stand (2026-12-05)
+
+- App record 6764209094, bundle id `app.trailerroulette.ios` (load-bearing,
+  never rename it; `docs/FRONTIER-GO-MIGRATION.md` §7).
+- Trailer Roulette 1.0 was Developer Rejected on 2026-12-05, so a new version
+  can be created and submitted. The record's name still reads Trailer
+  Roulette until the listing is applied.
+- Direction decided 2026-12-05 (overhaul plan,
+  https://claude.ai/artifact/8X3GYzKHLrhxowBUMoALVo): one launch of the
+  overhaul (iPhone and Apple TV together), family positioning, ads later.
+  The current iPhone app is not being shipped publicly first, so TestFlight
+  keeps it in testers' hands until then.
+- TestFlight builds expire 90 days after upload. Build 86 (4.4.2) expires
+  2026-12-23; build 87 was started on 2026-12-05 from `frontier-go`.
+
+## 0. Before submit day
+
+- [ ] Device run of the build to be submitted, on a real iPhone:
+  - [ ] Profile → Diagnostics → Player reads `Native AVFoundation · active`
+  - [ ] Picture inset works (Diagnostics → Picture inset)
+  - [ ] AirPlay puts the **picture** on the TV, not only the sound
+  - [ ] Picture in Picture round-trip
+  - [ ] Lock the screen: audio continues, lock-screen controls work
+  - [ ] National Park Service, NASA and NOAA clips each play (and Library of
+        Congress and National Archives, if the catalog has them)
+  - [ ] VoiceOver reaches every control on the Watch screen
+- [ ] iPad: one launch and one rotation (the listing ships iPad screenshots)
+- [ ] TestFlight: no crashes reported for the build (App Store Connect →
+      TestFlight → Crashes)
+- [ ] CI green on `frontier-go` (`ci.yml`, `ios-check.yml`)
+- [ ] Privacy policy, support and marketing pages load:
+      https://hobogoblin45.github.io/frontier-go/privacy ,
+      /support , and the site root
 
 ## 1. Build
 
-- [ ] Version number bumped in `package.json` and Xcode (CFBundleShortVersionString = `1.0.0`)
-- [ ] Build number bumped (CFBundleVersion = whatever's next; integer or `1.0.0.N`)
-- [ ] `npm run build` clean
-- [ ] `./scripts/build-ios.sh` produces a valid archive
-- [ ] Archive validates in Xcode → Organizer → Validate App
-
-## 2. App Store Connect — App Information
-
-- [ ] Name: `Trailer Roulette`
-- [ ] Subtitle: `Shuffle. Discover. Save.`
-- [ ] Bundle ID: `app.trailerroulette.ios`
-- [ ] SKU: `trailerroulette-ios-v1`
-- [ ] Primary language: English (U.S.)
-- [ ] Category: Primary = Entertainment, Secondary = Lifestyle
-- [ ] Content Rights: We confirm we either own or have a license for all content
-- [ ] Age Rating: filled (likely 12+ or 17+ depending on trailer content classification — answer honestly; trailers may include violence/language per studio classifications)
-
-## 3. Pricing & Availability
-
-- [ ] Price: Free
-- [ ] Availability: Soft launch in **Canada** or **Australia** first; expand to all territories after 7 days no critical issues
-- [ ] Pre-orders: off
-- [ ] Volume Purchase Program: off (consumer app)
-
-## 4. App Privacy
-
-- [ ] **Data Not Collected** declared (see `docs/PRIVACY-NUTRITION-LABEL.md`)
-- [ ] Tracking: **No**
-- [ ] Privacy policy URL: filled
-- [ ] Privacy choices URL: leave blank (we don't collect, so no choices to offer)
-
-## 5. Version 1.0 metadata
-
-### Description
-- [ ] Pasted from `store-listing/description.md`
-- [ ] Length under 4000 chars
-- [ ] No banned phrases (see description.md footer)
-- [ ] TMDB attribution present
-
-### Keywords
-- [ ] Pasted from `store-listing/keywords.md`
-- [ ] Length 78 / 100
-
-### Promotional text
-- [ ] Pasted from `store-listing/promotional-text.md`
-- [ ] Length under 170 chars
-
-### What's New
-- [ ] Pasted from `store-listing/whats-new-v1.0.md`
-
-### Support URL
-- [ ] `https://trailerroulette.app` (or wherever your support contact lives)
-
-### Marketing URL
-- [ ] `https://trailerroulette.app` (same)
-
-## 6. Screenshots
-
-Generated by `scripts/capture-screenshots.mjs` (Playwright against a local
-Vite preview at exact iPhone pixel dimensions). Re-run after any UI change.
-
-- [ ] 6.9-inch: 5 PNGs at 1320×2868, in `assets/screenshots/6.9-inch/` **(required as of 2025)**
-- [ ] 6.7-inch: 5 PNGs at 1290×2796, in `assets/screenshots/6.7-inch/`
-- [ ] 6.5-inch: 5 PNGs at 1242×2688, in `assets/screenshots/6.5-inch/`
-- [ ] 5.5-inch: 5 PNGs at 1242×2208, in `assets/screenshots/5.5-inch/`
-- [ ] (If supporting iPad) iPad Pro 13": 5 PNGs at 2064×2752
-- [ ] All show real app data (no placeholder Lorem ipsum)
-- [ ] Captions added in App Store Connect overlay (see `assets/screenshots/specs.md`)
-
-## 7. App Preview video (optional but recommended)
-
-- [ ] 15–30s, no audio voiceover (music ok if license-cleared)
-- [ ] Encoded as H.264 MP4, ~1080p portrait
-- [ ] Uploaded for at least the 6.7-inch device
-
-## 8. Build attached
-
-- [ ] In App Store Connect, "Version 1.0" → "Build" → select your TestFlight build
-- [ ] Export Compliance: confirm "no, your app does not use encryption" (Capacitor doesn't add custom crypto; HTTPS uses iOS standard libraries)
-- [ ] Content Rights: same as App Information
-
-## 9. App Review Information
-
-- [ ] Sign-in required: **No**
-- [ ] Demo account credentials: leave blank (no login)
-- [ ] Notes for the reviewer:
+- [ ] `app/package.json` version bumped, CHANGELOG entry written
+- [ ] Tag `vX.Y.Z` pushed, or `ios-release.yml` dispatched with a
+      `build_number` higher than every build already uploaded (TestFlight
+      refuses a repeated number). From PowerShell, with the GitHub CLI:
 
 ```
-Trailer Roulette is a personalized movie-discovery app. Trailer playback is one feature among many.
-
-Highlights for review:
-• Watchlist — saved trailers, persisted locally, no accounts
-• Seen it / Skip it swipes — left/right gestures during/after playback feed an on-device taste profile
-• Learned shuffle weighting — biases future queues toward the user's affinity buckets (genre, decade, runtime)
-• Filter UI — genre + decade chips shape the queue
-• Trailers play via YouTube's official IFrame Player API embedded in the app. We do not host, copy, modify, or redistribute trailer content. We comply with YouTube's Terms of Service for embedded players (the IFrame embed is the YouTube-prescribed integration path for third-party developers).
-
-This is not a YouTube wrapper. The discovery loop (taste profile, weighted shuffle, watchlist, filters) is the product; trailers are one piece of content surfaced inside that loop. All discovery logic runs on-device and is independent of YouTube.
-
-Movie metadata from TMDB API; required attribution is shown on the About screen and in the description.
-
-Privacy posture: no accounts, no tracking, no analytics SDKs. Privacy nutrition label = "Data Not Collected."
-
-Test path:
-1. App launches → first trailer auto-loads and starts playing inline
-2. When the trailer ends naturally (or the 90s safety timer expires), the app advances to the next one with no user action
-3. Swipe right on the player area to mark "Seen it" → updates the on-device taste profile
-4. Swipe left to "Skip it" → also updates the profile (negative signal)
-5. Tap the heart icon to save the current movie to Watchlist
-6. View Watchlist via the heart in the header
-7. About screen shows the TMDB attribution and privacy posture
-8. Background the app then return — playback pauses while backgrounded and resumes on foreground
-
-Contact: crescicharles@gmail.com
+gh workflow run ios-release.yml --ref frontier-go -f build_number=88
 ```
 
-- [ ] Contact info: Charlie Cresci, crescicharles@gmail.com, phone optional
-- [ ] Attachment: `research/why-this-app-is-original.md` exported as PDF (the rebuttal memo, ready for any 4.2/5.2 challenge)
+- [ ] The run's summary shows the version and build, and the build appears
+      in App Store Connect → TestFlight as Ready to Submit (processing takes
+      10-30 minutes)
+- [ ] "What to Test" pasted from `store-listing/testflight-notes-*.md`
+      **(by hand)**
+- [ ] Export compliance: answered by `ITSAppUsesNonExemptEncryption = false`
+      in `app/ios/App/App/Info.plist` (HTTPS only, through Apple's own
+      libraries)
 
-## 10. Final pre-submit sanity check
+## 2. Listing (applied from the repository)
 
-- [ ] Open the listing preview in App Store Connect; read it as a stranger would
-- [ ] Verify all 5 screenshots load and are in the right order
-- [ ] Verify privacy policy URL renders
-- [ ] One last TestFlight install on a clean device to confirm the build is good
+Edit `store-listing/`, never App Store Connect directly, or the two drift.
 
-## 11. Submit
+- [ ] `store-listing/description.md`: name, subtitle, keywords, promotional
+      text, description, URLs, age rating line, advertising line
+- [ ] It describes the attached build and nothing later (Apple 2.3.1). The
+      lines for the Apple TV app, channels, the Atlas and ads wait in "When
+      the overhaul ships" at the end of that file.
+- [ ] `store-listing/review-notes.md`: true for the attached build
+- [ ] Screenshots: `store-listing/screenshots/iphone-6.9/` and `ipad-13/`,
+      six each, regenerated by `store-screenshots.yml` after any UI change.
+      No agency insignia, no recognisable astronaut, no agency name in a
+      caption.
+- [ ] Run **Store listing** (`store-listing.yml`) with mode `plan` and read
+      what it would change
+- [ ] Run it with mode `apply` and `build_number` set to the build being
+      submitted
 
-- [ ] **Submit for Review**
-- [ ] Note the submission timestamp in `docs/bugs.md` "Submission log"
-- [ ] Set a calendar reminder for +48h to check on review status
+What `apply` sets: name, subtitle, privacy policy URL, categories
+(Entertainment, Education), age rating answers (from the `Rating:` and
+`Advertising:` lines), content rights (uses third-party content), version
+string, description, keywords, promotional text, support and marketing URLs,
+the build, review notes, screenshots. Release type stays MANUAL.
 
-## 12. While waiting (24–72h typical)
+What it refuses: an agency name in the name, subtitle or keywords; any text
+over Apple's limits; a description naming a source that has no clips in the
+shipped catalog.
 
-- [ ] Don't push code changes that would invalidate the build
-- [ ] Monitor Resolution Center daily
+## 3. App Store Connect, by hand
+
+Apple keeps these out of its API.
+
+- [ ] **App Privacy (by hand):** "Data Not Collected" while the app has no
+      ads, analytics or crash SDK (`docs/PRIVACY-NUTRITION-LABEL.md`). An ad
+      or crash-reporting SDK changes this before that build is submitted.
+- [ ] **Age rating, new declarations (by hand):** Shared Location: No.
+      Dating and Relationships: No. Required for every app by 2027-01-12.
+      Then confirm the computed rating matches `Rating:` in
+      `store-listing/description.md`.
+- [ ] **Agreements (by hand):** Business → Agreements shows the Free Apps
+      agreement active (and Paid Apps once a purchase exists).
+- [ ] **Pricing and availability (by hand):** Free. Leave China mainland out
+      (its security assessment and AI-content declaration are not worth
+      doing for launch).
+- [ ] **App Review contact (by hand):** name, phone and email filled; sign-in
+      required: No.
+- [ ] Read the product page preview as a stranger would: name, subtitle,
+      screenshots in order, description, no "Trailer Roulette" anywhere.
+
+## 4. Submit (Charlie's OK first)
+
+- [ ] Charlie has said yes to this build and this listing
+- [ ] `store-listing.yml` with mode `submit`, or Add for Review in the web UI
+- [ ] Note the date and build in `CHANGELOG.md` under the version
+
+## 5. While in review (usually 24-48 h)
+
+- [ ] Don't change the listing files for the submitted version
+- [ ] Watch App Store Connect for messages from App Review
 - [ ] If rejected:
-  - Read the rejection carefully
-  - If 4.2/5.2: paste the rebuttal memo from `research/why-this-app-is-original.md` into Resolution Center
-  - If a real bug: fix, increment build number, resubmit
-  - Each resubmit is 24–48h of review
+  - 5.2.x (rights): the answer is in the review notes and in
+    `docs/RIGHTS-REVIEW.md` and `docs/CATALOG-REJECTIONS.md`; reply in App
+    Store Connect with the item-by-item rule for the clip they name
+  - 4.2 (minimum functionality): the globe, find-by-place, collections,
+    Dive Replay and native playback are the answer
+  - a real bug: fix, new build number, resubmit
 
-## 13. Approved → Launch
+## 6. Approved → Release (Charlie's OK)
 
-- [ ] Confirm soft-launch country setting still narrow (CA or AU)
-- [ ] **Release** in App Store Connect
-- [ ] Verify app is live (search by name)
-- [ ] Tweet, Post on Reddit (carefully — see press kit), email friends
-- [ ] Day 1 metrics check at +24h:
-  - [ ] Crashes: 0 (or 1-2 known)
-  - [ ] Reviews: respond to first 3 within 24h
-  - [ ] Downloads tracked
-- [ ] Expand to all territories at +7 days if Day 1–7 are clean
+- [ ] One more device install of the approved build from TestFlight
+- [ ] **Release** in App Store Connect (manual release type)
+- [ ] Search the store for "frontier go" and confirm the page
+- [ ] After 24 h: crashes (App Store Connect → TestFlight / Xcode Organizer
+      data in App Analytics), first ratings, downloads
+- [ ] Pull analytics with `.github/scripts/asc-analytics.mjs` (locally; the
+      repo is public) into `docs/data-room/METRICS.md`
+
+## When the overhaul adds ads, Apple TV or a purchase
+
+- [ ] Ads: `Advertising: yes` in `store-listing/description.md`; App Privacy
+      updated for the ad SDK; privacy-lawyer review done (overhaul plan,
+      "Rules a child-friendly app with ads must follow"); no IDFA, so no
+      tracking prompt
+- [ ] Apple TV: tvOS platform added to the app record, Apple TV screenshots
+      (3840 x 2160), a tvOS build uploaded and attached; `asc-store.mjs`
+      handles iOS only today and needs a tvOS platform pass
+- [ ] Combat footage: if the safety gate admits realistic violence, the
+      rating becomes 13+ (`Rating: 13+`), which works against the family
+      positioning; decide before NARA military history ships
+- [ ] Ad-free purchase: create the in-app purchase, Paid Apps agreement and
+      banking, and add it to the review notes
