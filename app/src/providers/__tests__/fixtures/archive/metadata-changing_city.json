@@ -1,0 +1,159 @@
+{
+ "metadata": {
+  "identifier": "changing_city",
+  "title": "Changing City, The",
+  "description": "0635   PA8740   Changing City, The",
+  "subject": "need meta",
+  "runtime": "0:16:05",
+  "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+  "publicdate": "2003-05-16 13:06:50",
+  "addeddate": "2003-05-16 13:06:50"
+ },
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "size": "7465",
+   "format": "Item Tile"
+  },
+  {
+   "name": "changing_city.asr.vtt",
+   "format": "Web Video Text Tracks",
+   "size": "15421"
+  },
+  {
+   "name": "changing_city.gif",
+   "format": "Animated GIF",
+   "size": "249620"
+  },
+  {
+   "name": "changing_city.mp4",
+   "format": "h.264",
+   "size": "100583635",
+   "length": "965.18",
+   "height": "480",
+   "width": "640"
+  },
+  {
+   "name": "changing_city.mpeg",
+   "format": "MPEG2",
+   "size": "484286468",
+   "length": "965.13",
+   "height": "480",
+   "width": "640"
+  },
+  {
+   "name": "changing_city.ogv",
+   "format": "Ogg Video",
+   "size": "73441908",
+   "length": "965.13",
+   "height": "304",
+   "width": "400"
+  },
+  {
+   "name": "changing_city.png",
+   "format": "PNG",
+   "size": "11146"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000001.jpg",
+   "format": "Thumbnail",
+   "size": "1167"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000060.jpg",
+   "format": "Thumbnail",
+   "size": "6260"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000120.jpg",
+   "format": "Thumbnail",
+   "size": "9155"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000180.jpg",
+   "format": "Thumbnail",
+   "size": "5592"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000240.jpg",
+   "format": "Thumbnail",
+   "size": "7527"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000300.jpg",
+   "format": "Thumbnail",
+   "size": "6607"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000360.jpg",
+   "format": "Thumbnail",
+   "size": "5904"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000420.jpg",
+   "format": "Thumbnail",
+   "size": "5987"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000480.jpg",
+   "format": "Thumbnail",
+   "size": "5237"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000540.jpg",
+   "format": "Thumbnail",
+   "size": "4706"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000600.jpg",
+   "format": "Thumbnail",
+   "size": "7754"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000660.jpg",
+   "format": "Thumbnail",
+   "size": "4791"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000720.jpg",
+   "format": "Thumbnail",
+   "size": "3703"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000780.jpg",
+   "format": "Thumbnail",
+   "size": "6723"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000840.jpg",
+   "format": "Thumbnail",
+   "size": "5518"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000900.jpg",
+   "format": "Thumbnail",
+   "size": "8514"
+  },
+  {
+   "name": "changing_city.thumbs/changing_city_000960.jpg",
+   "format": "Thumbnail",
+   "size": "8477"
+  },
+  {
+   "name": "changing_city_512kb.mp4",
+   "format": "512Kb MPEG4",
+   "size": "70067343",
+   "length": "965.13",
+   "height": "240",
+   "width": "320"
+  },
+  {
+   "name": "changing_city_edit.mp4",
+   "format": "HiRes MPEG4",
+   "size": "293447797",
+   "length": "965.14",
+   "height": "240",
+   "width": "320"
+  }
+ ]
+}
