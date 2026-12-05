@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "tileSize": 512,
+  "layout": "equirectangular quadtree: level z has 2^(z+1) x 2^z tiles, 512 px each, tile y=0 is the north pole; app/.cache/atlas/<body>/<z>/<x>/<y>.jpg",
+  "updated": "2026-12-05",
+  "datasets": [
+    {
+      "id": "earth-day",
+      "body": "earth",
+      "role": "day",
+      "label": "Earth, day: Blue Marble Next Generation, December 2004",
+      "source": "NASA Earth Observatory, Blue Marble Next Generation (MODIS, 500 m)",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x21600x10800.jpg",
+      "page": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
+      "format": "jpeg",
+      "width": 21600,
+      "height": 10800,
+      "resolution": "500 m per pixel at the equator; 8 px per degree",
+      "projection": "equirectangular (plate carree), 2:1",
+      "fileSize": 29868040,
+      "credit": "NASA Earth Observatory, Reto Stoeckli",
+      "licence": {
+        "id": "public-domain-us-gov",
+        "statement": "NASA content - images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format - generally are not subject to copyright in the United States.",
+        "source": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "note": "The Earth Observatory asks for the credit line \"NASA Earth Observatory\"; the NASA insignia and logotype are not public domain and are not used."
+      },
+      "alternates": [
+        {
+          "width": 5400,
+          "height": 2700,
+          "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg",
+          "fileSize": 2566770
+        }
+      ],
+      "notes": "One month of twelve; December is the cleanest global composite with northern snow. The same directory holds january..december, so a seasonal cycle is a rename away."
+    },
+    {
+      "id": "earth-night",
+      "body": "earth",
+      "role": "night",
+      "label": "Earth, night: Black Marble 2012 (Suomi NPP VIIRS day-night band)",
+      "source": "NASA Earth Observatory, Earth at Night / Black Marble 2012 Color Maps v2",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.13500x6750.jpg",
+      "page": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+      "format": "jpeg",
+      "width": 13500,
+      "height": 6750,
+      "resolution": "3 km per pixel at the equator; 37.5 px per degree",
+      "projection": "equirectangular (plate carree), 2:1",
+      "fileSize": 7813537,
+      "credit": "NASA Earth Observatory, Joshua Stevens; Suomi NPP VIIRS data from Miguel Roman, NASA GSFC",
+      "licence": {
+        "id": "public-domain-us-gov",
+        "statement": "NASA content - images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format - generally are not subject to copyright in the United States.",
+        "source": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "alternates": [
+        {
+          "width": 3600,
+          "height": 1800,
+          "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/79000/79765/dnb_land_ocean_ice.2012.3600x1800.jpg",
+          "fileSize": 794479
+        }
+      ],
+      "notes": "The 750 m global map is published only as GeoTIFF (54000x27000) or as eight 21600x21600 tiles, so 13500x6750 is the finest single equirectangular JPEG. Same page carries a 2016 processing of the same instrument."
+    },
+    {
+      "id": "moon",
+      "body": "moon",
+      "role": "colour",
+      "label": "Moon: LROC WAC colour map (CGI Moon Kit, December 2025 processing)",
+      "source": "NASA Scientific Visualization Studio, CGI Moon Kit, from the LRO LROC Hapke-normalised WAC mosaic",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+      "page": "https://svs.gsfc.nasa.gov/4720/",
+      "format": "tiff (16-bit sRGB, 3 channel)",
+      "width": 8192,
+      "height": 4096,
+      "resolution": "8192 px around the equator, about 4.5 km per pixel",
+      "projection": "equirectangular (simple cylindrical), 2:1",
+      "fileSize": 243289792,
+      "credit": "NASA Scientific Visualization Studio; LROC WAC mosaic by the LRO camera team (NASA GSFC / Arizona State University)",
+      "licence": {
+        "id": "public-domain-us-gov",
+        "statement": "NASA content - images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format - generally are not subject to copyright in the United States.",
+        "source": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "note": "The SVS product is a NASA work and states no third-party copyright. The source mosaic is NASA's own LRO instrument data."
+      },
+      "alternates": [
+        {
+          "width": 4096,
+          "height": 2048,
+          "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_4k.tif",
+          "fileSize": 61891324
+        },
+        {
+          "width": 2048,
+          "height": 1024,
+          "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_poles_2k.tif",
+          "fileSize": 3339438
+        },
+        {
+          "width": 1024,
+          "height": 512,
+          "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_3_8bit.jpg",
+          "fileSize": 111552,
+          "role": "elevation preview (3 px per degree, 8-bit)"
+        }
+      ],
+      "notes": "16-bit TIFF: sharp converts it to 8-bit on the way to JPEG, which is what a globe texture wants. The 2019 processing of the same map (lroc_color_poles_*.tif) is also on the page. Elevation is the separate LOLA displacement map (ldem_16.tif, 16 px per degree)."
+    },
+    {
+      "id": "mars",
+      "body": "mars",
+      "role": "colour",
+      "label": "Mars: USGS Viking MDIM 2.1 colourised global mosaic, 232 m",
+      "source": "USGS Astrogeology Science Center, Mars Viking Colorized Global Mosaic 232m (Viking Orbiter images, controlled to MOLA)",
+      "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_MDIM21_ClrMosaic_global_232m.tif",
+      "page": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+      "format": "tiff (8-bit, 3 band)",
+      "width": 92160,
+      "height": 46080,
+      "resolution": "256 pixels per degree, about 232 m per pixel at the equator",
+      "projection": "simple cylindrical / equirectangular, 2:1, planetocentric latitude, east longitude -180..180",
+      "fileSize": 12742411029,
+      "credit": "USGS Astrogeology Science Center; colourised by NASA Ames",
+      "licence": {
+        "id": "public-domain-us-gov",
+        "statement": "USGS-authored or produced data and information are considered to be in the U.S. Public Domain.",
+        "source": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "note": "The dataset page itself records Use Constraints: None and Public domain."
+      },
+      "alternates": [
+        {
+          "width": 1024,
+          "height": 512,
+          "url": "https://astrogeology.usgs.gov/ckan/dataset/7131d503-cdc9-45a5-8f83-5126c0fd397e/resource/6afad901-1caa-48a7-8b62-3911da0004c2/download/mars_viking_mdim21_clrmosaic_global_1024.jpg",
+          "fileSize": 113419
+        },
+        {
+          "width": 92160,
+          "height": 46080,
+          "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_MDIM21_ClrMosaic_global_232m.tif",
+          "fileSize": 12742411029,
+          "role": "full resolution"
+        }
+      ],
+      "notes": "11.9 GiB and 92160 px wide: tile it from a locally downsized 8-bit copy, not straight from the mosaic. Elevation is the MOLA gridded DEM archived by the PDS Geosciences Node; MDIM 2.1 is already orthorectified against it, so no separate height map is needed for the texture itself."
+    },
+    {
+      "id": "stars",
+      "body": "stars",
+      "role": "sky",
+      "label": "Stars: NASA SVS Deep Star Maps 2020 (celestial coordinates)",
+      "source": "NASA Scientific Visualization Studio, Deep Star Maps 2020, from Hipparcos-2, Tycho-2 and Gaia DR2",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/starmap_2020_4k.exr",
+      "page": "https://svs.gsfc.nasa.gov/4851/",
+      "format": "openexr (half float, linear)",
+      "width": 4096,
+      "height": 2048,
+      "resolution": "4096x2048 covers the whole sky; level 0 of the tile pyramid is 1024x512",
+      "projection": "plate carree (equirectangular) in ICRF/J2000 right ascension and declination, 2:1",
+      "fileSize": 35997085,
+      "credit": "NASA/Goddard Space Flight Center Scientific Visualization Studio; Gaia DR2 ESA/Gaia/DPAC",
+      "licence": {
+        "id": "public-domain-us-gov",
+        "statement": "NASA content - images, audio, video, and media files used in the rendition of 3-dimensional models, such as texture maps and polygon data in any format - generally are not subject to copyright in the United States.",
+        "source": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "alternates": [
+        {
+          "width": 8192,
+          "height": 4096,
+          "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/starmap_2020_8k.exr",
+          "fileSize": 130530278
+        },
+        {
+          "width": 16384,
+          "height": 8192,
+          "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/starmap_2020_16k.exr",
+          "fileSize": 443485587
+        }
+      ],
+      "notes": "OpenEXR only: sharp cannot decode it, so convert to 16-bit TIFF before tiling. Values are linear HDR, so a plain 8-bit conversion clips to a mostly black frame; tone map first or the stars will not show."
+    }
+  ],
+  "excluded": [
+    {
+      "id": "sentinel-2-cloudless",
+      "label": "Sentinel-2 cloudless (EOX)",
+      "url": "https://s2maps.eu/",
+      "reason": "Licensed CC BY-NC-SA 4.0: non-commercial and share-alike. frontier go is built to run family-safe contextual advertising, which is commercial use, and share-alike would reach the derived tiles. Excluded.",
+      "statement": "Sentinel-2 cloudless 2024 by EOX IT Services GmbH is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License",
+      "source": "https://s2maps.eu/"
+    }
+  ]
+}
