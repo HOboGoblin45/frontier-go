@@ -1,0 +1,49 @@
+name: FrontierAds (Swift)
+
+# Builds and tests native/FrontierAds, the ad break rules and the Google IMA
+# player shared by the iPhone plugin and the future Apple TV app.
+#
+# - `swift test` runs the Foundation-only core against Fixtures/ad-cases.json,
+#   the same cases the iPhone app's vitest suite runs.
+# - xcodebuild compiles AdBreakPlayer against the real IMA SDK for iOS and for
+#   tvOS. LinkGuard.swift makes a missing SDK a build error rather than an
+#   empty module.
+
+on:
+  push:
+    branches: [frontier-go, 'claude/**']
+    paths: ['native/FrontierAds/**', '.github/workflows/frontier-ads.yml']
+  pull_request:
+    branches: [frontier-go]
+    paths: ['native/FrontierAds/**', '.github/workflows/frontier-ads.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Test the core
+        working-directory: native/FrontierAds
+        run: swift test
+      - name: Compile the IMA player for iOS
+        working-directory: native/FrontierAds
+        run: |
+          xcodebuild -scheme FrontierAdsIMA \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ../../build/ads-ios \
+            CODE_SIGNING_ALLOWED=NO build
+      - name: Compile the IMA player for tvOS
+        working-directory: native/FrontierAds
+        run: |
+          xcodebuild -scheme FrontierAdsIMA \
+            -destination 'generic/platform=tvOS Simulator' \
+            -derivedDataPath ../../build/ads-tvos \
+            CODE_SIGNING_ALLOWED=NO build

@@ -16,7 +16,7 @@ name: iOS compile check
 
 on:
   pull_request:
-    branches: [main]
+    branches: [frontier-go, main]
   push:
     branches: [frontier-go]
   workflow_dispatch:
@@ -26,8 +26,18 @@ permissions:
 
 jobs:
   compile:
+    # Two builds: the one that ships today (no ad SDK in the binary at all) and
+    # the one with Google IMA linked (FRONTIER_ADS=1), so the ad code is
+    # typechecked against the real SDK long before anyone turns ads on.
+    strategy:
+      fail-fast: false
+      matrix:
+        ads: ['0', '1']
+    name: compile (ads=${{ matrix.ads }})
     runs-on: macos-15
     timeout-minutes: 30
+    env:
+      FRONTIER_ADS: ${{ matrix.ads }}
     steps:
       - uses: actions/checkout@v4
 
@@ -66,6 +76,35 @@ jobs:
 
       - name: Verify the bundled privacy manifest
         run: plutil -lint build/ios-check/Build/Products/Debug-iphonesimulator/App.app/PrivacyInfo.xcprivacy
+
+      # The privacy answer "Data Not Collected" is only true while the SDK is
+      # absent. Prove which build this is from the app bundle itself.
+      - name: Verify the ad SDK is in the app exactly when asked for
+        run: |
+          set -e
+          APP=build/ios-check/Build/Products/Debug-iphonesimulator/App.app
+          if [ -d "$APP/Frameworks/GoogleInteractiveMediaAds.framework" ] || grep -rqs GoogleInteractiveMediaAds "$APP/Frameworks" ; then
+            FOUND=1
+          else
+            FOUND=0
+          fi
+          echo "ads=$FRONTIER_ADS, IMA in bundle=$FOUND"
+          ls "$APP/Frameworks" || true
+          if [ "$FRONTIER_ADS" = "1" ] && [ "$FOUND" = "0" ]; then
+            # A static IMA framework is linked into the plugin binary instead
+            # of embedded; check the plugin's symbols before failing.
+            if nm -gU "$APP/Frameworks/FrontierPlayer.framework/FrontierPlayer" 2>/dev/null | grep -q IMAAdsLoader; then
+              echo "IMA is statically linked into FrontierPlayer"
+            else
+              echo "::error::FRONTIER_ADS=1 but the IMA SDK is not in the app"; exit 1
+            fi
+          fi
+          if [ "$FRONTIER_ADS" = "0" ] && [ "$FOUND" = "1" ]; then
+            echo "::error::the IMA SDK is in a build that did not ask for ads"; exit 1
+          fi
+          if [ "$FRONTIER_ADS" = "0" ] && nm -gU "$APP/Frameworks/FrontierPlayer.framework/FrontierPlayer" 2>/dev/null | grep -q IMAAdsLoader; then
+            echo "::error::IMA symbols are in a build that did not ask for ads"; exit 1
+          fi
 
       # The single most expensive failure this project has had was a native
       # plugin that compiled and shipped and was never bound to JS. The Swift

@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "networkCode": "",
+  "adUnit": "frontier_go/between_clips",
+  "intervalSeconds": 600,
+  "maxAdSeconds": 15,
+  "maxBreaksPerHour": 4,
+  "noFillRetrySeconds": 180,
+  "loadTimeoutSeconds": 8,
+  "limitedAds": true,
+  "ageTreatment": "child"
+}

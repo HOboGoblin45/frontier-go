@@ -1,0 +1,69 @@
+{
+  "_comment": "Shared by app/src/core/__tests__/ads.test.ts (TypeScript, the iPhone app) and native/FrontierAds/Tests (Swift, Apple TV). Both implementations must give these exact answers. Change a case here and both suites re-check it.",
+  "configs": {
+    "on": {
+      "enabled": true, "networkCode": "21234567", "adUnit": "frontier_go/between_clips",
+      "intervalSeconds": 600, "maxAdSeconds": 15, "maxBreaksPerHour": 4,
+      "noFillRetrySeconds": 180, "loadTimeoutSeconds": 8, "limitedAds": true,
+      "ageTreatment": "child"
+    },
+    "onNoLtd": {
+      "enabled": true, "networkCode": "21234567", "adUnit": "frontier_go/tv",
+      "intervalSeconds": 900, "maxAdSeconds": 30, "maxBreaksPerHour": 2,
+      "noFillRetrySeconds": 300, "loadTimeoutSeconds": 10, "limitedAds": false,
+      "ageTreatment": "teen"
+    }
+  },
+  "parse": [
+    { "name": "missing file", "raw": null, "enabled": false },
+    { "name": "enabled false", "raw": { "enabled": false, "networkCode": "21234567", "adUnit": "a" }, "enabled": false },
+    { "name": "enabled as string", "raw": { "enabled": "true", "networkCode": "21234567", "adUnit": "a" }, "enabled": false },
+    { "name": "minimal valid uses defaults", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "frontier_go/between_clips" }, "enabled": true, "intervalSeconds": 600, "maxAdSeconds": 15, "limitedAds": true },
+    { "name": "network code with letters", "raw": { "enabled": true, "networkCode": "12ab", "adUnit": "a" }, "enabled": false },
+    { "name": "ad unit with a query", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a?tfat=0" }, "enabled": false },
+    { "name": "ad unit with a leading slash", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "/a" }, "enabled": false },
+    { "name": "interval below the floor", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "intervalSeconds": 120 }, "enabled": false },
+    { "name": "ad longer than 30 s", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "maxAdSeconds": 60 }, "enabled": false },
+    { "name": "fractional interval", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "intervalSeconds": 600.5 }, "enabled": false },
+    { "name": "limitedAds not boolean", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "limitedAds": "yes" }, "enabled": false },
+    { "name": "enabled as the number 1", "raw": { "enabled": 1, "networkCode": "21234567", "adUnit": "a" }, "enabled": false },
+    { "name": "interval as a boolean", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "intervalSeconds": true }, "enabled": false },
+    { "name": "age treatment none", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "ageTreatment": "none" }, "enabled": false },
+    { "name": "age treatment as a number", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "ageTreatment": 0 }, "enabled": false },
+    { "name": "teen accepted", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "ageTreatment": "teen" }, "enabled": true },
+    { "name": "unknown keys are ignored, cannot switch off child treatment", "raw": { "enabled": true, "networkCode": "21234567", "adUnit": "a", "tfat": 0, "childDirected": false }, "enabled": true, "intervalSeconds": 600, "maxAdSeconds": 15, "limitedAds": true }
+  ],
+  "policy": [
+    { "name": "disabled", "config": "off", "ledger": { "watchedSinceBreak": 9999, "breakTimes": [] }, "ctx": {}, "due": false, "reason": "disabled" },
+    { "name": "no SDK in the build", "config": "on", "ledger": { "watchedSinceBreak": 9999, "breakTimes": [] }, "ctx": { "sdkAvailable": false }, "due": false, "reason": "no-sdk" },
+    { "name": "Dive Replay owns the player", "config": "on", "ledger": { "watchedSinceBreak": 9999, "breakTimes": [] }, "ctx": { "suspended": true }, "due": false, "reason": "suspended" },
+    { "name": "Picture in Picture", "config": "on", "ledger": { "watchedSinceBreak": 9999, "breakTimes": [] }, "ctx": { "pipActive": true }, "due": false, "reason": "pip" },
+    { "name": "AirPlay", "config": "on", "ledger": { "watchedSinceBreak": 9999, "breakTimes": [] }, "ctx": { "airPlayActive": true }, "due": false, "reason": "airplay" },
+    { "name": "background", "config": "on", "ledger": { "watchedSinceBreak": 9999, "breakTimes": [] }, "ctx": { "foreground": false }, "due": false, "reason": "background" },
+    { "name": "launch: nothing watched yet", "config": "on", "ledger": { "watchedSinceBreak": 0, "breakTimes": [] }, "ctx": {}, "due": false, "reason": "too-soon" },
+    { "name": "one second short", "config": "on", "ledger": { "watchedSinceBreak": 599, "breakTimes": [] }, "ctx": {}, "due": false, "reason": "too-soon" },
+    { "name": "exactly the interval", "config": "on", "ledger": { "watchedSinceBreak": 600, "breakTimes": [] }, "ctx": {}, "due": true },
+    { "name": "hourly cap reached", "config": "on", "ledger": { "watchedSinceBreak": 700, "breakTimes": [7000, 7600, 8200, 9000] }, "ctx": { "nowSeconds": 10000 }, "due": false, "reason": "hourly-cap" },
+    { "name": "oldest break fell out of the hour", "config": "on", "ledger": { "watchedSinceBreak": 700, "breakTimes": [6400, 7600, 8200, 9000] }, "ctx": { "nowSeconds": 10000 }, "due": true },
+    { "name": "longer interval on the TV config", "config": "onNoLtd", "ledger": { "watchedSinceBreak": 899, "breakTimes": [] }, "ctx": {}, "due": false, "reason": "too-soon" }
+  ],
+  "record": [
+    { "name": "played resets and stamps", "config": "on", "ledger": { "watchedSinceBreak": 650, "breakTimes": [100] }, "outcome": "played", "now": 5000, "expect": { "watchedSinceBreak": 0, "breakTimes": [5000] } },
+    { "name": "no fill waits the retry gap", "config": "on", "ledger": { "watchedSinceBreak": 650, "breakTimes": [4000] }, "outcome": "no-fill", "now": 5000, "expect": { "watchedSinceBreak": 420, "breakTimes": [4000] } },
+    { "name": "error behaves like no fill", "config": "onNoLtd", "ledger": { "watchedSinceBreak": 950, "breakTimes": [] }, "outcome": "error", "now": 5000, "expect": { "watchedSinceBreak": 600, "breakTimes": [] } }
+  ],
+  "tags": [
+    {
+      "name": "iPhone, sound on, full context",
+      "config": "on", "muted": false,
+      "ctx": { "environment": "Deep Ocean", "subjects": ["fish", "sea-life", "Birds!", "plants"], "provider": "noaa", "descriptionUrl": "https://hobogoblin45.github.io/frontier-go/d/ex2104-dive-5-1a2b3c/" },
+      "url": "https://pubads.g.doubleclick.net/gampad/ads?tfat=1&npa=1&rdp=1&ltd=1&iu=/21234567/frontier_go/between_clips&sz=640x480&gdfp_req=1&output=vast&env=vp&impl=s&unviewed_position_start=1&plcmt=1&vpa=auto&vpmute=0&min_ad_duration=1000&max_ad_duration=15000&description_url=https://hobogoblin45.github.io/frontier-go/d/ex2104-dive-5-1a2b3c/&cust_params=env%3Ddeepocean%26subj%3Dfish%2Csea-life%2Cbirds%26src%3Dnoaa"
+    },
+    {
+      "name": "teen treatment, muted, no limited ads, no context, unsafe page URL dropped",
+      "config": "onNoLtd", "muted": true,
+      "ctx": { "descriptionUrl": "https://example.com/a?b=c&tfat=0" },
+      "url": "https://pubads.g.doubleclick.net/gampad/ads?tfat=2&npa=1&rdp=1&iu=/21234567/frontier_go/tv&sz=640x480&gdfp_req=1&output=vast&env=vp&impl=s&unviewed_position_start=1&plcmt=1&vpa=auto&vpmute=1&min_ad_duration=1000&max_ad_duration=30000"
+    }
+  ]
+}
