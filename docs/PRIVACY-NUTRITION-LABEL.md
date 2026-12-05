@@ -116,8 +116,10 @@ CA92.1) need nothing from us.
 
 - **Privacy policy URL**: unchanged, but the page must be replaced first with
   the "With ads" text in `docs/PRIVACY-POLICY-WITH-ADS.md`.
-- **Age rating**: stays 4+. Not verified: whether the current age-rating
-  questionnaire asks about advertising; answer it truthfully if it does.
+- **Age rating**: 13+ (decided 2026-12-05 for the footage, not for ads).
+  Not verified: whether the current age-rating questionnaire asks about
+  advertising; answer it truthfully if it does. The answers above hold under
+  both child (`tfat=1`) and teen (`tfat=2`) treatment.
 - **Kids Category**: not selected. Selecting it would bring guideline 1.3,
   which allows third-party ads only from networks that publicly document
   human review of every creative for age appropriateness. Google does not
@@ -136,9 +138,10 @@ CA92.1) need nothing from us.
 
 ## Age rating
 
-**4+.** No user-generated content, no chat, no web browser, no purchases, no
-gambling. The footage is scientific and expedition material published by U.S.
-federal agencies, filtered against graphic and disturbing content at ingest
+**13+** (decided 2026-12-05): historical footage includes real combat, shown
+at a classroom standard. No user-generated content, no chat, no web browser,
+no purchases, no gambling. The footage is published by U.S. federal agencies
+and the Library of Congress, filtered against graphic and disturbing content at ingest
 (`core/types/safety.ts`, `core/catalog/family.ts`).
 
 ## Export compliance

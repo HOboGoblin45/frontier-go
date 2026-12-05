@@ -78,9 +78,36 @@ What the request carries about the footage (`cust_params`): its environment
 (`deepocean`, `space`, ...), up to three subjects (`fish`, `birds`, ...) and
 its source (`noaa`, `nasa`, ...). Nothing about the viewer.
 
-Every request opens with `tfat=1&npa=1&rdp=1`. The native side refuses any
-tag that does not start with `https://pubads.g.doubleclick.net/gampad/ads?tfat=1&`,
-so a bug in the web layer cannot send an untreated request.
+Every request opens with an age treatment, then `npa=1&rdp=1`. The native
+side refuses any tag that does not start with
+`https://pubads.g.doubleclick.net/gampad/ads?tfat=1&` or `...?tfat=2&`, so a
+bug in the web layer cannot send an untreated request.
+
+### Age treatment: child or teen (a published setting)
+
+The app is rated 13+ (decided 2026-12-05, so historical combat footage can
+stay), but its footage plainly draws children. `ads-config.json` therefore
+carries `ageTreatment`:
+
+| Value | Tag | What Google does | Status |
+| --- | --- | --- | --- |
+| `child` (default) | `tfat=1` | Child-directed treatment: no personalised ads or remarketing, no third-party ad vendors or measurement pixels, IDFA not sent (answer/3671211). | Shipped default. Safest reading of COPPA for an audience that includes children. |
+| `teen` | `tfat=2` | Under-18 treatment: no personalised ads or remarketing, Google's teen ad protections. | Opt-in. Only after counsel says the 13+ rating makes this a general-audience app. |
+
+`tfat=0` (no treatment) cannot be produced by the code, and anything else in
+the file turns ads off. Changing the value needs no app update.
+
+What the 13+ rating changes, and what it does not:
+
+- It may open Ad Exchange video demand, which requires content "targeted to
+  users age 13 and older" (answer/2554762). That is a reading of Google's
+  policy, not a confirmation: requests under `tfat=1` still get only
+  child-safe demand, so fill is expected to stay low until `teen` is chosen.
+- It does not settle COPPA. COPPA looks at the audience a service actually
+  attracts (subject matter, visual content, ads), not the store rating, so the
+  counsel question stands (`legal/COPPA-COUNSEL-BRIEF.md`, question 1 and 9).
+- The privacy answers do not change: the SDK's data types are the same under
+  either treatment, and no identifier is sent under either.
 
 ## The two switches
 

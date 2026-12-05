@@ -56,8 +56,10 @@ No account.
   that failure loud.
 - **The bundle id is load-bearing.** It is the previous product's name and it
   must not be tidied. See `docs/FRONTIER-GO-MIGRATION.md` §7.
-- **Every ad request carries `tfat=1` first, and no identifier.** Child
-  treatment is not a setting. Never add the App Tracking Transparency prompt,
+- **Every ad request opens with an age treatment, and carries no
+  identifier.** `tfat=1` (child) by default, `tfat=2` (teen) only if
+  `ads-config.json` says `ageTreatment: "teen"`; `tfat=0` must never be
+  producible, and native refuses any tag without one of the two. Never add the App Tracking Transparency prompt,
   `ppid`, `rdid` or the IDFA. A build with the IMA SDK changes the App Privacy
   answers (`docs/PRIVACY-NUTRITION-LABEL.md`) and the privacy policy first.
 - Charlie is Windows-only with PowerShell 5.1: no `??`, no `&&` chains in

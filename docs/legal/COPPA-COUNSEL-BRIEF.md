@@ -17,8 +17,10 @@ privacy policy section. We would like a flat-fee quote before work starts.
   developer in the United States. It plays a continuous channel of
   public-domain footage from U.S. federal agencies (NASA, NOAA, the National
   Park Service, the Library of Congress), each clip placed on a globe.
-- Audience: general, explicitly including families and children. Rated 4+.
-  Not in Apple's Kids Category. No age gate.
+- Audience: general, explicitly including families and children. Rated 13+
+  on the App Store because historical footage includes real combat (shown at
+  a classroom standard, nothing graphic). Not in Apple's Kids Category. No
+  age gate.
 - No account, no sign-in, no profile, no free text entry, no chat, no user
   content, no location permission, no camera or microphone.
 - Today the app collects nothing. Viewing history and saved clips stay on the
@@ -36,7 +38,7 @@ How each request is configured (all Google-documented parameters):
 
 | Setting | Effect as Google documents it |
 | --- | --- |
-| `tfat=1` on every request, not configurable | Child age treatment: personalised ads and remarketing disabled; requests to third-party ad vendors and measurement pixels disabled; IDFA not transmitted |
+| `tfat=1` on every request by default; `tfat=2` (teen) only if we publish that setting; never no treatment | Child age treatment: personalised ads and remarketing disabled; requests to third-party ad vendors and measurement pixels disabled; IDFA not transmitted |
 | `npa=1`, `rdp=1` | Non-personalised; restricted data processing |
 | `ltd=1` | "Limited ads": IMA treats the request as identifier-less and disallows storage |
 | SDK `sameAppKeyEnabled = false` | No persistent IMA key on the device |
@@ -92,6 +94,12 @@ session, never stored, never sent.
    policy needed (in-app notice, store description wording)?
 8. **Safe harbor.** Is joining an FTC-approved COPPA safe harbor programme
    worth it at this size?
+9. **Child or teen treatment.** The App Store rating is 13+ (for combat
+   footage), but the subject matter (animals, space, the deep sea) draws
+   children. May we treat the app as general audience and send Google's teen
+   treatment (`tfat=2`, no personalised ads), which would likely make Ad
+   Exchange demand available, or must every request keep child treatment
+   (`tfat=1`)? The app switches between the two without an update.
 
 ## What we are not asking
 

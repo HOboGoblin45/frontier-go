@@ -18,9 +18,11 @@ catalog pipeline, adds tooling and data, and adds research.
   IMA SDK, the only ad stack with a tvOS SDK and a child treatment. A 15 s
   break at a clip transition after every 10 minutes of footage, at most four
   an hour, never during Picture in Picture, AirPlay, Dive Replay or in the
-  background. Every request opens with `tfat=1&npa=1&rdp=1` (plus `ltd=1`),
+  background. Every request opens with `tfat=1&npa=1&rdp=1` (plus `ltd=1`) by default,
   sends only facts about the footage, and no identifier; the native side
-  refuses any request without child treatment. Two switches, both off: the
+  refuses any request without an age treatment. Child treatment (`tfat=1`)
+  is the default; teen treatment (`tfat=2`) is a published setting for the
+  13+ rating, pending counsel. Two switches, both off: the
   SDK is linked only with `FRONTIER_ADS=1` at `pod install`, and the website's
   `ads-config.json` must say enabled (also the kill switch). New
   `native/FrontierAds` Swift package (core rules plus the IMA player) for the
