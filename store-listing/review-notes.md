@@ -23,7 +23,7 @@ Every clip is streamed from the publishing archive's own servers and shown with 
 The catalog is rebuilt weekly by a pipeline that fails closed: unknown rights is a rejection, and the same rights check runs again inside the app before anything plays. The app states that it is not affiliated with or endorsed by any of these agencies (Profile screen and App Store description), and uses no agency logo or insignia as branding.
 
 CONTENT SAFETY AND AGE RATING
-The app is for a general audience, families included; it is not in the Kids Category. A safety gate excludes graphic material at ingest (gore, executions, corpses, torture, sexual content, demeaning portrayals), and flagged clips need a person's review before they publish. Historical footage can show weapons (musket and cannon demonstrations at battlefield parks, warships, aircraft), which is why the rating is 9+.
+The app is for a general audience, families included; it is not in the Kids Category. A safety gate excludes graphic material at ingest (gore, executions, corpses, torture, sexual content, demeaning portrayals), and flagged clips need a person's review before they publish. Historical footage can show weapons (musket and cannon demonstrations at battlefield parks, warships, aircraft) and, from archival war films, combat that is not graphic, which is why the rating is 13+.
 
 HOW TO TEST
 1. Launch: footage starts after one tap on "Start Exploring".

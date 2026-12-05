@@ -154,8 +154,7 @@ Apple keeps these out of its API.
 - [ ] Apple TV: tvOS platform added to the app record, Apple TV screenshots
       (3840 x 2160), a tvOS build uploaded and attached; `asc-store.mjs`
       handles iOS only today and needs a tvOS platform pass
-- [ ] Combat footage: if the safety gate admits realistic violence, the
-      rating becomes 13+ (`Rating: 13+`), which works against the family
-      positioning; decide before NARA military history ships
+- [ ] Rating is 13+ (decided 2026-12-05) so combat footage can ship; going
+      back to 9+ needs the safety gate to keep on-screen fighting out first
 - [ ] Ad-free purchase: create the in-app purchase, Paid Apps agreement and
       banking, and add it to the review notes

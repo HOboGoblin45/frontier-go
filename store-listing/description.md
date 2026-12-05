@@ -48,10 +48,10 @@ are in the subtitle, so all four are indexed without repeating a word.
 Real space & science footage
 ```
 
-## Keywords (100 bytes) — 100
+## Keywords (100 bytes) — 99
 
 ```
-documentary,tv,wildlife,animals,parks,ocean,deep sea,earth,planet,mars,moon,rocket,ships,planes,kids
+documentary,tv,wildlife,animals,parks,ocean,deep sea,earth,planet,mars,moon,rocket,ships,planes,war
 ```
 
 Apple combines words across name, subtitle and keywords, so "history
@@ -123,29 +123,29 @@ that line until the catalog has National Archives clips.
 
 ## Age rating
 
-- Rating: 9+
+- Rating: 13+
 - Advertising: no
 
-The rating follows what the catalog may show, and the catalog follows the
-classroom standard Charlie set on 2026-12-05: historical footage of weapons,
-ships, aircraft and armies is in; graphic material (gore, executions, corpses,
-torture, sexual content, demeaning portrayals) is excluded at ingest by the
-safety gate, which fails closed.
+**13+, decided by Charlie on 2026-12-05**, so that historical combat footage
+can be shown. The rating follows what the catalog may show, not only what it
+shows today, and the catalog follows the classroom standard Charlie set the
+same day: historical war and combat footage, weapons, ships, aircraft and
+armies are in; graphic material (gore, executions, corpses, torture, sexual
+content, demeaning portrayals) is excluded at ingest by the family-safety
+gate (`core/catalog/family.ts`), which fails closed.
 
-- **9+** (Apple: "infrequent guns or other weapons"): the catalog shows
-  weapons, warships and troops (NPS musket and cannon demonstrations; Library
-  of Congress films of the 1898 war such as "Troops embarking at San
-  Francisco" and "Wreck of the battleship Maine"), but no fighting on screen.
-  Checked 2026-12-05 against the 7,572-clip catalog: 250 titles mention war,
-  troops, guns or battle, none of them combat footage.
-- **13+** would be required if the catalog showed realistic violence, even
-  infrequently (Apple: "infrequent realistic violence" is 13+). The wave-1
-  family gate (`core/catalog/family.ts`) admits historical combat footage,
-  so the first National Archives or DVIDS combat film would make 9+ untrue.
-  Before those sources ship, either the gate keeps on-screen fighting out
-  (9+) or the rating moves to 13+. That choice is Charlie's.
-- **4+** is not honest for the current catalog because of the weapons
-  demonstrations.
+Apple's values (age ratings reference, read 2026-12-05):
+
+- "infrequent guns or other weapons" is 9+;
+- "infrequent realistic violence" is 13+, which combat footage is;
+- prolonged, graphic or sadistic realistic violence makes an app
+  unpublishable; the gate keeps it out and the answer stays NONE.
+
+On 2026-12-05 the 7,572-clip catalog had weapons and troops (NPS musket and
+cannon demonstrations; Library of Congress films of the 1898 war) and no
+combat footage, so 9+ would have been true that day. 13+ is chosen ahead of
+National Archives and DVIDS war footage. If the rating ever goes back to 9+,
+the gate has to keep on-screen fighting out first.
 
 `Advertising: yes` when the first ad SDK or sponsor card ships. App Privacy
 changes at the same time (see `docs/PRIVACY-NUTRITION-LABEL.md`).

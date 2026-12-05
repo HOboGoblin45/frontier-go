@@ -26,7 +26,7 @@ test('the committed listing parses and fits every Apple limit', () => {
   assert.ok(l.reviewNotes.includes('17 U.S.C. 105'));
   assert.ok(l.reviewNotes.length <= 4000);
   assert.ok(!/trailer/i.test(`${l.name} ${l.subtitle} ${l.keywords} ${l.description} ${l.reviewNotes}`), 'the retired product is not mentioned');
-  assert.equal(l.ageRating, '9+');
+  assert.equal(l.ageRating, '13+');
   assert.equal(l.advertising, false);
   assert.ok(!l.reviewNotes.includes('```'));
 });

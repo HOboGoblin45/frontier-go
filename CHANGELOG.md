@@ -60,8 +60,8 @@ catalog pipeline, adds tooling and data, and adds research.
   notes cover all five sources (National Park Service, NASA, NOAA, Library of
   Congress, National Archives) and the rule each is cleared by. The "Free. No
   ads." promise is gone, because ads are the decided business model.
-- **Age rating 9+, not 4+.** The catalog shows historic weapons (musket and
-  cannon demonstrations at battlefield parks), which Apple rates 9+. The
+- **Age rating 13+, not 4+** (Charlie, 2026-12-05), so historical combat
+  footage can be shown; Apple rates infrequent realistic violence 13+. The
   rating and the advertising flag are now lines in `description.md`, and
   `asc-store.mjs` sends Apple's current `INFREQUENT` values rather than the
   deprecated `INFREQUENT_OR_MILD`.
