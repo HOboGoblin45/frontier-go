@@ -146,6 +146,18 @@ describe('pipeline', () => {
     expect(rejected).toHaveLength(3);
   });
 
+  it('isolates a provider whose fetch throws and reports it, so the others still publish', async () => {
+    const good = makeItem({ id: 'good' });
+    const blocked: FrontierProviderAdapter = {
+      ...adapter([]),
+      provider: 'loc',
+      async fetchItems() { throw new Error('loc.gov: rate-limit challenge did not clear'); },
+    };
+    const { catalog, failedProviders } = await runPipeline({ adapters: [blocked, adapter([good])] });
+    expect(catalog.items.map((i) => i.id)).toEqual(['good']);
+    expect(failedProviders).toEqual([{ provider: 'loc', error: 'loc.gov: rate-limit challenge did not clear' }]);
+  });
+
   it('drops an item whose stream does not answer', async () => {
     const item = makeItem({ id: 'dead' });
     const { catalog } = await runPipeline({

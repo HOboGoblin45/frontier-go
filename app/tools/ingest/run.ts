@@ -124,7 +124,7 @@ async function main() {
   console.log(`providers: ${adapters.map((a) => a.provider).join(', ')}  limit/provider: ${limit}`);
 
   const started = Date.now();
-  const { catalog, rejected } = await runPipeline({
+  const { catalog, rejected, failedProviders } = await runPipeline({
     adapters,
     limitPerProvider: limit,
     logger,
@@ -137,10 +137,18 @@ async function main() {
     previous = JSON.parse(await readFile(resolve(OUT_DIR, 'frontier-catalog.json'), 'utf8')) as FrontierCatalog;
   } catch { /* first ever run */ }
   let keptNote = '';
-  if (keepOthers && previous) {
-    const refreshed = new Set(adapters.map((a) => a.provider));
+  // A provider whose fetch failed keeps last week's items: the catalog may go
+  // stale for that source, but it never silently shrinks.
+  const failed = new Set(failedProviders.map((f) => f.provider));
+  for (const f of failedProviders) {
+    console.error(`::warning::${f.provider} fetch failed; keeping its items from the previous catalog: ${f.error}`);
+  }
+  if ((keepOthers || failed.size > 0) && previous) {
+    const refreshed = new Set(adapters.map((a) => a.provider).filter((p) => !failed.has(p)));
+    // With --keep-others, everything not refreshed stays; otherwise only the
+    // failed providers do, so a provider removed from the registry still leaves.
     const kept = previous.items
-      .filter((i) => !refreshed.has(i.provider))
+      .filter((i) => (keepOthers ? !refreshed.has(i.provider) : failed.has(i.provider)))
       .map((i) => ({ ...i, subjects: subjectsFor(i) }));
     catalog.items = [...catalog.items, ...kept].sort((a, b) => a.id.localeCompare(b.id));
     const s = catalog.stats;
@@ -152,7 +160,7 @@ async function main() {
       s.byChannel[i.channel] = (s.byChannel[i.channel] || 0) + 1;
     }
     console.log(`  kept from the previous catalog: ${kept.length} (${[...new Set(kept.map((i) => i.provider))].join(', ')})`);
-    keptNote = `This run refreshed ${adapters.map((a) => a.provider).join(', ')} only and kept ${kept.length} items `
+    keptNote = `This run refreshed ${[...refreshed].join(', ')} only and kept ${kept.length} items `
       + `from the previous catalog (${[...new Set(kept.map((i) => i.provider))].join(', ')}). The fetch, normalise and `
       + 'rejection counts below are for the refreshed providers; "published" is the whole catalog.';
   }

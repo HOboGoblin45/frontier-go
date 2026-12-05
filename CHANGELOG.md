@@ -7,6 +7,37 @@ before v4.0.0. Their entries are kept below for the history.
 
 ## [Unreleased]
 
+Wave 1 of the overhaul (history, nature and science; family-safe; Apple TV
+first). Built by ten parallel agents, reviewed and integrated here. Nothing in
+this section changes the app a viewer runs; it changes the catalog pipeline,
+adds tooling and data, and adds research.
+
+### Fixed
+
+- **The Library of Congress feed fell from 403 clips to 0 (Nov 2026) without
+  any alert.** loc.gov answers bursts with a Cloudflare challenge (HTTP 429);
+  the adapter read the challenge page as "end of collection". It now paces at
+  one page every 6 s, honours Retry-After, and throws on a challenge, an
+  empty first page or a non-results body. Live yield after the fix is not yet
+  verified.
+- **One blocked source no longer stops the weekly refresh, and never shrinks
+  the catalog.** A provider whose fetch throws is reported, and its items are
+  carried over from the previous catalog with a warning.
+
+### Added
+
+- Source drop guard: the ingest exits non-zero when a provider loses more
+  than 20% of its items; a person can override it from the manual run form
+  (`allow_source_drop`).
+- Audio presence probe (`tools/audio/`) and an optional `audio` field on
+  media items. Nothing consumes it yet.
+- National Archives and Internet Archive provider adapters, not registered:
+  neither source's items pass eligibility yet.
+- Atlas groundwork: imagery manifest and tiler (`tools/atlas/`, dev dependency
+  `sharp`), 100 sourced Moon and Mars sites (`app/data/atlas/sites.json`), and
+  `native/AtlasKit`, Swift globe math with its own macOS CI.
+- Research: kid-safe contextual ad partners (`docs/research/AD-PARTNERS.md`).
+
 ## [4.4.2] — 2026-09-24
 
 ### Fixed

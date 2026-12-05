@@ -1,0 +1,34 @@
+name: AtlasKit (Swift)
+
+# Builds and tests native/AtlasKit, the platform-independent globe math shared
+# by the future iPhone and Apple TV Atlas. It is Foundation-only, so a plain
+# Swift toolchain is enough; macOS is used because it is the platform the
+# package ships on.
+
+on:
+  push:
+    branches: [frontier-go, 'claude/**']
+    paths: ['native/AtlasKit/**', '.github/workflows/atlaskit.yml']
+  pull_request:
+    branches: [frontier-go]
+    paths: ['native/AtlasKit/**', '.github/workflows/atlaskit.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Build
+        working-directory: native/AtlasKit
+        run: swift build
+      - name: Test
+        working-directory: native/AtlasKit
+        run: swift test
