@@ -1,0 +1,74 @@
+name: Internet Archive sample check
+
+# Live, read-only check of the Internet Archive adapter before it is
+# registered: runs src/providers/archive/dry-run.ts against archive.org
+# (rights funnel, hydrate funnel, eligible samples), then probes each sample's
+# MP4 derivative the way a player would (HEAD, then a ranged GET) to confirm it
+# is reachable, is video, and supports byte ranges. Writes nothing to the repo.
+
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: 'Eligible sample items to print per collection'
+        required: false
+        default: '10'
+      hydrate:
+        description: 'Cleared items to hydrate per collection'
+        required: false
+        default: '60'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install
+        working-directory: app
+        run: npm ci
+
+      - name: Dry run
+        working-directory: app
+        env:
+          SAMPLES: ${{ github.event.inputs.samples }}
+          HYDRATE: ${{ github.event.inputs.hydrate }}
+        run: npx tsx src/providers/archive/dry-run.ts | tee "$RUNNER_TEMP/dry-run.txt"
+
+      - name: Probe sample derivatives
+        run: |
+          set -u
+          out="$RUNNER_TEMP/probe.txt"
+          : > "$out"
+          grep -oE 'derivative https://[^ ]+' "$RUNNER_TEMP/dry-run.txt" | cut -d' ' -f2 | while read -r url; do
+            head_line=$(curl -sIL --max-time 30 -o /dev/null -w '%{http_code} %{content_type} %{url_effective}' "$url" || echo "ERR")
+            range_code=$(curl -sL --max-time 30 -r 0-1023 -o /dev/null -w '%{http_code}' "$url" || echo "ERR")
+            echo "HEAD $head_line | range 0-1023 -> $range_code | $url" | tee -a "$out"
+          done
+          total=$(wc -l < "$out")
+          ok=$(grep -cE '^HEAD 200 video/mp4 .*range 0-1023 -> 206' "$out" || true)
+          echo "playable-looking derivatives: $ok of $total" | tee -a "$out"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '## Dry run'
+            echo '```'
+            cat "$RUNNER_TEMP/dry-run.txt" 2>/dev/null
+            echo '```'
+            echo '## Derivative probes'
+            echo '```'
+            cat "$RUNNER_TEMP/probe.txt" 2>/dev/null
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
