@@ -24,10 +24,23 @@ import { LOC_ORGANIZATION, LOC_RIGHTS_URL, locIsFootage, locRights, locSafety, y
  *
  * API: https://www.loc.gov/apis/json-and-yaml/. Rate limits are published (20
  * requests a minute on this endpoint); pages are 100 items, spaced.
+ *
+ * loc.gov sits behind Cloudflare, and past a burst it answers with a managed
+ * challenge (HTTP 429 or 403, `Cf-Mitigated: challenge`, an HTML "Just a
+ * moment..." page) rather than JSON. Measured 2026-12-05: roughly fifteen
+ * rapid calls trip it and it stays up for minutes. A challenge is not the end
+ * of the collection and must never be published as one - it used to leave the
+ * catalog with a handful of LoC items and no error anywhere.
  */
 
 const COLLECTION = 'https://www.loc.gov/collections/national-screening-room/';
-const PAGE_DELAY_MS = 3500;
+/** Half the published 20-a-minute ceiling: a full 13-page run takes ~80 s. */
+const PAGE_DELAY_MS = 6000;
+const PAGE_SIZE = 100;
+const MAX_PAGES = 40;
+const ATTEMPTS = 4;
+const BACKOFF_MS = [15_000, 60_000, 180_000] as const;
+const MAX_BACKOFF_MS = 300_000;
 
 export interface LocResource {
   video?: string;
@@ -73,6 +86,22 @@ export interface LocRawItem extends RawProviderItem {
   fetchedAt: string;
 }
 
+/** One page of the collection listing. */
+export interface LocPage {
+  results?: LocResult[];
+  pagination?: { next?: string | null; of?: number };
+}
+
+/**
+ * Timings are injectable so tests never sleep. Production values are the
+ * constants above; see the note about Cloudflare at the top of this file.
+ */
+export interface LocAdapterOptions {
+  pageDelayMs?: number;
+  backoffMs?: readonly number[];
+  sleep?: (ms: number) => Promise<void>;
+}
+
 const NATURE: ReadonlyArray<FrontierSubject> = [...ANIMAL_SUBJECTS, 'plants', 'landscapes'];
 
 export function locEnvironment(text: string): FrontierEnvironment {
@@ -111,7 +140,27 @@ export class LibraryOfCongressAdapter implements FrontierProviderAdapter {
   readonly organization = LOC_ORGANIZATION;
   readonly rightsUrl = LOC_RIGHTS_URL;
 
-  constructor(private readonly loadGazetteer: () => Promise<Gazetteer | null> = defaultGazetteer) {}
+  constructor(
+    private readonly loadGazetteer: () => Promise<Gazetteer | null> = defaultGazetteer,
+    private readonly timing: LocAdapterOptions = {},
+  ) {}
+
+  private wait(ms: number): Promise<void> {
+    const sleep = this.timing.sleep ?? ((n: number) => new Promise<void>((r) => setTimeout(r, n)));
+    return sleep(ms);
+  }
+
+  /**
+   * How long to wait before asking again. `Retry-After` wins when the server
+   * sends one; otherwise the backoff doubles. A challenge that is retried a
+   * second later is simply tripped again.
+   */
+  private delayAfter(res: Response | null, attempt: number): number {
+    const retryAfter = Number(res?.headers.get('retry-after') || '');
+    if (Number.isFinite(retryAfter) && retryAfter > 0) return Math.min(retryAfter * 1000, MAX_BACKOFF_MS);
+    const table = this.timing.backoffMs ?? BACKOFF_MS;
+    return Math.min(table[Math.min(attempt, table.length - 1)] ?? BACKOFF_MS[BACKOFF_MS.length - 1], MAX_BACKOFF_MS);
+  }
 
   async fetchItems(opts: FetchOptions = {}): Promise<LocRawItem[]> {
     const f = opts.fetchImpl ?? fetch;
@@ -119,34 +168,76 @@ export class LibraryOfCongressAdapter implements FrontierProviderAdapter {
     const limit = opts.limit ?? Infinity;
     const fetchedAt = new Date().toISOString();
     const results: LocResult[] = [];
-    let failed = 0;
-    for (let page = 1; page < 40; page += 1) {
-      let body: { results?: LocResult[]; pagination?: { next?: string | null } } | null = null;
-      // loc.gov answers an over-eager client with 429, and sometimes with a
-      // bare 404 for a page that exists. Both get a long pause and a retry.
-      for (let attempt = 0; attempt < 4 && !body; attempt += 1) {
+    // A run that is testing itself does not need to be polite to anyone.
+    const pageDelay = opts.fetchImpl ? 0 : (this.timing.pageDelayMs ?? PAGE_DELAY_MS);
+    let missingPages = 0;
+    let nextPage = true;
+
+    for (let page = 1; nextPage && page < MAX_PAGES && results.length < limit; page += 1) {
+      let body: LocPage | null = null;
+      let failure: Error | null = null;
+      let notFound = false;
+
+      // loc.gov answers an over-eager client with 429 and a Cloudflare
+      // challenge, and sometimes with a bare 404 for a page that exists. Both
+      // get a long pause and a retry.
+      for (let attempt = 0; attempt < ATTEMPTS && !body && !notFound; attempt += 1) {
+        let res: Response | null = null;
         try {
-          const res = await f(`${COLLECTION}?fo=json&c=100&sp=${page}`, { headers: { accept: 'application/json', 'user-agent': DEFAULT_USER_AGENT } });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          body = await res.json();
+          res = await f(`${COLLECTION}?fo=json&c=${PAGE_SIZE}&sp=${page}`, { headers: { accept: 'application/json', 'user-agent': DEFAULT_USER_AGENT } });
+          if (res.status === 404) {
+            notFound = true;
+            break;
+          }
+          if (!res.ok) {
+            const challenge = /challenge/i.test(res.headers.get('cf-mitigated') || '') || res.status === 429;
+            failure = new Error(`HTTP ${res.status}${challenge ? ' (Cloudflare challenge: the client is being rate limited)' : ''}`);
+          } else {
+            const json = (await res.json()) as LocPage;
+            if (Array.isArray(json?.results)) {
+              body = json;
+            } else {
+              failure = new Error(`page ${page} answered ${res.status} without a results array (${res.headers.get('content-type') || 'no content type'})`);
+            }
+          }
         } catch (err) {
-          if (attempt === 3) log?.warn(`LoC: page ${page} failed`, err);
-          else await new Promise((r) => setTimeout(r, (opts.fetchImpl ? 1 : 20_000) * (attempt + 1)));
+          failure = new Error(`page ${page} request failed: ${err instanceof Error ? err.message : String(err)}`);
+        }
+        if (!body && !notFound && attempt < ATTEMPTS - 1) {
+          const delay = this.delayAfter(res, attempt);
+          log?.warn(`LoC: ${failure?.message}; retrying in ${Math.round(delay / 1000)}s`);
+          await this.wait(delay);
         }
       }
+
       if (!body) {
-        // One page of the collection has been answering 404 at every page
-        // size while the pages either side of it load (seen 2026-09-23).
-        // Skip it and keep going; the next weekly run tries it again.
-        failed += 1;
-        if (failed >= 3) break;
-        continue;
+        if (notFound) {
+          // One page of the collection has been answering 404 at every page
+          // size while the pages either side of it load (seen 2026-09-23).
+          // Skip it and keep going; the next weekly run tries it again. Two in
+          // a row means the collection is shorter than its own count says.
+          missingPages += 1;
+          if (missingPages >= 2) {
+            log?.warn(`LoC: pages ${page - 1} and ${page} both answered 404; treating the collection as ended`);
+            break;
+          }
+          log?.warn(`LoC: page ${page} answered 404; skipping it`);
+          continue;
+        }
+        // Fail closed. Publishing the pages that happened to load would look
+        // exactly like the collection shrinking to a handful of items, which
+        // is how this adapter lost its catalog for five weeks in late 2026.
+        throw new Error(`LoC: giving up on page ${page}: ${failure?.message ?? 'no response'}`);
       }
+
+      missingPages = 0;
       if (!body.results?.length) break;
       results.push(...body.results);
-      if (!body.pagination?.next || results.length >= limit) break;
-      await new Promise((r) => setTimeout(r, opts.fetchImpl ? 0 : PAGE_DELAY_MS));
+      nextPage = Boolean(body.pagination?.next);
+      if (nextPage && results.length < limit) await this.wait(pageDelay);
     }
+
+    if (!results.length) throw new Error('LoC: the collection answered with no records');
     log?.info(`LoC: ${results.length} records`);
 
     const gazetteer = await this.loadGazetteer();
