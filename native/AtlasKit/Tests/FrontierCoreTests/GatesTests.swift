@@ -57,7 +57,9 @@ final class GatesTests: XCTestCase {
         // A flag that is not a boolean is not "false", so the record is not clear.
         var malformed = cleanItemJSON()["safety"] as! [String: Any]
         malformed["explicitContent"] = "no"
-        XCTAssertFalse(gates.evaluate(try item(["safety": malformed])).eligible)
+        let decoded = try item(["safety": malformed])
+        XCTAssertNil(decoded.safety?.flags["explicitContent"], "a string must not decode as a flag")
+        XCTAssertFalse(gates.evaluate(decoded).eligible)
     }
 
     // MARK: Family

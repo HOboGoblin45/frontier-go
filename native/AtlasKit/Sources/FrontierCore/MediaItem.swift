@@ -95,12 +95,15 @@ public struct MediaItem: Decodable, Identifiable, Hashable, Sendable {
         public init(flags: [String: Bool]) { self.flags = flags }
 
         public init(from decoder: Decoder) throws {
-            let container = try decoder.singleValueContainer()
-            // A flag that is present but not a boolean is dropped, which the
-            // gate then reads as missing, which blocks. Fail closed.
-            let raw = (try? container.decode([String: LenientBool].self)) ?? [:]
+            // Key by key: a flag that is present but not a JSON boolean is
+            // left out, which the gate reads as not-false, which blocks.
+            // Fail closed.
             var flags: [String: Bool] = [:]
-            for (key, value) in raw { if let b = value.value { flags[key] = b } }
+            if let container = try? decoder.container(keyedBy: AnyKey.self) {
+                for key in container.allKeys {
+                    if let b = try? container.decode(StrictBool.self, forKey: key).value { flags[key.stringValue] = b }
+                }
+            }
             self.flags = flags
         }
     }
@@ -119,12 +122,25 @@ public struct MediaItem: Decodable, Identifiable, Hashable, Sendable {
     }
 }
 
-/// Decodes a boolean and nothing else; any other JSON value becomes nil.
-struct LenientBool: Decodable {
-    let value: Bool?
+struct AnyKey: CodingKey {
+    let stringValue: String
+    let intValue: Int? = nil
+    init?(stringValue: String) { self.stringValue = stringValue }
+    init?(intValue: Int) { return nil }
+}
+
+/// A JSON `true` or `false` and nothing else. Foundation's decoder on Apple
+/// platforms will turn some non-boolean values into a Bool; this refuses
+/// anything whose JSON form is not literally a boolean.
+struct StrictBool: Decodable {
+    let value: Bool
     init(from decoder: Decoder) throws {
         let c = try decoder.singleValueContainer()
-        value = try? c.decode(Bool.self)
+        if (try? c.decode(String.self)) != nil { throw DecodingError.typeMismatch(Bool.self, .init(codingPath: c.codingPath, debugDescription: "string, not boolean")) }
+        if let n = try? c.decode(Double.self), (try? c.decode(Bool.self)) == nil { _ = n
+            throw DecodingError.typeMismatch(Bool.self, .init(codingPath: c.codingPath, debugDescription: "number, not boolean"))
+        }
+        value = try c.decode(Bool.self)
     }
 }
 
