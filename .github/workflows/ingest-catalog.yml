@@ -64,7 +64,10 @@ jobs:
         run: |
           ARGS="--limit ${{ github.event.inputs.limit || '20000' }}"
           if [ -n "${{ github.event.inputs.providers }}" ]; then
-            ARGS="$ARGS --providers ${{ github.event.inputs.providers }}"
+            # A filtered run refreshes those providers and keeps every other
+            # provider's items; without --keep-others it would publish a
+            # catalog of only the filtered providers.
+            ARGS="$ARGS --providers ${{ github.event.inputs.providers }} --keep-others"
           fi
           npm run ingest -- $ARGS
 
