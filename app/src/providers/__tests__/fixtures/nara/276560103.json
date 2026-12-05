@@ -1,0 +1,57 @@
+{
+  "query": {
+    "naId": 276560103
+  },
+  "fetchedFrom": "search?naId=276560103",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 276560103,
+    "title": "Remarks of Sue Mathis, David Stockman, Kenneth Dam and Donald Regan during a briefing of Magazine Publishers Association.Room 450, Old Executive Office Building.",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Sound Recordings"
+    ],
+    "localIdentifier": "S5073A",
+    "useRestriction": {
+      "status": "Unrestricted"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "productionDates": [
+      {
+        "month": 3,
+        "year": 1985,
+        "day": 14,
+        "logicalDate": "1985-03-14"
+      }
+    ],
+    "subjects": [],
+    "ancestors": [
+      {
+        "levelOfDescription": "collection",
+        "title": "Records of the White House Communications Agency (WHCA) (Reagan Administration)",
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "White House Staff Audio Recordings",
+        "creators": [
+          {
+            "heading": "Department of Defense. Defense Communications Agency. White House Communications Agency. (1962 - 06/25/1991)",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/presidential-libraries/reagan/rr-whca/5730602/SP5073A.mp3",
+        "objectFilename": "SP5073A.mp3"
+      }
+    ]
+  }
+}

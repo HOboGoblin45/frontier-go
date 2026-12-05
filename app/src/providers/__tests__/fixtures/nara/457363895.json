@@ -1,0 +1,133 @@
+{
+  "query": {
+    "naId": 457363895
+  },
+  "fetchedFrom": "search?naId=457363895",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 457363895,
+    "title": "Pre-Presidential Composite",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Textual Records"
+    ],
+    "localIdentifier": "EL-MP16-183",
+    "useRestriction": {
+      "note": "It is likely that certain portions of this composite film are in the public domain while other portions are copyrighted.",
+      "specificUseRestrictions": [
+        "Copyright"
+      ],
+      "status": "Restricted - Partly"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "subjects": [
+      {
+        "heading": "Virginia",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Kansas",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Washington (D.C.)",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Colorado",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "New York",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Philippines",
+        "authorityType": "geographicPlaceName"
+      },
+      {
+        "heading": "Eisenhower, John S. D. (John Sheldon Doud), 1922-",
+        "authorityType": "person"
+      },
+      {
+        "heading": "Eisenhower, Milton Stover, 1899-1985",
+        "authorityType": "person"
+      },
+      {
+        "heading": "Eisenhower, Mamie Doud, 1896-1979",
+        "authorityType": "person"
+      },
+      {
+        "heading": "Eisenhower, Dwight D. (Dwight David), 1890-1969",
+        "authorityType": "person"
+      },
+      {
+        "heading": "Airplanes",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Skeet shooting",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Golf",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Air pilots",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Holidays",
+        "authorityType": "topicalSubject"
+      },
+      {
+        "heading": "Birthdays",
+        "authorityType": "topicalSubject"
+      }
+    ],
+    "ancestors": [
+      {
+        "levelOfDescription": "collection",
+        "title": "Dwight D. Eisenhower Presidential Library Motion Picture Film Collection",
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "Motion Picture Film",
+        "creators": [
+          {
+            "heading": "National Archives and Records Administration. Office of the Chief Operating Officer. Legislative Archives, Presidential Libraries, and Museum Services. Office of Presidential Libraries. Dwight D. Eisenhower Library. (07/31/2011 - )",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/presidential-libraries/eisenhower/dde-mot/353131284/Batch0005/el-mp16-183-r1_2Mbps.mp4",
+        "objectFilename": "el-mp16-183-r1_2Mbps.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/presidential-libraries/eisenhower/dde-mot/353131284/Batch0005/el-mp16-183-r2_2Mbps.mp4",
+        "objectFilename": "el-mp16-183-r2_2Mbps.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/presidential-libraries/eisenhower/dde-mot/353131284/Batch0005/el-mp16-183-r3_2Mbps.mp4",
+        "objectFilename": "el-mp16-183-r3_2Mbps.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/presidential-libraries/eisenhower/dde-mot/353131284/Batch0005/el-mp16-183-r4_2Mbps.mp4",
+        "objectFilename": "el-mp16-183-r4_2Mbps.mp4"
+      }
+    ]
+  }
+}

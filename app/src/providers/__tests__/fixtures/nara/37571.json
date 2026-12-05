@@ -1,0 +1,67 @@
+{
+  "query": {
+    "naId": 37571
+  },
+  "fetchedFrom": "search?naId=37571",
+  "fetchedAt": "2026-12-05",
+  "record": {
+    "naId": 37571,
+    "title": "Pickwick Dam Construction",
+    "levelOfDescription": "item",
+    "recordType": "description",
+    "audiovisual": "True",
+    "generalRecordsTypes": [
+      "Moving Images"
+    ],
+    "localIdentifier": "142.58",
+    "useRestriction": {
+      "note": "Some or all of this material may be restricted by copyright or other intellectual property right restrictions.",
+      "specificUseRestrictions": [
+        "Copyright"
+      ],
+      "status": "Restricted - Possibly"
+    },
+    "accessRestriction": {
+      "status": "Unrestricted"
+    },
+    "generalNotes": [
+      "Rolls 34/37."
+    ],
+    "subjects": [
+      {
+        "heading": "Motion pictures",
+        "authorityType": "specificRecordsType"
+      }
+    ],
+    "ancestors": [
+      {
+        "levelOfDescription": "recordGroup",
+        "title": "Records of the Tennessee Valley Authority",
+        "recordGroupNumber": 142,
+        "creators": []
+      },
+      {
+        "levelOfDescription": "series",
+        "title": "Moving Images Relating to the Tennessee Valley Authority",
+        "creators": [
+          {
+            "heading": "Tennessee Valley Authority. (1933 - )",
+            "authorityType": "organization"
+          }
+        ]
+      }
+    ],
+    "digitalObjects": [
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-58-r1.mp4",
+        "objectFilename": "142-58-r1.mp4"
+      },
+      {
+        "objectType": "Audio/Visual File (MP4)",
+        "objectUrl": "https://catalog.archives.gov/medialz/mopix/142/142-58-r2.mp4",
+        "objectFilename": "142-58-r2.mp4"
+      }
+    ]
+  }
+}
