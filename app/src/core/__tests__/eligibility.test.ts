@@ -37,6 +37,18 @@ describe('production eligibility', () => {
     expect(evaluateEligibility(item).reasons).toContain('quality:resolution');
   });
 
+  it('rejects a safety record with a missing or non-boolean flag', () => {
+    const base = makeItem({ id: 's' });
+    const missing = { ...base.safety } as Record<string, unknown>;
+    delete missing.explicitContent;
+    const r1 = evaluateEligibility({ ...base, safety: missing as never });
+    expect(r1.eligible).toBe(false);
+    expect(r1.reasons).toEqual(['safety:incomplete']);
+    const r2 = evaluateEligibility({ ...base, safety: { ...base.safety, graphicContent: 'no' as never } });
+    expect(r2.eligible).toBe(false);
+    expect(r2.reasons).toEqual(['safety:incomplete']);
+  });
+
   it('rejects an item with no artwork', () => {
     const item = makeItem({ id: 'g', imagery: {} });
     expect(evaluateEligibility(item).reasons).toContain('quality:no-artwork');

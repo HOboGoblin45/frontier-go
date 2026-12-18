@@ -54,6 +54,10 @@ No account.
   lost a release cycle (v3.4.1) to a plugin that compiled, shipped, and was
   never reachable from JS. `assertNative()` and the Profile screen exist to make
   that failure loud.
+- **The Swift gates take their lists from TypeScript.** Never edit
+  `gate-rules.json` by hand or add a term on the Swift side; change the
+  TypeScript gate and re-export. The parity test in `atlaskit.yml` must stay
+  green.
 - **The bundle id is load-bearing.** It is the previous product's name and it
   must not be tidied. See `docs/FRONTIER-GO-MIGRATION.md` §7.
 - Charlie is Windows-only with PowerShell 5.1: no `??`, no `&&` chains in
@@ -90,6 +94,10 @@ No account.
 | Dive Replay (app) | `src/state/useDiveReplay.ts`, `ui/screens/DiveScreen.tsx`, `ui/components/DepthScrubber.tsx`, `DivesList.tsx` |
 | Deep Atlas (website) | `tools/site/atlas.ts`, stills `tools/dives/stills.ts` (cache `app/.cache/stills`) |
 | Dive footage mirror | `tools/dives/mirror.ts`, `tools/dives/sigv4.ts`, workflow `mirror-dives.yml` (needs MIRROR_* secrets) |
+| Apple TV app (tvOS 26; XcodeGen spec, no .xcodeproj in git) | `native/FrontierTV/` (`project.yml`, `Sources/`), workflow `tvos.yml` |
+| Native shared code | `native/AtlasKit`: `AtlasCore` (globe maths, sphere mesh, tile pyramid), `FrontierCore` (Swift gates, shuffle, places, controller protocol), `AtlasScene` (RealityKit globe); workflow `atlaskit.yml` |
+| Swift gate rules (exported from TS, never hand-edited) | `native/AtlasKit/Sources/FrontierCore/Resources/gate-rules.json`, regenerate `npx tsx tools/native/export.ts --rules` |
+| Atlas imagery tiles | `tools/atlas/` (manifest, `tile.ts`, `base.ts`), workflow `atlas-tiles.yml` -> release `atlas-tiles` -> `<site>/atlas/<dataset>/<z>/<x>/<y>.jpg` |
 | Site URLs (one place) | `core/platform/site.ts` — `https://hobogoblin45.github.io/frontier-go` |
 
 ## Verification status

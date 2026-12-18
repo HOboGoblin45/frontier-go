@@ -1,17 +1,32 @@
 name: AtlasKit (Swift)
 
-# Builds and tests native/AtlasKit, the platform-independent globe math shared
-# by the future iPhone and Apple TV Atlas. It is Foundation-only, so a plain
-# Swift toolchain is enough; macOS is used because it is the platform the
-# package ships on.
+# Builds and tests native/AtlasKit: the globe maths (AtlasCore), the Swift
+# port of the catalog gates and shuffle (FrontierCore), and the RealityKit
+# renderer (AtlasScene) shared by the Apple TV app and the iPhone globe.
+#
+# The parity step is the point of this workflow as much as the unit tests:
+# TypeScript writes its eligibility verdict for every item in the shipped
+# catalog, and the Swift test fails on the first item the two gates disagree
+# about. The rule is that eligibility runs on the client too with no second
+# opinion; this is what holds a second language to it.
 
 on:
   push:
     branches: [frontier-go, 'claude/**']
-    paths: ['native/AtlasKit/**', '.github/workflows/atlaskit.yml']
+    paths:
+      - 'native/AtlasKit/**'
+      - 'app/src/core/**'
+      - 'app/public/catalog/**'
+      - 'app/tools/native/**'
+      - '.github/workflows/atlaskit.yml'
   pull_request:
     branches: [frontier-go]
-    paths: ['native/AtlasKit/**', '.github/workflows/atlaskit.yml']
+    paths:
+      - 'native/AtlasKit/**'
+      - 'app/src/core/**'
+      - 'app/public/catalog/**'
+      - 'app/tools/native/**'
+      - '.github/workflows/atlaskit.yml'
   workflow_dispatch:
 
 permissions:
@@ -19,16 +34,42 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-15
-    timeout-minutes: 20
+    # macOS 26 for the tvOS 26 / iOS 26 SDKs that AtlasScene's RealityKit
+    # code is written against.
+    runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
         with:
           xcode-version: latest-stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+
+      - name: TypeScript verdicts for the shipped catalog
+        working-directory: app
+        run: npx tsx tools/native/export.ts --verdicts "$RUNNER_TEMP/ts-verdicts.json"
+
       - name: Build
         working-directory: native/AtlasKit
         run: swift build
-      - name: Test
+
+      - name: Test (with the gate parity check)
         working-directory: native/AtlasKit
+        env:
+          FRONTIER_TS_VERDICTS: ${{ runner.temp }}/ts-verdicts.json
         run: swift test
+
+      # `swift build` above builds for macOS, where AtlasScene compiles to
+      # nothing (no UIKit). Build it for the platforms it ships on.
+      - name: Build the RealityKit renderer for tvOS and iOS
+        working-directory: native/AtlasKit
+        run: |
+          set -e
+          xcodebuild -scheme AtlasKit-Package -destination 'generic/platform=tvOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -scheme AtlasKit-Package -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build

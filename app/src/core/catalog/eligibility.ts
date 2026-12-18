@@ -29,7 +29,12 @@ export function evaluateEligibility(item: FrontierMediaItem): EligibilityResult 
     reasons.push(`rights:${item.rights?.classification ?? 'missing'}`);
   }
   if (!safetyIsClear(item.safety)) {
-    for (const flag of blockingSafetyFlags(item.safety)) reasons.push(`safety:${flag}`);
+    const flags = blockingSafetyFlags(item.safety);
+    for (const flag of flags) reasons.push(`safety:${flag}`);
+    // Not clear, yet no flag is set to true: a flag is missing or is not a
+    // boolean. That is still a rejection; without this line the item had no
+    // reason recorded and so passed as eligible.
+    if (flags.length === 0) reasons.push('safety:incomplete');
   }
   // Family review runs on the client too. A 'review' item is not a soft pass:
   // it stays out until a person clears it, exactly like 'block'. See family.ts.

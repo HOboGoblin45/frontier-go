@@ -177,8 +177,24 @@ and no such source is in the manifest.
 - tile `y = 0` is the north pole, `x = 0` is 180 degrees west;
 - level 0 is 1024 x 512 px of map in two tiles; the pyramid stops at the last
   level that still fits inside the source (21600 px wide stops at level 4);
-- output is `app/.cache/atlas/<body>/<z>/<x>/<y>.jpg`, gitignored via the
-  existing `.cache/` rule (line 26 of `app/.gitignore`).
+- output is `app/.cache/atlas/<dataset>/<z>/<x>/<y>.jpg` (the dataset id, so
+  `earth-day` and `earth-night` stay apart), gitignored via the existing
+  `.cache/` rule (line 26 of `app/.gitignore`).
+
+### Published tiles
+
+`.github/workflows/atlas-tiles.yml` does the whole run on GitHub's machines:
+downloads every dataset from the manifest URL, reduces the Mars mosaic to
+16384 x 8192 with GDAL (reading internal overviews over HTTP when the file has
+them, otherwise downloading it), stretches the star map from EXR, tiles all
+five, writes `index.json`, and publishes `atlas-tiles.tar` as the
+`atlas-tiles` release asset. `deploy-site.yml` unpacks it into the site, so
+the apps load `https://hobogoblin45.github.io/frontier-go/atlas/<dataset>/<z>/<x>/<y>.jpg`.
+The same run writes a 2048 x 1024 base image per dataset with
+`tools/atlas/base.ts` and commits them to
+`native/FrontierTV/Resources/Atlas/`, which the Apple TV app bundles.
+
+The TV composites level 3 (8192 x 4096) into one texture for the body in view.
 
 With a downloaded source in `app/.cache/atlas/src/`:
 
