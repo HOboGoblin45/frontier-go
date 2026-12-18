@@ -48,6 +48,8 @@ export interface PlayerDiagnostics {
   routePickerPresentations?: number;
   videoInsetTop?: number;
   videoInsetBottom?: number;
+  /** IMA SDK version in this build, or '' when ads are compiled out. */
+  adsSdk?: string;
   implementation: 'native-avfoundation' | 'web-video-element';
 }
 
@@ -114,7 +116,21 @@ export type PlayerEvent =
   | 'onLoading' | 'onReady' | 'onPlaying' | 'onPaused' | 'onBuffering'
   | 'onEnded' | 'onError' | 'onItemChanged' | 'onItemReady' | 'onTransitioning'
   | 'onRouteChanged' | 'onAirPlayChanged' | 'onPiPChanged' | 'onVideoSurfaceChanged'
-  | 'onTimeUpdate' | 'onStateChanged' | 'onQueueStarved' | 'onRemoteCommand';
+  | 'onTimeUpdate' | 'onStateChanged' | 'onQueueStarved' | 'onRemoteCommand' | 'onAdBreak';
+
+/**
+ * What happened to an ad break. `unavailable` means the build has no ad SDK
+ * (the normal case until FRONTIER_ADS=1); `skipped` means the native side
+ * refused (Picture in Picture, AirPlay, background, a request without child
+ * treatment).
+ */
+export type AdBreakOutcome = 'played' | 'no-fill' | 'error' | 'timeout' | 'skipped' | 'unavailable';
+
+export interface AdBreakResult {
+  played: boolean;
+  outcome: AdBreakOutcome;
+  reason?: string;
+}
 
 export interface FrontierPlayerPlugin {
   load(options: { item: PlayableItem; autoplay?: boolean }): Promise<{ loaded: boolean; itemId: string }>;
@@ -145,5 +161,11 @@ export interface FrontierPlayerPlugin {
    */
   setVideoInsets(options: { top: number; bottom: number; animated?: boolean }): Promise<{ top: number; bottom: number }>;
   getDiagnostics(): Promise<Record<string, unknown>>;
+  /**
+   * Pause the footage, play one Google IMA ad full-screen, resume. Always
+   * resolves. The request must be built by src/core/ads/adTag.ts: the native
+   * side refuses any tag that does not start with child treatment.
+   */
+  playAdBreak(options: { adTagUrl: string; timeoutSeconds?: number }): Promise<AdBreakResult>;
   addListener(event: PlayerEvent, cb: (data: Record<string, unknown>) => void): Promise<{ remove: () => Promise<void> }>;
 }

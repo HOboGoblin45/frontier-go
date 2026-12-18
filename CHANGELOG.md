@@ -14,6 +14,23 @@ catalog pipeline, adds tooling and data, and adds research.
 
 ### Added
 
+- **Ads, built and switched off** (`docs/ADS.md`). Google Ad Manager with the
+  IMA SDK, the only ad stack with a tvOS SDK and a child treatment. A 15 s
+  break at a clip transition after every 10 minutes of footage, at most four
+  an hour, never during Picture in Picture, AirPlay, Dive Replay or in the
+  background. Every request opens with `tfat=1&npa=1&rdp=1` (plus `ltd=1`) by default,
+  sends only facts about the footage, and no identifier; the native side
+  refuses any request without an age treatment. Child treatment (`tfat=1`)
+  is the default; teen treatment (`tfat=2`) is a published setting for the
+  13+ rating, pending counsel. Two switches, both off: the
+  SDK is linked only with `FRONTIER_ADS=1` at `pod install`, and the website's
+  `ads-config.json` must say enabled (also the kill switch). New
+  `native/FrontierAds` Swift package (core rules plus the IMA player) for the
+  Apple TV app, tested against the same fixture as the iPhone code and
+  compiled for iOS and tvOS by `frontier-ads.yml`; `ios-check.yml` now builds
+  with and without the SDK and checks the bundle. App Privacy answers for an
+  ads build, a draft privacy policy section and a brief for privacy counsel
+  (`docs/legal/COPPA-COUNSEL-BRIEF.md`).
 - **Family-safety gate** (`core/catalog/family.ts`), run in the pipeline and
   again on the client like the rights gate, at the classroom standard (owner
   decision: the best real footage over strict rules). Historical war and

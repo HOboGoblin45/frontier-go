@@ -23,3 +23,10 @@ export const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/d
  * this URL is a delivery route and never an authority.
  */
 export const REMOTE_CATALOG_URL = `${SITE_URL}/catalog/frontier-catalog.json`;
+
+/**
+ * The ad switch (src/core/ads/config.ts). Published from
+ * app/data/ads/ads-config.json; `enabled: false` there turns ads off on the
+ * next launch without an app update.
+ */
+export const ADS_CONFIG_URL = `${SITE_URL}/ads-config.json`;

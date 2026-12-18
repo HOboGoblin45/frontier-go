@@ -15,4 +15,14 @@ Pod::Spec.new do |s|
   s.dependency 'Capacitor'
   s.swift_version = '5.9'
   s.frameworks = 'AVFoundation', 'AVKit', 'MediaPlayer'
+
+  # Ads are compiled in only when the build asks for them: FRONTIER_ADS=1 at
+  # `pod install`. Without it the IMA SDK is not in the app, its privacy
+  # manifest does not reach Apple's privacy report, and playAdBreak answers
+  # "unavailable". AdBreakPlayer.swift is wrapped in
+  # `#if canImport(GoogleInteractiveMediaAds)` for exactly this reason.
+  # Version: the newest on CocoaPods trunk on 2026-12-05 (SPM has 3.34.1).
+  if ENV['FRONTIER_ADS'] == '1'
+    s.dependency 'GoogleAds-IMA-iOS-SDK', '~> 3.33'
+  end
 end

@@ -607,6 +607,19 @@ final class FrontierPlaybackEngine: NSObject {
 
     func pause() { player.pause() }
 
+    /// Whether the footage is moving. Read before an ad break so the break
+    /// resumes only what was playing.
+    var isPlaying: Bool { player.rate != 0 }
+
+    /// Why an ad break must not run now, or nil. An ad plays on the phone's
+    /// screen: during Picture in Picture it would be hidden, and during
+    /// AirPlay the television would sit paused while the phone showed it.
+    var adBreakBlocker: String? {
+        if pipController?.isPictureInPictureActive == true { return "pip" }
+        if player.isExternalPlaybackActive { return "airplay" }
+        return nil
+    }
+
     func seek(to seconds: Double) {
         let time = CMTime(seconds: max(0, seconds), preferredTimescale: 600)
         player.seek(to: time, toleranceBefore: .zero, toleranceAfter: .positiveInfinity)
@@ -1046,10 +1059,25 @@ public class FrontierPlayer: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setNowPlayingMetadata", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setVideoInsets", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getDiagnostics", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "playAdBreak", returnType: CAPPluginReturnPromise),
     ]
 
     private var engine: FrontierPlaybackEngine?
     private var attached = false
+
+    #if canImport(GoogleInteractiveMediaAds)
+    /// Present only in builds made with FRONTIER_ADS=1 (see FrontierPlayer.podspec).
+    private lazy var adBreaks = AdBreakPlayer()
+    #endif
+
+    /// The IMA SDK version linked into this build, or "" when ads are compiled out.
+    static var adsSdkVersion: String {
+        #if canImport(GoogleInteractiveMediaAds)
+        return AdBreakPlayer.sdkVersion
+        #else
+        return ""
+        #endif
+    }
 
     public override func load() {
         let engine = FrontierPlaybackEngine()
@@ -1069,6 +1097,19 @@ public class FrontierPlayer: CAPPlugin, CAPBridgedPlugin {
         NotificationCenter.default.addObserver(
             self, selector: #selector(applicationDidBecomeActive),
             name: UIApplication.didBecomeActiveNotification, object: nil)
+        // An ad never plays in the background: leaving the app ends the break.
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(applicationDidEnterBackground),
+            name: UIApplication.didEnterBackgroundNotification, object: nil)
+    }
+
+    @objc private func applicationDidEnterBackground() {
+        #if canImport(GoogleInteractiveMediaAds)
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.adBreaks.isActive else { return }
+            self.adBreaks.cancel(reason: "app left the foreground")
+        }
+        #endif
     }
 
     deinit {
@@ -1236,8 +1277,63 @@ public class FrontierPlayer: CAPPlugin, CAPBridgedPlugin {
                 "routePickerPresentations": self.engine?.routePickerPresentations ?? 0,
                 "videoInsetTop": Double(self.engine?.videoInsets.top ?? 0),
                 "videoInsetBottom": Double(self.engine?.videoInsets.bottom ?? 0),
+                "adsSdk": FrontierPlayer.adsSdkVersion,
                 "state": self.engine?.stateDictionary() ?? [:],
             ])
+        }
+    }
+
+    /// Play one ad break between clips, then carry on with the footage.
+    ///
+    /// The JS side decides when (src/core/ads/policy.ts) and builds the
+    /// request (src/core/ads/adTag.ts). This side refuses anything that does
+    /// not open with an age treatment (tfat=1 child or tfat=2 teen, never
+    /// tfat=0), refuses during Picture in
+    /// Picture, AirPlay or in the background, and always resolves: a break
+    /// that cannot run is a skipped break, never a stalled channel.
+    @objc func playAdBreak(_ call: CAPPluginCall) {
+        let prefixes = [
+            "https://pubads.g.doubleclick.net/gampad/ads?tfat=1&",
+            "https://pubads.g.doubleclick.net/gampad/ads?tfat=2&",
+        ]
+        guard let tag = call.getString("adTagUrl"), prefixes.contains(where: { tag.hasPrefix($0) }) else {
+            call.resolve(["played": false, "outcome": "skipped", "reason": "invalid-tag"])
+            return
+        }
+        let timeout = min(max(call.getDouble("timeoutSeconds") ?? 8, 2), 20)
+        DispatchQueue.main.async {
+            #if canImport(GoogleInteractiveMediaAds)
+            guard let engine = self.engine else {
+                call.resolve(["played": false, "outcome": "skipped", "reason": "no-player"])
+                return
+            }
+            if let blocker = engine.adBreakBlocker {
+                call.resolve(["played": false, "outcome": "skipped", "reason": blocker])
+                return
+            }
+            guard UIApplication.shared.applicationState == .active else {
+                call.resolve(["played": false, "outcome": "skipped", "reason": "background"])
+                return
+            }
+            guard let presenter = self.bridge?.viewController, let host = presenter.view else {
+                call.resolve(["played": false, "outcome": "skipped", "reason": "no-view"])
+                return
+            }
+            let wasPlaying = engine.isPlaying
+            engine.pause()
+            self.notifyListeners("onAdBreak", data: ["active": true])
+            self.adBreaks.play(adTagUrl: tag, over: host, presenter: presenter, timeout: timeout) { outcome, message in
+                if wasPlaying { engine.play() }
+                self.notifyListeners("onAdBreak", data: ["active": false, "outcome": outcome.rawValue])
+                call.resolve([
+                    "played": outcome == .played,
+                    "outcome": outcome.rawValue,
+                    "reason": message ?? "",
+                ])
+            }
+            #else
+            call.resolve(["played": false, "outcome": "unavailable", "reason": "ads are not in this build"])
+            #endif
         }
     }
 }

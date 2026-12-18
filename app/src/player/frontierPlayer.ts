@@ -2,7 +2,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import type { FrontierMediaItem } from '../core/types/media';
 import { locationHeadline } from '../core/types/location';
 import { artworkFor } from '../core/catalog/artwork';
-import type { FrontierPlayerPlugin, PlayableItem, PlayerDiagnostics, VideoInsetStatus } from './types';
+import type { AdBreakResult, FrontierPlayerPlugin, PlayableItem, PlayerDiagnostics, VideoInsetStatus } from './types';
 import { WebFrontierPlayer } from './webPlayer';
 
 /**
@@ -102,8 +102,39 @@ export async function diagnostics(): Promise<PlayerDiagnostics> {
     routePickerPresentations: raw.routePickerPresentations as number | undefined,
     videoInsetTop: raw.videoInsetTop as number | undefined,
     videoInsetBottom: raw.videoInsetBottom as number | undefined,
+    adsSdk: typeof raw.adsSdk === 'string' ? raw.adsSdk : undefined,
     implementation: native ? 'native-avfoundation' : 'web-video-element',
   };
+}
+
+let adsSdkVersion: string | null = null;
+
+/**
+ * The IMA SDK version linked into this build, or '' when ads are compiled
+ * out (every build without FRONTIER_ADS=1, and the web build). Asked once.
+ */
+export async function adsSdk(): Promise<string> {
+  if (adsSdkVersion !== null) return adsSdkVersion;
+  try {
+    const raw = await FrontierPlayer.getDiagnostics();
+    adsSdkVersion = typeof raw.adsSdk === 'string' ? raw.adsSdk : '';
+  } catch {
+    adsSdkVersion = '';
+  }
+  return adsSdkVersion;
+}
+
+/**
+ * Play one ad break. Never throws: an old native build without the method,
+ * or any other failure, is reported as an error outcome and the channel
+ * carries on.
+ */
+export async function playAdBreak(adTagUrl: string, timeoutSeconds: number): Promise<AdBreakResult> {
+  try {
+    return await FrontierPlayer.playAdBreak({ adTagUrl, timeoutSeconds });
+  } catch (e: unknown) {
+    return { played: false, outcome: 'error', reason: e instanceof Error ? e.message : String(e) };
+  }
 }
 
 /**
