@@ -1,0 +1,81 @@
+name: Store screenshots
+
+# Regenerates the App Store screenshots in store-listing/screenshots/ from the
+# real app (app/tools/screenshots/capture.mjs), uploads them as an artifact
+# and, on a claude/** branch, commits them back to that branch so they are
+# reviewed in its pull request. Nothing reaches frontier-go without a merge;
+# store-listing.yml uploads whatever is committed there.
+#
+# It runs here rather than in a sandbox because the frames pin real clips, and
+# their poster frames come from nps.gov, images.nasa.gov and
+# oceanexplorer.noaa.gov.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'app/tools/screenshots/**'
+      - '.github/workflows/store-screenshots.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install
+        working-directory: app
+        run: |
+          npm ci
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Build and serve the web app
+        working-directory: app
+        run: |
+          npx vite build
+          nohup npx vite preview --port 4182 --strictPort > preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://127.0.0.1:4182/ > /dev/null && break
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:4182/ > /dev/null
+
+      - name: Capture
+        working-directory: app
+        run: |
+          rm -f ../store-listing/screenshots/iphone-6.9/*.png ../store-listing/screenshots/ipad-13/*.png
+          node tools/screenshots/capture.mjs --base http://127.0.0.1:4182
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots
+          path: |
+            store-listing/screenshots/iphone-6.9/*.png
+            store-listing/screenshots/ipad-13/*.png
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit to the branch (claude/** pushes only)
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A store-listing/screenshots/iphone-6.9 store-listing/screenshots/ipad-13
+          if git diff --cached --quiet; then
+            echo "Screenshots unchanged."
+          else
+            git commit -m "store listing: regenerate screenshots"
+            git push origin "HEAD:${GITHUB_REF}"
+          fi

@@ -47,34 +47,34 @@ const DEVICES = {
 /** Each frame: which clip, what to do in the app, and the caption. */
 const FRAMES = [
   {
-    key: '01-already-somewhere', clip: 'noaa:12254:12253',
+    key: '01-already-somewhere', clip: 'nps:06DAF9AF-EC8D-4EC5-9037-A5B3984846BA',
     head: 'You are already somewhere.',
-    sub: 'Real deep-ocean dives and space missions, playing the moment you open it.',
+    sub: 'Real footage of history, nature, science and space, playing the moment you open it.',
   },
   {
     key: '02-shuffle', clip: 'nasa:Earth Views from the International Space Station',
     head: 'Tap Shuffle. Go somewhere else.',
-    sub: 'Three kilometres down, then four hundred up.',
+    sub: 'A herd of elk, then a battlefield, then the Earth from orbit.',
   },
   {
     key: '03-globe', clip: null, tab: 'Explore',
     head: 'A globe of real places.',
-    sub: 'Every pin is where the footage was shot. Tap one and go.',
+    sub: 'Every pin is where the footage was filmed. Tap a place to see everything shot there.',
   },
   {
     key: '04-collections', clip: null, tab: 'Explore', collections: true,
     head: 'Stay a while.',
-    sub: 'Whole expeditions, Mars, vents and seeps, storms from above.',
+    sub: 'Bears, birds of prey, the Civil War, Apollo, volcanoes, deep-sea vents.',
   },
   {
-    key: '05-sleep', clip: 'noaa:10196:10195', sleep: true,
-    head: 'Fall asleep three kilometres down.',
-    sub: 'A sleep timer and an ambient mode made for the television.',
+    key: '05-history', clip: 'nps:010D8272-C4F8-45DC-B294-CE87F3827720',
+    head: 'History, where it happened.',
+    sub: 'Battlefields, landmarks and historic sites, filmed where they stand.',
   },
   {
-    key: '06-free', clip: 'nasa:jsc2019m000804_Hurricane_Dorian_190831',
-    head: 'Free. No ads. No account.',
-    sub: 'Nothing about you ever leaves your phone.',
+    key: '06-family', clip: 'noaa:12254:12253',
+    head: 'Nothing from an algorithm.',
+    sub: 'Every clip comes from a public archive and is checked before it plays. No account.',
   },
 ];
 
